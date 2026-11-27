@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the connector bundle FortiSOAR installs:
-# dist/microsoft-graph-mail-<version with _>.tgz, unpacking to a single
-# microsoft-graph-mail/ directory.
+# dist/microsoft-graph-mail-v2-<version with _>.tgz, unpacking to a single
+# microsoft-graph-mail-v2/ directory.
 #
 # Prefers git-tracked files; before the first commit it falls back to the
 # working tree minus tests, packaging furniture and caches.

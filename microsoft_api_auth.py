@@ -24,7 +24,7 @@ except:
     CONFIG_SUPPORTS_TOKEN = False
     configfile = path.join(path.dirname(path.abspath(__file__)), 'config.conf')
 
-logger = get_logger('microsoft-graph-mail')
+logger = get_logger('microsoft-graph-mail-v2')
 
 
 class MicrosoftAuth:

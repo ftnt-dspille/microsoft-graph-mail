@@ -1,6 +1,6 @@
 {
   "operation": "forward_email",
-  "connector": "microsoft-graph-mail",
+  "connector": "microsoft-graph-mail-v2",
   "version": "1.6.0",
   "params": {
     "from_recipients": "user@example.test",

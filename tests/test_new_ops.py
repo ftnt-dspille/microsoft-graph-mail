@@ -111,7 +111,7 @@ def test_delete_unknown_inbox_rule_is_an_error(fake, config, ops):
 def test_input_check_refuses_a_missing_message_id_before_any_request(fake, config):
     from connectors.core.connector import ConnectorError
     conn = importlib.import_module("graph_mail.connector").MSGraphMail()
-    conn._info_json = {"name": "microsoft-graph-mail", "version": "1.6.0"}
+    conn._info_json = {"name": "microsoft-graph-mail-v2", "version": "1.6.0"}
     before = len(STATE.calls)
     with pytest.raises(ConnectorError) as exc:
         conn.execute(dict(config), "get_message", {"user_id": USER, "message_id": ""})

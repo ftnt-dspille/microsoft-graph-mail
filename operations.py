@@ -22,7 +22,7 @@ from .const import (WELL_KNOWN_FOLDERS, DEFAULT_MESSAGE_LIMIT, DEFAULT_FOLDER_LI
 from .microsoft_api_auth import MicrosoftAuth
 from connectors.environment import expand
 
-logger = get_logger('microsoft-graph-mail')
+logger = get_logger('microsoft-graph-mail-v2')
 
 
 class MicrosoftGraphMail(object):

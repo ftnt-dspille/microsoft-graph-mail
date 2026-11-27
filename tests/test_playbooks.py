@@ -44,7 +44,7 @@ def test_every_connector_step_has_a_known_operation_and_a_mock():
     seen = 0
     for name, step in _connector_steps():
         seen += 1
-        assert step["connector"] == "microsoft-graph-mail", name
+        assert step["connector"] == "microsoft-graph-mail-v2", name
         assert step["operation"] in OPERATION_MODELS, step["operation"]
         assert step["config"] == "M365 Lab", "{0} / {1}".format(name, step["name"])
         assert "mock_result" in step, "{0} / {1} has no mock_result".format(name, step["name"])

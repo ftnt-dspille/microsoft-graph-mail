@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create or refresh the 'M365 Lab' configuration of microsoft-graph-mail on a box.
+"""Create or refresh the 'M365 Lab' configuration of microsoft-graph-mail-v2 on a box.
 
 Idempotent: upserts by name. Reads the tenant values from the local env file;
 never prints secrets. Does NOT install or replace the connector bundle (see the

@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_NAME = "M365 Lab"
-CONNECTOR = "microsoft-graph-mail"
+CONNECTOR = "microsoft-graph-mail-v2"
 PLAYBOOKS = {
     "phish": "Graph Mail - Phishing report triage",
     "notify": "Graph Mail - Notify owner (helper)",

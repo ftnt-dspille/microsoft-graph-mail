@@ -1,6 +1,6 @@
 {
   "operation": "list_inbox_rules",
-  "connector": "microsoft-graph-mail",
+  "connector": "microsoft-graph-mail-v2",
   "version": "1.6.0",
   "params": {
     "user_id": "user@example.test"

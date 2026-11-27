@@ -18,7 +18,7 @@ try:
 except:
     CONFIG_SUPPORTS_TOKEN = False
 
-logger = get_logger('microsoft-graph-mail')
+logger = get_logger('microsoft-graph-mail-v2')
 
 
 class MSGraphMail(Connector):

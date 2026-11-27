@@ -1,6 +1,6 @@
 {
   "operation": "get_email_templates",
-  "connector": "microsoft-graph-mail",
+  "connector": "microsoft-graph-mail-v2",
   "version": "1.6.0",
   "params": {},
   "ok": false,

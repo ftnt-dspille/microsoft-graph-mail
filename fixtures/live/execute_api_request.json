@@ -1,6 +1,6 @@
 {
   "operation": "execute_api_request",
-  "connector": "microsoft-graph-mail",
+  "connector": "microsoft-graph-mail-v2",
   "version": "1.6.0",
   "params": {
     "endpoint": "/v1.0/users/user@example.test/mailFolders/inbox/messageRules",

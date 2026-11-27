@@ -1,6 +1,6 @@
 {
   "operation": "create_email_threat_submission",
-  "connector": "microsoft-graph-mail",
+  "connector": "microsoft-graph-mail-v2",
   "version": "1.6.0",
   "params": {
     "input": "Email Content Threat Submission",

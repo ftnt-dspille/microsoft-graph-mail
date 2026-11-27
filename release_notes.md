@@ -1,5 +1,10 @@
 # Release notes
 
+## 2.0.0
+
+- Renamed the connector to `microsoft-graph-mail-v2` (label "Microsoft Graph Mail v2"). It was `microsoft-graph-mail`. Install `microsoft-graph-mail-v2` alongside `microsoft-graph-mail`: this is a separate connector, not an upgrade in place, and `microsoft-graph-mail` and its configurations are left as they are.
+- Sample playbooks moved to the collection "s - Microsoft Graph Mail v2 (lab)", so they do not overwrite the `microsoft-graph-mail` playbooks.
+
 ## 1.6.1
 
 - Numeric ids are accepted. FortiSOAR's Jinja renders "1" as the integer 1; the input models now coerce it to a string instead of failing validation.

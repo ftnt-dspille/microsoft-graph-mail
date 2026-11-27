@@ -12,16 +12,16 @@
 # the operation paths that work on the stock 1.4.0 connector (explicit Folder Path
 # values, explicit subject and body). See release_notes.md for the 1.5.0 fixes.
 #
-# connectors: microsoft-graph-mail
+# connectors: microsoft-graph-mail-v2
 
-collection: SOC Use Cases - Microsoft Graph Mail (lab)
+collection: SOC Use Cases - Microsoft Graph Mail v2 (lab)
 description: >-
   Use-case playbooks for the Microsoft Graph Mail connector on a Microsoft 365
   tenant: triage of a user-reported phishing message (quarantine and tag, or clear
   and reply), and a reusable notify-owner helper that sends through Graph.
 visible: true
 tags:
-  - microsoft-graph-mail
+  - microsoft-graph-mail-v2
   - Microsoft
   - use-case
 playbooks:
@@ -54,7 +54,7 @@ playbooks:
 
   - name: Fetch Reported Message
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: get_message
     config: "M365 Lab"
     params:
@@ -96,7 +96,7 @@ playbooks:
 
   - name: Quarantine Message
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: move_email
     config: "M365 Lab"
     params:
@@ -115,7 +115,7 @@ playbooks:
 
   - name: Tag Quarantined
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: add_email_category
     config: "M365 Lab"
     params:
@@ -141,7 +141,7 @@ playbooks:
 
   - name: Reply To Reporter Quarantined
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: send_email
     config: "M365 Lab"
     params:
@@ -158,7 +158,7 @@ playbooks:
 
   - name: Clear Message
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: add_email_category
     config: "M365 Lab"
     params:
@@ -184,7 +184,7 @@ playbooks:
 
   - name: Reply To Reporter Clean
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: send_email
     config: "M365 Lab"
     params:
@@ -232,7 +232,7 @@ playbooks:
 
   - name: Send Notification
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: send_email
     config: "M365 Lab"
     params:
@@ -276,7 +276,7 @@ playbooks:
 
   - name: List Inbox Rules
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: list_inbox_rules
     config: "M365 Lab"
     params:
@@ -311,7 +311,7 @@ playbooks:
 
   - name: Remove Forwarding Rules
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: delete_inbox_rule
     config: "M365 Lab"
     params:
@@ -337,7 +337,7 @@ playbooks:
 
   - name: Notify Mailbox Owner
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: send_email
     config: "M365 Lab"
     params:
@@ -407,7 +407,7 @@ playbooks:
 
   - name: Notify Caller
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: send_email
     config: "M365 Lab"
     params:
@@ -447,7 +447,7 @@ playbooks:
 
   - name: Find Sender Mail
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: search_emails
     config: "M365 Lab"
     params:
@@ -469,7 +469,7 @@ playbooks:
 
   - name: Move Sender Mail
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: move_email
     config: "M365 Lab"
     params:

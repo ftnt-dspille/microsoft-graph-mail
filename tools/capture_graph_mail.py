@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures" / "live"
-CONNECTOR = "microsoft-graph-mail"
+CONNECTOR = "microsoft-graph-mail-v2"
 CONFIG_NAME = "M365 Lab"
 VERSION = "1.6.0"
 TAG_PREFIX = "FS-GM-CAP"
