@@ -7,8 +7,36 @@
     "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
     "category": "Not Junk",
     "recipientEmailAddress": "user@example.test",
-    "fileContent": "From: user@example.test\nSubject: capture\n\nBenign capture message.\n"
+    "fileContent": "X-MS-Exchange-Organization-Network-Message-Id: be779535-6242-41b0-fd85-08df4c2906ba\nFrom: user@example.test\nTo: user@example.test\nSubject: FS-GM-CAP 20261127-015155 A\n\nBenign capture message.\n"
   },
-  "ok": false,
-  "error": "Unauthorized: Required authentication information is either missing or not valid for the resource.  Connector :: microsoft-graph-mailV1.4.0"
+  "ok": true,
+  "data": {
+    "@odata.context": "https://graph.microsoft.com/beta/$metadata#security/threatSubmission/emailThreats/$entity",
+    "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
+    "id": "00000000-0000-0000-0000-000000000000",
+    "clientSource": "microsoft",
+    "createdDateTime": "2026-11-27T01:52:19.6402367Z",
+    "contentType": "email",
+    "status": "notStarted",
+    "tenantId": "00000000-0000-0000-0000-000000000000",
+    "category": "notJunk",
+    "source": "administrator",
+    "recipientEmailAddress": "user@example.test",
+    "internetMessageId": null,
+    "subject": "FS-GM-CAP 20261127-015155 A",
+    "sender": null,
+    "senderIP": null,
+    "receivedDateTime": "0001-01-01T00:00:00Z",
+    "originalCategory": "notJunk",
+    "fileContent": "REDACTED",
+    "result": null,
+    "adminReview": null,
+    "attackSimulationInfo": null,
+    "tenantAllowOrBlockListAction": null,
+    "createdBy": {
+      "id": "00000000-0000-0000-0000-000000000000",
+      "displayName": null,
+      "email": null
+    }
+  }
 }

@@ -37,7 +37,7 @@
             "reporter"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795743929,
+          "lastModifyDate": 1795744702,
           "collection": "/api/3/workflow_collections/7890f276-f6ad-5a88-af86-3286dfae4fb1",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/781887ea-a8d1-52ac-b557-1e761b6ccde6",
@@ -106,7 +106,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "execute_api_request",
-                "config": "3bf76e74-998d-4d2e-a79e-6f4e09aa7d3e",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
                 "params": {
                   "endpoint": "/v1.0/users/{{ vars.input.params.mailbox }}/messages/{{ vars.input.params.message_id }}",
                   "method": "GET",
@@ -115,7 +115,7 @@
                   }
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-1\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"bodyPreview\": \"Wire the funds today.\",\n    \"from\": {\n      \"emailAddress\": {\n        \"address\": \"admin@contoso.example.test\"\n      }\n    },\n    \"replyTo\": [],\n    \"receivedDateTime\": \"2026-11-26T19:00:00Z\",\n    \"hasAttachments\": false,\n    \"internetMessageHeaders\": [\n      {\n        \"name\": \"Authentication-Results\",\n        \"value\": \"spf=pass; dkim=pass; dmarc=fail action=none\"\n      }\n    ],\n    \"categories\": [],\n    \"parentFolderId\": \"AAMkFAKE-inbox\"\n  }\n}",
-                "version": "1.4.0",
+                "version": "1.5.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Execute an API Request",
                 "step_variables": [],
@@ -180,7 +180,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "move_email",
-                "config": "3bf76e74-998d-4d2e-a79e-6f4e09aa7d3e",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
                 "params": {
                   "user_id": "{{ vars.input.params.mailbox }}",
                   "destination_folder": "Folder Path",
@@ -188,7 +188,7 @@
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-quarantined\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [],\n    \"isRead\": false\n  }\n}",
-                "version": "1.4.0",
+                "version": "1.5.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Move Email",
                 "step_variables": [],
@@ -208,14 +208,14 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "add_email_category",
-                "config": "3bf76e74-998d-4d2e-a79e-6f4e09aa7d3e",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
                 "params": {
                   "user_id": "{{ vars.input.params.mailbox }}",
                   "message_id": "{{ vars.steps.Quarantine_Message.data.id }}",
                   "category": "FS-Phish-Quarantined"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-quarantined\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [\n      \"FS-Phish-Quarantined\"\n    ],\n    \"isRead\": false\n  }\n}",
-                "version": "1.4.0",
+                "version": "1.5.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Add Email Category",
                 "step_variables": [],
@@ -253,7 +253,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "send_email",
-                "config": "3bf76e74-998d-4d2e-a79e-6f4e09aa7d3e",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
                 "params": {
                   "from": "{{ vars.input.params.mailbox }}",
                   "body_type": "Rich Text",
@@ -262,7 +262,7 @@
                   "body": "<p>Thanks for reporting. The message was moved to Junk and tagged for review. Do not click links or open attachments from it.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "1.4.0",
+                "version": "1.5.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -282,14 +282,14 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "add_email_category",
-                "config": "3bf76e74-998d-4d2e-a79e-6f4e09aa7d3e",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
                 "params": {
                   "user_id": "{{ vars.input.params.mailbox }}",
                   "message_id": "{{ vars.input.params.message_id }}",
                   "category": "FS-Reviewed-Clean"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-1\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-inbox\",\n    \"categories\": [\n      \"FS-Reviewed-Clean\"\n    ],\n    \"isRead\": false\n  }\n}",
-                "version": "1.4.0",
+                "version": "1.5.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Add Email Category",
                 "step_variables": [],
@@ -327,7 +327,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "send_email",
-                "config": "3bf76e74-998d-4d2e-a79e-6f4e09aa7d3e",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
                 "params": {
                   "from": "{{ vars.input.params.mailbox }}",
                   "body_type": "Rich Text",
@@ -336,7 +336,7 @@
                   "body": "<p>Thanks for reporting. We reviewed the message and found no phishing indicators. It stays in your mailbox.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "1.4.0",
+                "version": "1.5.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -520,7 +520,7 @@
             "body"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795743929,
+          "lastModifyDate": 1795744702,
           "collection": "/api/3/workflow_collections/7890f276-f6ad-5a88-af86-3286dfae4fb1",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/5028a3c9-1d40-5ae1-892d-366e798018c1",
@@ -593,7 +593,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "send_email",
-                "config": "3bf76e74-998d-4d2e-a79e-6f4e09aa7d3e",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
                 "params": {
                   "from": "{{ vars.input.params.from_mailbox }}",
                   "body_type": "Rich Text",
@@ -602,7 +602,7 @@
                   "body": "{{ vars.input.params.body }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "1.4.0",
+                "version": "1.5.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -665,6 +665,779 @@
           "playbookOrigin": null,
           "isEditable": true,
           "uuid": "03767395-2590-58ab-a655-b5dc8cb9dc02",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Graph Mail - Mailbox rule forensics",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "After an account compromise, lists the Inbox rules of a mailbox and removes every rule that forwards mail to another address (the usual exfiltration pattern). Logs an alert with the removed rule names and notifies the owner. A mailbox with no forwarding rules logs a clean result.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "mailbox",
+            "notify"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795744702,
+          "collection": "/api/3/workflow_collections/7890f276-f6ad-5a88-af86-3286dfae4fb1",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/8c7cce99-9ad0-5a9d-b2ac-97fda86e8206",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "mailbox"
+                  },
+                  {
+                    "name": "notify"
+                  }
+                ],
+                "title": "Graph Mail - Mailbox rule forensics",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "b359ef9d-555b-55f7-a5f2-1c381658b5b0",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "mailbox": "{{vars.request.data[\"mailbox\"]}}",
+                      "notify": "{{vars.request.data[\"notify\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "8c7cce99-9ad0-5a9d-b2ac-97fda86e8206"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List Inbox Rules",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-mail",
+                "operation": "execute_api_request",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "params": {
+                  "endpoint": "/v1.0/users/{{ vars.input.params.mailbox }}/mailFolders/inbox/messageRules",
+                  "method": "GET"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"value\": [\n      {\n        \"id\": \"AQAAAFAKE-rule-1\",\n        \"displayName\": \"FS-GM-SEED forward invoices\",\n        \"sequence\": 2,\n        \"isEnabled\": true,\n        \"conditions\": {\n          \"subjectContains\": [\n            \"invoice\"\n          ]\n        },\n        \"actions\": {\n          \"forwardTo\": [\n            {\n              \"emailAddress\": {\n                \"address\": \"user@example.test\"\n              }\n            }\n          ],\n          \"stopProcessingRules\": true\n        }\n      }\n    ]\n  }\n}",
+                "version": "1.5.0",
+                "name": "Microsoft Graph Mail",
+                "operationTitle": "Execute an API Request",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "8dc67fd7-4343-544e-9ff6-b0d3e290821d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Count Forwarding Rules",
+              "description": null,
+              "arguments": {
+                "forward_count": "{{ vars.steps.List_Inbox_Rules.data.value | selectattr('actions.forwardTo') | list | length }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "823e4ab8-061c-5f99-a77a-aa66ce884ec0"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Any Forwarding Rule",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "forwarding rules present",
+                    "condition": "{{ (vars.forward_count | int) > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/7380a680-4c51-53f5-8262-26a80f0aadb4",
+                    "step_name": "Remove Forwarding Rules"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/47d8e480-9eed-5737-b2db-4593a131bb23",
+                    "step_name": "Log Clean Mailbox"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "8cbfb7ed-ca7c-565b-8185-132a99f14f30"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Remove Forwarding Rules",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-mail",
+                "operation": "execute_api_request",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "params": {
+                  "endpoint": "/v1.0/users/{{ vars.input.params.mailbox }}/mailFolders/inbox/messageRules/{{ vars.item.id }}",
+                  "method": "DELETE"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"value\": []\n  }\n}",
+                "version": "1.5.0",
+                "name": "Microsoft Graph Mail",
+                "operationTitle": "Execute an API Request",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "for_each": {
+                  "item": "{{ vars.steps.List_Inbox_Rules.data.value | selectattr('actions.forwardTo') | list }}",
+                  "parallel": false,
+                  "condition": ""
+                }
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7380a680-4c51-53f5-8262-26a80f0aadb4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Log Rule Removal",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "name": "Mailbox forwarding rules removed: {{ vars.input.params.mailbox }}",
+                  "description": "Removed {{ vars.forward_count }} inbox rule(s) that forwarded mail: {{ vars.steps.List_Inbox_Rules.data.value | selectattr('actions.forwardTo') | map(attribute='displayName') | join(', ') }}. Account should be reset and sessions revoked."
+                },
+                "collection": "/api/3/alerts"
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "812da9bd-57d1-53be-af79-ba96b2b6cc21"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Notify Mailbox Owner",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-mail",
+                "operation": "send_email",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "params": {
+                  "from": "{{ vars.input.params.notify }}",
+                  "body_type": "Rich Text",
+                  "to_recipients": "{{ vars.input.params.notify }}",
+                  "subject": "Forwarding rules removed from {{ vars.input.params.mailbox }}",
+                  "body": "<p>Inbox rules that forwarded mail were removed from {{ vars.input.params.mailbox }}. Review the account; sign-in sessions should be revoked and the password reset.</p>"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
+                "version": "1.5.0",
+                "name": "Microsoft Graph Mail",
+                "operationTitle": "Send Email",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "cd7a1477-6570-5206-8d7b-13244c767896"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Log Clean Mailbox",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "name": "Mailbox rule check clean: {{ vars.input.params.mailbox }}",
+                  "description": "No inbox rule forwarded mail on {{ vars.input.params.mailbox }}."
+                },
+                "collection": "/api/3/alerts"
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "47d8e480-9eed-5737-b2db-4593a131bb23"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "9d474c6e-d4ef-55d2-ba51-5e14fadfa365"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> List Inbox Rules",
+              "targetStep": "/api/3/workflow_steps/8dc67fd7-4343-544e-9ff6-b0d3e290821d",
+              "sourceStep": "/api/3/workflow_steps/8c7cce99-9ad0-5a9d-b2ac-97fda86e8206",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f0d54efa-1074-5fcb-a815-ef5c51eb2d4c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List Inbox Rules -> Count Forwarding Rules",
+              "targetStep": "/api/3/workflow_steps/823e4ab8-061c-5f99-a77a-aa66ce884ec0",
+              "sourceStep": "/api/3/workflow_steps/8dc67fd7-4343-544e-9ff6-b0d3e290821d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7faf0d7b-b6fc-5893-a9ae-e0e9bc55db10"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Count Forwarding Rules -> Any Forwarding Rule",
+              "targetStep": "/api/3/workflow_steps/8cbfb7ed-ca7c-565b-8185-132a99f14f30",
+              "sourceStep": "/api/3/workflow_steps/823e4ab8-061c-5f99-a77a-aa66ce884ec0",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b994eac7-0276-5718-ac61-fcca5e4fd50a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Forwarding Rule -> Remove Forwarding Rules",
+              "targetStep": "/api/3/workflow_steps/7380a680-4c51-53f5-8262-26a80f0aadb4",
+              "sourceStep": "/api/3/workflow_steps/8cbfb7ed-ca7c-565b-8185-132a99f14f30",
+              "label": "forwarding rules present",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1fc5907b-e899-5abe-9f70-d1b0b5f1cafd"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Forwarding Rule -> Log Clean Mailbox",
+              "targetStep": "/api/3/workflow_steps/47d8e480-9eed-5737-b2db-4593a131bb23",
+              "sourceStep": "/api/3/workflow_steps/8cbfb7ed-ca7c-565b-8185-132a99f14f30",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "879de800-2fab-5613-a9f6-f8ab43293811"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Remove Forwarding Rules -> Log Rule Removal",
+              "targetStep": "/api/3/workflow_steps/812da9bd-57d1-53be-af79-ba96b2b6cc21",
+              "sourceStep": "/api/3/workflow_steps/7380a680-4c51-53f5-8262-26a80f0aadb4",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2e7c0d9b-aeca-5a1a-a5a5-faec6104e39d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Log Rule Removal -> Notify Mailbox Owner",
+              "targetStep": "/api/3/workflow_steps/cd7a1477-6570-5206-8d7b-13244c767896",
+              "sourceStep": "/api/3/workflow_steps/812da9bd-57d1-53be-af79-ba96b2b6cc21",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "38335ae7-2f7b-50b3-95c3-1288f73458b8"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Notify Mailbox Owner -> End",
+              "targetStep": "/api/3/workflow_steps/9d474c6e-d4ef-55d2-ba51-5e14fadfa365",
+              "sourceStep": "/api/3/workflow_steps/cd7a1477-6570-5206-8d7b-13244c767896",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f4567726-5f88-59f4-b6f9-f16a651eb764"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Log Clean Mailbox -> End",
+              "targetStep": "/api/3/workflow_steps/9d474c6e-d4ef-55d2-ba51-5e14fadfa365",
+              "sourceStep": "/api/3/workflow_steps/47d8e480-9eed-5737-b2db-4593a131bb23",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d4c952d3-55f9-5fef-9475-bb297af590c7"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "af3fddf9-4bed-5c43-b8c3-d72f3376c414",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Graph Mail - Suspicious sender sweep",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Sweeps the Inbox of several mailboxes for every message from one sender and moves the matches to Junk. One child playbook run per mailbox; the parent sums the moved counts and notifies the caller.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "sender",
+            "mailboxes",
+            "notify"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795744702,
+          "collection": "/api/3/workflow_collections/7890f276-f6ad-5a88-af86-3286dfae4fb1",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/8e3ae9ab-e4b3-5948-86d0-1d52e0cccc95",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "sender"
+                  },
+                  {
+                    "name": "mailboxes"
+                  },
+                  {
+                    "name": "notify"
+                  }
+                ],
+                "title": "Graph Mail - Suspicious sender sweep",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "e4b6e037-aa25-574c-b8c6-014442c8006e",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "sender": "{{vars.request.data[\"sender\"]}}",
+                      "mailboxes": "{{vars.request.data[\"mailboxes\"]}}",
+                      "notify": "{{vars.request.data[\"notify\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "8e3ae9ab-e4b3-5948-86d0-1d52e0cccc95"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Split Mailboxes",
+              "description": null,
+              "arguments": {
+                "mailbox_list": "{{ vars.input.params.mailboxes.split(',') | map('trim') | reject('equalto', '') | list }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "07b9ee5d-94d8-5bcc-81cf-5f6ab222a959"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Sweep Each Mailbox",
+              "description": null,
+              "arguments": {
+                "apply_async": false,
+                "arguments": {
+                  "mailbox": "{{ vars.item }}",
+                  "sender": "{{ vars.input.params.sender }}"
+                },
+                "workflowReference": "/api/3/workflows/29fa4ebc-ef7c-5ceb-85ab-1b1b47cfca6a",
+                "for_each": {
+                  "item": "{{ vars.mailbox_list }}",
+                  "parallel": false,
+                  "condition": ""
+                }
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
+              "group": null,
+              "uuid": "b6c7e0e5-de0b-50a4-83bf-cd0889181090"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Notify Caller",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-mail",
+                "operation": "send_email",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "params": {
+                  "from": "{{ vars.input.params.notify }}",
+                  "body_type": "Rich Text",
+                  "to_recipients": "{{ vars.input.params.notify }}",
+                  "subject": "Sender sweep finished: {{ vars.input.params.sender }}",
+                  "body": "<p>Sender sweep for {{ vars.input.params.sender }} finished. Moved messages per mailbox: {{ vars.steps.Sweep_Each_Mailbox | map(attribute='moved_count') | list | tojson }}.</p>"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
+                "version": "1.5.0",
+                "name": "Microsoft Graph Mail",
+                "operationTitle": "Send Email",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "013c19b4-c2c5-502f-aa24-1242e77ec3d0"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7490c460-5dd9-5dec-b1b1-9c74f4746ce2"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Split Mailboxes",
+              "targetStep": "/api/3/workflow_steps/07b9ee5d-94d8-5bcc-81cf-5f6ab222a959",
+              "sourceStep": "/api/3/workflow_steps/8e3ae9ab-e4b3-5948-86d0-1d52e0cccc95",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6a4aeeb1-809a-5401-91d8-180003c40ea4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Split Mailboxes -> Sweep Each Mailbox",
+              "targetStep": "/api/3/workflow_steps/b6c7e0e5-de0b-50a4-83bf-cd0889181090",
+              "sourceStep": "/api/3/workflow_steps/07b9ee5d-94d8-5bcc-81cf-5f6ab222a959",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2cef32e1-d8a4-5d38-8d7d-652ef7181e37"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Sweep Each Mailbox -> Notify Caller",
+              "targetStep": "/api/3/workflow_steps/013c19b4-c2c5-502f-aa24-1242e77ec3d0",
+              "sourceStep": "/api/3/workflow_steps/b6c7e0e5-de0b-50a4-83bf-cd0889181090",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "db6cf2f2-d72c-5665-b6f6-a7a720a721db"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Notify Caller -> End",
+              "targetStep": "/api/3/workflow_steps/7490c460-5dd9-5dec-b1b1-9c74f4746ce2",
+              "sourceStep": "/api/3/workflow_steps/013c19b4-c2c5-502f-aa24-1242e77ec3d0",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "610a7adf-2326-5f5e-8ed7-61580e24ab9a"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "702d96f2-a844-53bc-8c54-760cdcf61b02",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Graph Mail - Sender sweep (one mailbox)",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Finds every Inbox message from one sender in one mailbox and moves each to Junk Email. Exports moved_count to the parent playbook.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "mailbox",
+            "sender"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795744702,
+          "collection": "/api/3/workflow_collections/7890f276-f6ad-5a88-af86-3286dfae4fb1",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/064a6cb1-a8d4-5100-be8d-f6e92ebcb85e",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "mailbox"
+                  },
+                  {
+                    "name": "sender"
+                  }
+                ],
+                "title": "Graph Mail - Sender sweep (one mailbox)",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "a5001787-69ca-5133-a920-22af00373330",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "mailbox": "{{vars.request.data[\"mailbox\"]}}",
+                      "sender": "{{vars.request.data[\"sender\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "064a6cb1-a8d4-5100-be8d-f6e92ebcb85e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Find Sender Mail",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-mail",
+                "operation": "search_emails",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "params": {
+                  "user_id": "{{ vars.input.params.mailbox }}",
+                  "source": "Folder Path",
+                  "folder_id": "Inbox",
+                  "odata_query": "$filter=from/emailAddress/address eq '{{ vars.input.params.sender }}'",
+                  "limit": 50,
+                  "mark_read": false,
+                  "parse_inline": false
+                },
+                "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AAMkFAKE-sweep-1\",\n      \"subject\": \"Invoice overdue\",\n      \"isRead\": false,\n      \"categories\": [],\n      \"attachments\": []\n    }\n  ]\n}",
+                "version": "1.5.0",
+                "name": "Microsoft Graph Mail",
+                "operationTitle": "Search Emails",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "83f58dd7-b20a-5a9f-9393-456933a27925"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Move Sender Mail",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-mail",
+                "operation": "move_email",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "params": {
+                  "user_id": "{{ vars.input.params.mailbox }}",
+                  "destination_folder": "Folder Path",
+                  "folder_id": "Junk Email",
+                  "message_id": "{{ vars.item.id }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-sweep-1-moved\",\n    \"subject\": \"Invoice overdue\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [],\n    \"isRead\": false\n  }\n}",
+                "version": "1.5.0",
+                "name": "Microsoft Graph Mail",
+                "operationTitle": "Move Email",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "for_each": {
+                  "item": "{{ vars.steps.Find_Sender_Mail.data }}",
+                  "parallel": false,
+                  "condition": ""
+                }
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "02d741c1-f73b-5242-8911-557c898094b6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Export Count",
+              "description": null,
+              "arguments": {
+                "moved_count": "{{ vars.steps.Find_Sender_Mail.data | length }}",
+                "mailbox": "{{ vars.input.params.mailbox }}"
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "7cb6345e-8986-5c35-8c99-8d8639f523cb"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Find Sender Mail",
+              "targetStep": "/api/3/workflow_steps/83f58dd7-b20a-5a9f-9393-456933a27925",
+              "sourceStep": "/api/3/workflow_steps/064a6cb1-a8d4-5100-be8d-f6e92ebcb85e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0e296090-c257-5f08-9c8d-9d9dad3d781c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Find Sender Mail -> Move Sender Mail",
+              "targetStep": "/api/3/workflow_steps/02d741c1-f73b-5242-8911-557c898094b6",
+              "sourceStep": "/api/3/workflow_steps/83f58dd7-b20a-5a9f-9393-456933a27925",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "bf7fa96c-800c-5482-8cb9-7e46362ba08a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Move Sender Mail -> Export Count",
+              "targetStep": "/api/3/workflow_steps/7cb6345e-8986-5c35-8c99-8d8639f523cb",
+              "sourceStep": "/api/3/workflow_steps/02d741c1-f73b-5242-8911-557c898094b6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "111ddeda-485c-5080-97c4-418f28d5a291"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "29fa4ebc-ef7c-5ceb-85ab-1b1b47cfca6a",
           "owners": [],
           "isPrivate": false
         }

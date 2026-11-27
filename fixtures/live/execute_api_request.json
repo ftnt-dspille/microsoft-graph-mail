@@ -6,6 +6,9 @@
     "endpoint": "/v1.0/users/user@example.test/mailFolders/inbox/messageRules",
     "method": "GET"
   },
-  "ok": false,
-  "error": "ErrorAccessDenied: Access is denied. Check credentials and try again.  Connector :: microsoft-graph-mailV1.4.0"
+  "ok": true,
+  "data": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('alicia%example.test')/mailFolders('inbox')/messageRules",
+    "value": []
+  }
 }

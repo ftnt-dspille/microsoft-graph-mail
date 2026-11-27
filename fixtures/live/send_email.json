@@ -5,7 +5,7 @@
   "params": {
     "from": "user@example.test",
     "body_type": "Rich Text",
-    "subject": "FS-GM-CAP 20261127-013135 A",
+    "subject": "FS-GM-CAP 20261127-015155 A",
     "body": "<p>Capture message A (categories, copy).</p>",
     "to_recipients": "user@example.test",
     "cc_recipients": "",

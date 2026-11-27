@@ -136,6 +136,15 @@ def capture(env_path: str) -> None:
     if len(ids) != 3:
         sys.exit(f"seeded messages not delivered after wait: found {len(ids)} of 3")
 
+    # Graph needs the network message id of a message the tenant delivered. Read it from
+    # seeded message A's headers and submit that delivered message (category Not Junk).
+    ok, hdr = _execute(c, "execute_api_request", {
+        "endpoint": f"/v1.0/users/{mailbox}/messages/{ids['A']}", "method": "GET",
+        "query_params": {"$select": "internetMessageHeaders,subject"}})
+    network_id = next((h["value"] for h in (hdr.get("internetMessageHeaders", []) if ok else [])
+                       if h.get("name") == "X-MS-Exchange-Organization-Network-Message-Id"), "")
+    eml = (f"X-MS-Exchange-Organization-Network-Message-Id: {network_id}\n"
+           f"From: {sender}\nTo: {mailbox}\nSubject: {seeded['A']}\n\nBenign capture message.\n")
     ok, data = _execute(c, "get_folders", {"user_id": mailbox, "limit": 20})
     _save("get_folders", {"user_id": mailbox, "limit": 20}, ok, data)
 
@@ -190,7 +199,7 @@ def capture(env_path: str) -> None:
     p = {"input": "Email Content Threat Submission",
          "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
          "category": "Not Junk", "recipientEmailAddress": mailbox,
-         "fileContent": "From: capture@example.test\nSubject: capture\n\nBenign capture message.\n"}
+         "fileContent": eml}
     ok, data = _execute(c, "create_email_threat_submission", p)
     _save("create_email_threat_submission", p, ok, data)
 

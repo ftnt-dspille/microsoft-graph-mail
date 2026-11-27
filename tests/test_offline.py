@@ -255,12 +255,11 @@ def test_successful_live_captures_validate_against_their_models():
             pytest.fail("{0} capture does not match its model: {1}".format(rec["operation"], str(error)[:500]))
 
 
-def test_refused_live_captures_are_recorded_as_errors():
-    refused = {json.loads(p.read_text())["operation"]: json.loads(p.read_text())
-               for p in _fixtures() if not json.loads(p.read_text())["ok"]}
-    assert set(refused) == {"create_email_threat_submission", "execute_api_request"}
-    assert "Unauthorized" in refused["create_email_threat_submission"]["error"]
-    assert "ErrorAccessDenied" in refused["execute_api_request"]["error"]
+def test_all_live_captures_succeeded_on_1_5_0():
+    # 1.5.0 on box 159: the two operations refused on the first pass (no MailboxSettings and
+    # no ThreatSubmission application roles) now succeed after the permission grants.
+    refused = [json.loads(p.read_text())["operation"] for p in _fixtures() if not json.loads(p.read_text())["ok"]]
+    assert refused == []
 
 
 def test_fixtures_are_sanitised():

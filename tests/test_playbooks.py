@@ -28,8 +28,13 @@ def _connector_steps():
 
 def test_two_use_case_playbooks_with_inputs():
     pbs = _playbooks()
-    assert [p["name"] for p in pbs] == ["Graph Mail - Phishing report triage",
-                                        "Graph Mail - Notify owner (helper)"]
+    assert [p["name"] for p in pbs] == [
+        "Graph Mail - Phishing report triage",
+        "Graph Mail - Notify owner (helper)",
+        "Graph Mail - Mailbox rule forensics",
+        "Graph Mail - Suspicious sender sweep",
+        "Graph Mail - Sender sweep (one mailbox)",
+    ]
     for pb in pbs:
         start = pb["steps"][0]
         assert start["type"] == "start" and start["module"] and start["inputVariables"]
@@ -43,7 +48,7 @@ def test_every_connector_step_has_a_known_operation_and_a_mock():
         assert step["operation"] in OPERATION_MODELS, step["operation"]
         assert step["config"] == "M365 Lab", "{0} / {1}".format(name, step["name"])
         assert "mock_result" in step, "{0} / {1} has no mock_result".format(name, step["name"])
-    assert seen >= 6
+    assert seen >= 12
 
 
 def test_mock_results_validate_against_the_typed_models():

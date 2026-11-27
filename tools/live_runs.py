@@ -31,6 +31,8 @@ CONNECTOR = "microsoft-graph-mail"
 PLAYBOOKS = {
     "phish": "Graph Mail - Phishing report triage",
     "notify": "Graph Mail - Notify owner (helper)",
+    "forensics": "Graph Mail - Mailbox rule forensics",
+    "sweep": "Graph Mail - Suspicious sender sweep",
 }
 
 
@@ -82,7 +84,7 @@ def describe(run) -> str:
 
 
 def run_branch(c, kind: str, env: dict, message_id: str | None, mailbox: str, sender: str) -> None:
-    name = PLAYBOOKS[kind if kind == "notify" else "phish"]
+    name = PLAYBOOKS[kind]
     pb = c.playbooks.resolve(name)
     if not pb:
         sys.exit(f"playbook not deployed: {name}")
@@ -90,6 +92,10 @@ def run_branch(c, kind: str, env: dict, message_id: str | None, mailbox: str, se
     if kind == "notify":
         inputs = {"from_mailbox": mailbox, "to_address": sender,
                   "subject": "Graph Mail helper check", "body": "<p>Notify-owner helper run.</p>"}
+    elif kind == "forensics":
+        inputs = {"mailbox": mailbox, "notify": sender}
+    elif kind == "sweep":
+        inputs = {"sender": sender, "mailboxes": mailbox, "notify": sender}
     else:
         inputs = {"mailbox": mailbox, "message_id": message_id, "reporter": sender}
     result = c.playbooks.run_and_wait(playbook_uuid=uuid, env=inputs, timeout=300)
@@ -110,7 +116,7 @@ def main(argv: list[str]) -> int:
     s = sub.add_parser("seed")
     s.add_argument("--env", required=True)
     r = sub.add_parser("run")
-    r.add_argument("kind", choices=["phish-suspicious", "phish-clean", "notify"])
+    r.add_argument("kind", choices=["phish-suspicious", "phish-clean", "notify", "forensics", "sweep"])
     r.add_argument("--env", required=True)
     r.add_argument("--message-id", default=None)
     args = p.parse_args(argv)
@@ -123,8 +129,8 @@ def main(argv: list[str]) -> int:
         ids = seed(c, mailbox, sender, tag)
         print(json.dumps({"tag": tag, "suspicious_id": ids["suspicious"], "clean_id": ids["clean"]}, indent=2))
         return 0
-    if args.kind == "notify":
-        run_branch(c, "notify", env, None, mailbox, sender)
+    if args.kind in ("notify", "forensics", "sweep"):
+        run_branch(c, args.kind, env, None, mailbox, sender)
     else:
         if not args.message_id:
             sys.exit("--message-id required for phish branches (use the seed command)")

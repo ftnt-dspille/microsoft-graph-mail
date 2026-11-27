@@ -14,10 +14,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from live_runs import client, load_env, CONNECTOR, CONFIG_NAME  # noqa: E402
 
+VERSION = "1.5.0"
+
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--env", required=True)
+    p.add_argument("--recreate", action="store_true",
+                   help="delete the named configuration and create it again; a new configuration mints a token "
+                        "with the app's current roles (use after granting application permissions)")
     args = p.parse_args()
     env = load_env(args.env)
     body = {
@@ -29,7 +34,12 @@ def main():
         "verify_ssl": True,
     }
     c = client()
-    cfg = c.connectors.upsert_configuration(CONNECTOR, body, name=CONFIG_NAME, version="1.4.0", validate=True)
+    if args.recreate:
+        for row in c.connectors.list_configurations(connector=CONNECTOR):
+            if row.name == CONFIG_NAME:
+                c.connectors.delete_configuration(row.config_id)
+                print("deleted", CONFIG_NAME, row.config_id)
+    cfg = c.connectors.upsert_configuration(CONNECTOR, body, name=CONFIG_NAME, version=VERSION, validate=True)
     print("config", CONFIG_NAME, "id", getattr(cfg, "id", None), "config_id", getattr(cfg, "config_id", None))
     print(c.connectors.healthcheck(CONNECTOR, config=CONFIG_NAME))
 

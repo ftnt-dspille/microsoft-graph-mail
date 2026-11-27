@@ -14,27 +14,27 @@
   "ok": true,
   "data": [
     {
-      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPn\"",
-      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe160AAA=",
-      "createdDateTime": "2026-11-27T01:31:40Z",
-      "lastModifiedDateTime": "2026-11-27T01:31:42Z",
-      "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPn",
+      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeq4W\"",
+      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe168AAA=",
+      "createdDateTime": "2026-11-27T01:52:02Z",
+      "lastModifiedDateTime": "2026-11-27T01:52:04Z",
+      "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeq4W",
       "categories": [],
-      "receivedDateTime": "2026-11-27T01:31:40Z",
-      "sentDateTime": "2026-11-27T01:31:39Z",
+      "receivedDateTime": "2026-11-27T01:52:03Z",
+      "sentDateTime": "2026-11-27T01:52:02Z",
       "hasAttachments": false,
       "internetMessageId": "<user@example.test>",
-      "subject": "FS-GM-CAP 20261127-013135 C",
+      "subject": "FS-GM-CAP 20261127-015155 C",
       "bodyPreview": "Capture message C (move, delete).",
       "importance": "normal",
       "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAA=",
-      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAPoYtCk6t69CjntcLHwW8fE=",
+      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAJtgOV_zxUZCjxQb5XBVRoU=",
       "conversationIndex": "AQHPLACEHOLDER==",
       "isDeliveryReceiptRequested": false,
       "isReadReceiptRequested": false,
       "isRead": false,
       "isDraft": false,
-      "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe160AAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
+      "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe168AAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
       "inferenceClassification": "focused",
       "body": {
         "contentType": "html",
@@ -71,27 +71,27 @@
       "attachments": []
     },
     {
-      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPj\"",
-      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe16zAAA=",
-      "createdDateTime": "2026-11-27T01:31:39Z",
-      "lastModifiedDateTime": "2026-11-27T01:31:41Z",
-      "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPj",
+      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeq4U\"",
+      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe167AAA=",
+      "createdDateTime": "2026-11-27T01:52:01Z",
+      "lastModifiedDateTime": "2026-11-27T01:52:03Z",
+      "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeq4U",
       "categories": [],
-      "receivedDateTime": "2026-11-27T01:31:39Z",
-      "sentDateTime": "2026-11-27T01:31:38Z",
+      "receivedDateTime": "2026-11-27T01:52:02Z",
+      "sentDateTime": "2026-11-27T01:52:00Z",
       "hasAttachments": false,
       "internetMessageId": "<user@example.test>",
-      "subject": "FS-GM-CAP 20261127-013135 B",
+      "subject": "FS-GM-CAP 20261127-015155 B",
       "bodyPreview": "Capture message B (forward, reply).",
       "importance": "normal",
       "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAA=",
-      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQADdz3n8uF2tLir59ukjhzTg=",
+      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAKUZmh3ahCRFoCjbXJtVE_Q=",
       "conversationIndex": "AQHPLACEHOLDER==",
       "isDeliveryReceiptRequested": false,
       "isReadReceiptRequested": false,
       "isRead": false,
       "isDraft": false,
-      "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe16zAAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
+      "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe167AAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
       "inferenceClassification": "focused",
       "body": {
         "contentType": "html",
@@ -128,31 +128,90 @@
       "attachments": []
     },
     {
-      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPZ\"",
-      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe16yAAA=",
-      "createdDateTime": "2026-11-27T01:31:38Z",
-      "lastModifiedDateTime": "2026-11-27T01:31:40Z",
-      "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPZ",
+      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeq4Q\"",
+      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe166AAA=",
+      "createdDateTime": "2026-11-27T01:52:01Z",
+      "lastModifiedDateTime": "2026-11-27T01:52:03Z",
+      "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeq4Q",
       "categories": [],
-      "receivedDateTime": "2026-11-27T01:31:39Z",
-      "sentDateTime": "2026-11-27T01:31:37Z",
+      "receivedDateTime": "2026-11-27T01:52:01Z",
+      "sentDateTime": "2026-11-27T01:51:59Z",
       "hasAttachments": false,
       "internetMessageId": "<user@example.test>",
-      "subject": "FS-GM-CAP 20261127-013135 A",
+      "subject": "FS-GM-CAP 20261127-015155 A",
       "bodyPreview": "Capture message A (categories, copy).",
       "importance": "normal",
       "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAA=",
-      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAPW3ol2x3_BMmSiHxju0ATQ=",
+      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAJR-urSh5QVEo-jFdY2fKtQ=",
       "conversationIndex": "AQHPLACEHOLDER==",
       "isDeliveryReceiptRequested": false,
       "isReadReceiptRequested": false,
       "isRead": false,
       "isDraft": false,
-      "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe16yAAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
+      "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe166AAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
       "inferenceClassification": "focused",
       "body": {
         "contentType": "html",
         "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body><p>Capture message A (categories, copy).</p></body></html>"
+      },
+      "sender": {
+        "emailAddress": {
+          "name": "Dylan Spille",
+          "address": "user@example.test"
+        }
+      },
+      "from": {
+        "emailAddress": {
+          "name": "Dylan Spille",
+          "address": "user@example.test"
+        }
+      },
+      "toRecipients": [
+        {
+          "emailAddress": {
+            "name": "Alicia Archer",
+            "address": "user@example.test"
+          }
+        }
+      ],
+      "ccRecipients": [],
+      "bccRecipients": [],
+      "replyTo": [],
+      "flag": {
+        "flagStatus": "notFlagged"
+      },
+      "email_as_attachment": {},
+      "parsed_attachment_data": [],
+      "attachments": []
+    },
+    {
+      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABequz\"",
+      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe162AAA=",
+      "createdDateTime": "2026-11-27T01:44:24Z",
+      "lastModifiedDateTime": "2026-11-27T01:46:36Z",
+      "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABequz",
+      "categories": [
+        "FS-Reviewed-Clean"
+      ],
+      "receivedDateTime": "2026-11-27T01:44:24Z",
+      "sentDateTime": "2026-11-27T01:44:23Z",
+      "hasAttachments": false,
+      "internetMessageId": "<user@example.test>",
+      "subject": "FS-GM-LIVE 20261127-014418 lunch on friday",
+      "bodyPreview": "Lunch on Friday?",
+      "importance": "normal",
+      "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAA=",
+      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAGjNDHFXwSxHuda3RSwqsWs=",
+      "conversationIndex": "AQHPLACEHOLDER==",
+      "isDeliveryReceiptRequested": false,
+      "isReadReceiptRequested": false,
+      "isRead": false,
+      "isDraft": false,
+      "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe162AAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
+      "inferenceClassification": "focused",
+      "body": {
+        "contentType": "html",
+        "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body><p>Lunch on Friday?</p></body></html>"
       },
       "sender": {
         "emailAddress": {
@@ -495,63 +554,6 @@
       "body": {
         "contentType": "text",
         "content": "Notes from today's sprint review are attached. Action items are in the tracker. FS-E7E2-20261126-2257"
-      },
-      "sender": {
-        "emailAddress": {
-          "name": "Dylan Spille",
-          "address": "user@example.test"
-        }
-      },
-      "from": {
-        "emailAddress": {
-          "name": "Dylan Spille",
-          "address": "user@example.test"
-        }
-      },
-      "toRecipients": [
-        {
-          "emailAddress": {
-            "name": "Alicia Archer",
-            "address": "user@example.test"
-          }
-        }
-      ],
-      "ccRecipients": [],
-      "bccRecipients": [],
-      "replyTo": [],
-      "flag": {
-        "flagStatus": "notFlagged"
-      },
-      "email_as_attachment": {},
-      "parsed_attachment_data": [],
-      "attachments": []
-    },
-    {
-      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeoaB\"",
-      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe16rAAA=",
-      "createdDateTime": "2026-11-26T22:57:56Z",
-      "lastModifiedDateTime": "2026-11-26T22:57:59Z",
-      "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeoaB",
-      "categories": [],
-      "receivedDateTime": "2026-11-26T22:57:56Z",
-      "sentDateTime": "2026-11-26T22:57:53Z",
-      "hasAttachments": false,
-      "internetMessageId": "<user@example.test>",
-      "subject": "Lunch Thursday?",
-      "bodyPreview": "Want to grab lunch at the usual place Thursday noon? FS-E7E2-20261126-2257",
-      "importance": "normal",
-      "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAA=",
-      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAFfT2GPwscBJmCWInCCmBVA=",
-      "conversationIndex": "AQHPLACEHOLDER==",
-      "isDeliveryReceiptRequested": false,
-      "isReadReceiptRequested": false,
-      "isRead": false,
-      "isDraft": false,
-      "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe16rAAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
-      "inferenceClassification": "focused",
-      "body": {
-        "contentType": "text",
-        "content": "Want to grab lunch at the usual place Thursday noon? FS-E7E2-20261126-2257"
       },
       "sender": {
         "emailAddress": {

@@ -250,3 +250,246 @@ playbooks:
 
   - name: End
     type: end
+
+# ---------------------------------------------------------------------------
+# UC-2 Mailbox rule forensics (post-compromise forwarding rules)
+# ---------------------------------------------------------------------------
+- name: "Graph Mail - Mailbox rule forensics"
+  description: >-
+    After an account compromise, lists the Inbox rules of a mailbox and removes every
+    rule that forwards mail to another address (the usual exfiltration pattern). Logs
+    an alert with the removed rule names and notifies the owner. A mailbox with no
+    forwarding rules logs a clean result.
+  is_active: false
+  parameters:
+    mailbox: string
+    notify: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: Graph Mail - Mailbox rule forensics
+    inputVariables:
+      - {name: mailbox}
+      - {name: notify}
+    next: List Inbox Rules
+
+  - name: List Inbox Rules
+    type: connector
+    connector: microsoft-graph-mail
+    operation: execute_api_request
+    config: "M365 Lab"
+    params:
+      endpoint: "/v1.0/users/{{ vars.input.params.mailbox }}/mailFolders/inbox/messageRules"
+      method: GET
+    mock_result:
+      data:
+        value:
+          - id: AQAAAFAKE-rule-1
+            displayName: "FS-GM-SEED forward invoices"
+            sequence: 2
+            isEnabled: true
+            conditions: {subjectContains: [invoice]}
+            actions:
+              forwardTo: [{emailAddress: {address: user@example.test}}]
+              stopProcessingRules: true
+    next: Count Forwarding Rules
+
+  - name: Count Forwarding Rules
+    type: set_variable
+    vars:
+      forward_count: "{{ vars.steps.List_Inbox_Rules.data.value | selectattr('actions.forwardTo') | list | length }}"
+    next: Any Forwarding Rule
+
+  - name: Any Forwarding Rule
+    type: decision
+    conditions:
+      - display: forwarding rules present
+        when: "{{ (vars.forward_count | int) > 0 }}"
+        next: Remove Forwarding Rules
+    default: Log Clean Mailbox
+
+  - name: Remove Forwarding Rules
+    type: connector
+    connector: microsoft-graph-mail
+    operation: execute_api_request
+    config: "M365 Lab"
+    params:
+      endpoint: "/v1.0/users/{{ vars.input.params.mailbox }}/mailFolders/inbox/messageRules/{{ vars.item.id }}"
+      method: DELETE
+    for_each:
+      item: "{{ vars.steps.List_Inbox_Rules.data.value | selectattr('actions.forwardTo') | list }}"
+      parallel: false
+    mock_result:
+      data:
+        value: []
+    next: Log Rule Removal
+
+  - name: Log Rule Removal
+    type: create_record
+    module: alerts
+    fields:
+      name: "Mailbox forwarding rules removed: {{ vars.input.params.mailbox }}"
+      description: "Removed {{ vars.forward_count }} inbox rule(s) that forwarded mail: {{ vars.steps.List_Inbox_Rules.data.value | selectattr('actions.forwardTo') | map(attribute='displayName') | join(', ') }}. Account should be reset and sessions revoked."
+    next: Notify Mailbox Owner
+
+  - name: Notify Mailbox Owner
+    type: connector
+    connector: microsoft-graph-mail
+    operation: send_email
+    config: "M365 Lab"
+    params:
+      from: "{{ vars.input.params.notify }}"
+      body_type: "Rich Text"
+      to_recipients: "{{ vars.input.params.notify }}"
+      subject: "Forwarding rules removed from {{ vars.input.params.mailbox }}"
+      body: "<p>Inbox rules that forwarded mail were removed from {{ vars.input.params.mailbox }}. Review the account; sign-in sessions should be revoked and the password reset.</p>"
+    mock_result:
+      data:
+        status: success
+        message: Email successfully sent
+    next: End
+
+  - name: Log Clean Mailbox
+    type: create_record
+    module: alerts
+    fields:
+      name: "Mailbox rule check clean: {{ vars.input.params.mailbox }}"
+      description: "No inbox rule forwarded mail on {{ vars.input.params.mailbox }}."
+    next: End
+
+  - name: End
+    type: end
+
+# ---------------------------------------------------------------------------
+# UC-3 Suspicious sender sweep across mailboxes (parent + per-mailbox child)
+# ---------------------------------------------------------------------------
+- name: "Graph Mail - Suspicious sender sweep"
+  description: >-
+    Sweeps the Inbox of several mailboxes for every message from one sender and moves
+    the matches to Junk. One child playbook run per mailbox; the parent sums the moved
+    counts and notifies the caller.
+  is_active: false
+  parameters:
+    sender: string
+    mailboxes: string
+    notify: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: Graph Mail - Suspicious sender sweep
+    inputVariables:
+      - {name: sender}
+      - {name: mailboxes}
+      - {name: notify}
+    next: Split Mailboxes
+
+  - name: Split Mailboxes
+    type: set_variable
+    vars:
+      mailbox_list: "{{ vars.input.params.mailboxes.split(',') | map('trim') | reject('equalto', '') | list }}"
+    next: Sweep Each Mailbox
+
+  - name: Sweep Each Mailbox
+    type: workflow_reference
+    target: "Graph Mail - Sender sweep (one mailbox)"
+    apply_async: false
+    mailbox: "{{ vars.item }}"
+    sender: "{{ vars.input.params.sender }}"
+    for_each:
+      item: "{{ vars.mailbox_list }}"
+      parallel: false
+    next: Notify Caller
+
+  - name: Notify Caller
+    type: connector
+    connector: microsoft-graph-mail
+    operation: send_email
+    config: "M365 Lab"
+    params:
+      from: "{{ vars.input.params.notify }}"
+      body_type: "Rich Text"
+      to_recipients: "{{ vars.input.params.notify }}"
+      subject: "Sender sweep finished: {{ vars.input.params.sender }}"
+      body: "<p>Sender sweep for {{ vars.input.params.sender }} finished. Moved messages per mailbox: {{ vars.steps.Sweep_Each_Mailbox | map(attribute='moved_count') | list | tojson }}.</p>"
+    mock_result:
+      data:
+        status: success
+        message: Email successfully sent
+    next: End
+
+  - name: End
+    type: end
+
+# Child: one mailbox. Its last step is a set_variable so the parent can read moved_count.
+- name: "Graph Mail - Sender sweep (one mailbox)"
+  description: >-
+    Finds every Inbox message from one sender in one mailbox and moves each to Junk
+    Email. Exports moved_count to the parent playbook.
+  is_active: true
+  parameters:
+    mailbox: string
+    sender: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: Graph Mail - Sender sweep (one mailbox)
+    inputVariables:
+      - {name: mailbox}
+      - {name: sender}
+    next: Find Sender Mail
+
+  - name: Find Sender Mail
+    type: connector
+    connector: microsoft-graph-mail
+    operation: search_emails
+    config: "M365 Lab"
+    params:
+      user_id: "{{ vars.input.params.mailbox }}"
+      source: "Folder Path"
+      folder_id: "Inbox"
+      odata_query: "$filter=from/emailAddress/address eq '{{ vars.input.params.sender }}'"
+      limit: 50
+      mark_read: false
+      parse_inline: false
+    mock_result:
+      data:
+        - id: AAMkFAKE-sweep-1
+          subject: "Invoice overdue"
+          isRead: false
+          categories: []
+          attachments: []
+    next: Move Sender Mail
+
+  - name: Move Sender Mail
+    type: connector
+    connector: microsoft-graph-mail
+    operation: move_email
+    config: "M365 Lab"
+    params:
+      user_id: "{{ vars.input.params.mailbox }}"
+      destination_folder: "Folder Path"
+      folder_id: "Junk Email"
+      message_id: "{{ vars.item.id }}"
+    for_each:
+      item: "{{ vars.steps.Find_Sender_Mail.data }}"
+      parallel: false
+    mock_result:
+      data:
+        id: AAMkFAKE-sweep-1-moved
+        subject: "Invoice overdue"
+        parentFolderId: AAMkFAKE-junk
+        categories: []
+        isRead: false
+    next: Export Count
+
+  - name: Export Count
+    type: set_variable
+    vars:
+      moved_count: "{{ vars.steps.Find_Sender_Mail.data | length }}"
+      mailbox: "{{ vars.input.params.mailbox }}"
