@@ -56,6 +56,9 @@ class State:
             WELL_KNOWN["inbox"]: {"id": WELL_KNOWN["inbox"], "displayName": "Inbox", "parentFolderId": WELL_KNOWN["msgfolderroot"], "wellKnownName": "inbox"},
             WELL_KNOWN["archive"]: {"id": WELL_KNOWN["archive"], "displayName": "Archive", "parentFolderId": WELL_KNOWN["msgfolderroot"], "wellKnownName": "archive"},
             WELL_KNOWN["deleteditems"]: {"id": WELL_KNOWN["deleteditems"], "displayName": "Deleted Items", "parentFolderId": WELL_KNOWN["msgfolderroot"], "wellKnownName": "deleteditems"},
+            WELL_KNOWN["junkemail"]: {"id": WELL_KNOWN["junkemail"], "displayName": "Junk Email", "parentFolderId": WELL_KNOWN["msgfolderroot"], "wellKnownName": "junkemail"},
+            WELL_KNOWN["sentitems"]: {"id": WELL_KNOWN["sentitems"], "displayName": "Sent Items", "parentFolderId": WELL_KNOWN["msgfolderroot"], "wellKnownName": "sentitems"},
+            WELL_KNOWN["drafts"]: {"id": WELL_KNOWN["drafts"], "displayName": "Drafts", "parentFolderId": WELL_KNOWN["msgfolderroot"], "wellKnownName": "drafts"},
             NESTED_ID: {"id": NESTED_ID, "displayName": "Projects", "parentFolderId": WELL_KNOWN["inbox"]},
         }
         self.messages = {

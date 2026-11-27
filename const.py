@@ -6,17 +6,28 @@ FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
 Copyright end
 """
 
-WELL_KNOWN_FOLDERS = {
-    'archive': 'archive',
+# Graph's well-known mail folders, by mailFolder.wellKnownName (the form the Graph URL accepts).
+# A folder path may start with one of these names or with the Outlook display name of the same
+# folder; both are matched case-insensitively. The well-known name is checked first, so a
+# root-level user folder that shares one of these names is reached by its folder id instead.
+_WELL_KNOWN_FOLDER_NAMES = (
+    'archive', 'clutter', 'conflicts', 'conversationhistory', 'deleteditems', 'drafts', 'inbox',
+    'junkemail', 'localfailures', 'msgfolderroot', 'outbox', 'recoverableitemsdeletions', 'scheduled',
+    'searchfolders', 'sentitems', 'serverfailures', 'syncissues',
+)
+_WELL_KNOWN_FOLDER_DISPLAY_NAMES = {
     'conversation history': 'conversationhistory',
     'deleted items': 'deleteditems',
-    'drafts': 'drafts',
-    'inbox': 'inbox',
     'junk email': 'junkemail',
-    'outbox': 'outbox',
+    'local failures': 'localfailures',
     'recover deleted items': 'recoverableitemsdeletions',
+    'search folders': 'searchfolders',
     'sent items': 'sentitems',
+    'server failures': 'serverfailures',
+    'sync issues': 'syncissues',
 }
+WELL_KNOWN_FOLDERS = {name: name for name in _WELL_KNOWN_FOLDER_NAMES}
+WELL_KNOWN_FOLDERS.update(_WELL_KNOWN_FOLDER_DISPLAY_NAMES)
 
 FLAG_STATUS = {
     "Not Flagged": "notFlagged",

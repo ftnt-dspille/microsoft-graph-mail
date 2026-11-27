@@ -137,6 +137,35 @@ def test_send_email_from_a_template_uses_the_template_subject(fake, config, ops,
 
 # -- writes change state --------------------------------------------------------
 
+@pytest.mark.parametrize(
+    "alias, display",
+    [("junkemail", "Junk Email"), ("deleteditems", "Deleted Items"), ("sentitems", "Sent Items"),
+     ("drafts", "Drafts"), ("inbox", "Inbox"), ("archive", "Archive")],
+)
+def test_wellknown_name_and_display_name_resolve_to_the_same_folder(fake, config, ops, alias, display):
+    ms = ops.MicrosoftGraphMail(config)
+    by_alias = ms.build_endpoint_by_path(USER, alias)
+    assert by_alias == ms.build_endpoint_by_path(USER, display)
+    assert by_alias.endswith(WELL_KNOWN[alias])
+    assert ms.get_folder_id_by_path(USER, alias) == WELL_KNOWN[alias]
+
+
+@pytest.mark.parametrize("alias", ["junkemail", "sentitems", "deleteditems", "JunkEmail"])
+def test_move_to_a_wellknown_alias(fake, config, ops, alias):
+    # Graph's own names are case-insensitive in the URL; the connector matches them the same way.
+    expected = WELL_KNOWN[alias.lower()]
+    data = call(ops, config, "move_email", {"user_id": USER, "destination_folder": "Folder Path",
+                                            "folder_id": alias, "message_id": "m-2"})
+    validate("move_email", data)
+    assert STATE.messages["m-2"]["parentFolderId"] == expected
+
+
+def test_an_unknown_wellknown_like_name_is_still_refused(fake, config, ops):
+    ms = ops.MicrosoftGraphMail(config)
+    with pytest.raises(Exception, match="No such folder"):
+        ms.get_folder_id_by_path(USER, "junkmail")
+
+
 def test_move_changes_the_inbox(fake, config, ops):
     data = call(ops, config, "move_email", {"user_id": USER, "destination_folder": "Folder Path",
                                             "folder_id": "Archive", "message_id": "m-1"})

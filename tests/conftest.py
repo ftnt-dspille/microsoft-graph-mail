@@ -89,7 +89,7 @@ def config(fake):
         "expires_in": time.time() + 3600,
         "refresh_token": "fake-refresh",
         "config_id": "fake-config-id",
-        "connector_info": {"connector_name": "microsoft-graph-mail", "connector_version": "1.5.0"},
+        "connector_info": {"connector_name": "microsoft-graph-mail", "connector_version": "1.5.1"},
     }
 
 

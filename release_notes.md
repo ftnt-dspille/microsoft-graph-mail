@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.5.1
+
+#### What's Fixed
+- Folder paths accept Graph's well-known folder names (`wellKnownName`) as well as the Outlook display names. `junkemail`, `deleteditems` and `sentitems` used to fail with "No such folder exist" (only the display names `Junk Email`, `Deleted Items`, `Sent Items` worked). Also accepted: `drafts`, `inbox`, `archive`, `outbox`, `clutter`, `conflicts`, `conversationhistory`, `localfailures`, `msgfolderroot`, `recoverableitemsdeletions`, `scheduled`, `searchfolders`, `serverfailures`, `syncissues`. Matching is case-insensitive.
+- Behaviour change: a root-level user folder whose name matches a well-known name (for example a folder called `Scheduled`) is now matched to the well-known folder. Reach the user folder by its folder id with the `Folder ID` source.
+
 ## 1.5.0 (lab revamp, not released)
 
 #### What's Fixed
