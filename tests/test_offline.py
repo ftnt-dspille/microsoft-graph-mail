@@ -2,6 +2,8 @@
 against the stateful loopback Graph fake (real HTTP), and the outputs validate
 against typed/models.py. Also covers the defects fixed in 1.5.0 and the
 captured live fixtures."""
+import base64
+import ipaddress
 import json
 import re
 from pathlib import Path
@@ -304,3 +306,78 @@ def test_fixtures_are_sanitised():
         text = path.read_text()
         assert not re.search(r"[A-Za-z0-9._%+-]+@(?!example\.test)[A-Za-z0-9.-]+\.[A-Za-z]{2,}", text), path.name
         assert "onmicrosoft" not in text, path.name
+
+
+# -- leak patterns: raw fixture text and base64-decoded text -------------------------
+
+B64_TOKEN = re.compile(r"[A-Za-z0-9_+/=-]{20,}")
+ANY_GUID = re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b")
+PLACEHOLDER_GUID = re.compile(r"00000000-0000-0000-0000-0000000000[0-9a-fA-F]{2}")
+UPN_DOMAIN = re.compile(r"(?<![\w.%+-])[A-Za-z0-9._%+-]+@((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,})")
+RESERVED_DOMAINS = ("example.com", "example.org", "example.net")
+RESERVED_SUFFIXES = (".test", ".example", ".invalid")
+IPV4 = re.compile(r"(?<![\w.])\d{1,3}(?:\.\d{1,3}){3}(?![\w.])")
+DOC_NETWORKS = tuple(ipaddress.ip_network(n) for n in ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24"))
+CAPTURE_DATE = re.compile(
+    r"(?<!\d)202[5-7]-\d{2}-\d{2}(?!\d)|(?<!\d)202[5-7](?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?!\d)")
+
+
+def _outside_doc_networks(raw):
+    try:
+        ip = ipaddress.ip_address(raw)
+    except ValueError:
+        return False
+    return not any(ip in net for net in DOC_NETWORKS)
+
+
+def leak_labels(text):
+    """Leak classes present in text: onmicrosoft.com, tenant or case GUIDs (all-zero
+    placeholders allowed), UPN domains that are not reserved, IPv4 outside the RFC 5737
+    documentation blocks, and 2025-2027 capture dates."""
+    labels = set()
+    if re.search(r"onmicrosoft\.com", text, re.IGNORECASE):
+        labels.add("onmicrosoft.com")
+    if any(not PLACEHOLDER_GUID.fullmatch(g) for g in ANY_GUID.findall(text)):
+        labels.add("GUID")
+    for match in UPN_DOMAIN.finditer(text):
+        domain = match.group(1).lower()
+        if not (domain.startswith("odata.") or domain in RESERVED_DOMAINS or domain.endswith(RESERVED_SUFFIXES)):
+            labels.add("UPN domain")
+    if any(_outside_doc_networks(raw) for raw in IPV4.findall(text)):
+        labels.add("IP address")
+    if CAPTURE_DATE.search(text):
+        labels.add("capture date")
+    return labels
+
+
+def base64_views(text):
+    """UTF-8 text of every base64 token, decoded with the standard and the url-safe alphabet."""
+    for token in B64_TOKEN.findall(text):
+        core = token.rstrip("=")
+        if len(core) % 4 == 1:
+            continue
+        padded = core + "=" * (-len(core) % 4)
+        for decode in (lambda s: base64.b64decode(s, validate=True), base64.urlsafe_b64decode):
+            try:
+                yield decode(padded).decode("utf-8")
+            except ValueError:  # binascii.Error and UnicodeDecodeError are both ValueError
+                continue
+
+
+def test_fixtures_have_no_leak_in_raw_or_base64_decoded_text():
+    problems = []
+    for path in sorted(FIXTURES.rglob("*.json")):
+        text = path.read_text()
+        problems += ["%s: %s" % (path.name, label) for label in sorted(leak_labels(text))]
+        for view in base64_views(text):
+            problems += ["%s: %s inside a base64 blob" % (path.name, label) for label in sorted(leak_labels(view))]
+    assert problems == []
+
+
+def test_leak_check_sees_through_base64():
+    plain = b"From: REDACTED\nTenant: 5b1f0c2e-8d4a-4f6b-9c1e-2a7d3e4f5a6b\nClient: 203.0.114.7"
+    for blob in (base64.b64encode(plain).decode(), base64.urlsafe_b64encode(plain).decode()):
+        found = set()
+        for view in base64_views(json.dumps({"fileContent": blob})):
+            found |= leak_labels(view)
+        assert {"onmicrosoft.com", "GUID", "IP address"} <= found

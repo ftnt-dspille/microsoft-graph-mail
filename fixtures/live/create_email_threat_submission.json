@@ -7,18 +7,18 @@
     "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
     "category": "Not Junk",
     "recipientEmailAddress": "user@example.test",
-    "fileContent": "X-MS-Exchange-Organization-Network-Message-Id: c5ec3be2-392e-4fa4-ab89-08df4caa4583\nFrom: user@example.test\nTo: user@example.test\nSubject: FS-GM-CAP <capture-tag> A\n\nBenign capture message.\n"
+    "fileContent": "X-MS-Exchange-Organization-Network-Message-Id: 00000000-0000-0000-0000-0000000000ff\nFrom: user@example.test\nTo: user@example.test\nSubject: FS-GM-CAP <capture-tag> A\n\nBenign capture message.\n"
   },
   "ok": true,
   "data": {
     "@odata.context": "https://graph.microsoft.com/beta/$metadata#security/threatSubmission/emailThreats/$entity",
     "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
-    "id": "00000000-0000-0000-0000-000000000000",
+    "id": "00000000-0000-0000-0000-0000000000fe",
     "clientSource": "microsoft",
-    "createdDateTime": "2026-11-27T17:17:33.4523796Z",
+    "createdDateTime": "2000-01-01T00:00:00Z",
     "contentType": "email",
     "status": "notStarted",
-    "tenantId": "00000000-0000-0000-0000-000000000000",
+    "tenantId": "00000000-0000-0000-0000-0000000000fd",
     "category": "notJunk",
     "source": "administrator",
     "recipientEmailAddress": "user@example.test",
@@ -28,13 +28,13 @@
     "senderIP": null,
     "receivedDateTime": "0001-01-01T00:00:00Z",
     "originalCategory": "notJunk",
-    "fileContent": "REDACTED",
+    "fileContent": "WC1NUy1FeGNoYW5nZS1Pcmdhbml6YXRpb24tTmV0d29yay1NZXNzYWdlLUlkOiAwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwZmYKRnJvbTogdXNlcjFAZXhhbXBsZS50ZXN0ClRvOiB1c2VyMkBleGFtcGxlLnRlc3QKU3ViamVjdDogRlMtR00tQ0FQIDxjYXB0dXJlLXRhZz4gQQoKQmVuaWduIGNhcHR1cmUgbWVzc2FnZS4=",
     "result": null,
     "adminReview": null,
     "attackSimulationInfo": null,
     "tenantAllowOrBlockListAction": null,
     "createdBy": {
-      "id": "00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-0000000000fc",
       "displayName": null,
       "email": null
     }

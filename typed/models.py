@@ -173,7 +173,8 @@ class ApiPassthrough(_Out):
 # because playbooks pass optional values as empty strings. Extra keys are allowed.
 
 class _In(BaseModel):
-    model_config = ConfigDict(extra="allow", populate_by_name=True)
+    # FortiSOAR's Jinja renders "1" as the integer 1; numeric ids must still validate as str.
+    model_config = ConfigDict(extra="allow", populate_by_name=True, coerce_numbers_to_str=True)
 
 
 def _nonempty(value, field):

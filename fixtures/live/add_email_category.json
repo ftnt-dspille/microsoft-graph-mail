@@ -12,14 +12,14 @@
     "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('alicia%example.test')/messages/$entity",
     "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABewk5\"",
     "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17JAAA=",
-    "createdDateTime": "2026-11-27T17:17:14Z",
-    "lastModifiedDateTime": "2026-11-27T17:17:26Z",
+    "createdDateTime": "2000-01-01T00:00:01Z",
+    "lastModifiedDateTime": "2000-01-01T00:00:02Z",
     "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABewk5",
     "categories": [
       "FS-GM-Capture"
     ],
-    "receivedDateTime": "2026-11-27T17:17:14Z",
-    "sentDateTime": "2026-11-27T17:17:10Z",
+    "receivedDateTime": "2000-01-01T00:00:01Z",
+    "sentDateTime": "2000-01-01T00:00:00Z",
     "hasAttachments": false,
     "internetMessageId": "<user@example.test>",
     "subject": "FS-GM-CAP <capture-tag> A",

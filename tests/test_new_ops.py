@@ -126,6 +126,13 @@ def test_input_check_accepts_loose_optional_values():
         validate_input("delete_inbox_rule", {"user_id": USER})
 
 
+def test_numeric_ids_from_jinja_validate_as_strings():
+    # Jinja renders a numeric id as an int; the str id fields must accept it.
+    out = validate_input("get_message", {"user_id": 1, "message_id": 2})
+    assert out["user_id"] == "1" and out["message_id"] == "2"
+    assert validate_input("delete_inbox_rule", {"user_id": 3, "rule_id": 4})["rule_id"] == "4"
+
+
 def test_execute_api_request_input_needs_an_endpoint():
     with pytest.raises(ValidationError):
         validate_input("execute_api_request", {"method": "GET"})

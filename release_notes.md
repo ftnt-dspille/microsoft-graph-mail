@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.6.1
+
+- Numeric ids are accepted. FortiSOAR's Jinja renders "1" as the integer 1; the input models now coerce it to a string instead of failing validation.
+- Live fixtures re-sanitised: tenant, user and message GUIDs, a real sender address inside a base64 `fileContent`, capture timestamps and a routable IP are replaced with placeholders. The offline sanitize check now decodes base64 tokens as well.
+
 ## 1.6.0
 
 #### What's New

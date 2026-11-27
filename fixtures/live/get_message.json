@@ -11,10 +11,10 @@
     "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('alicia%example.test')/messages(id,subject,bodyPreview,body,from,sender,toRecipients,ccRecipients,bccRecipients,replyTo,receivedDateTime,sentDateTime,createdDateTime,parentFolderId,conversationId,internetMessageId,internetMessageHeaders,webLink,importance,isRead,isDraft,hasAttachments,categories,flag)/$entity",
     "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABewmW\"",
     "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17MAAA=",
-    "createdDateTime": "2026-11-27T17:17:39Z",
+    "createdDateTime": "2000-01-01T00:00:00Z",
     "categories": [],
-    "receivedDateTime": "2026-11-27T17:17:40Z",
-    "sentDateTime": "2026-11-27T17:17:39Z",
+    "receivedDateTime": "2000-01-01T00:00:01Z",
+    "sentDateTime": "2000-01-01T00:00:00Z",
     "hasAttachments": true,
     "internetMessageId": "<user@example.test>",
     "subject": "FS-GM-CAP <capture-tag> attachments",
@@ -120,7 +120,7 @@
       },
       {
         "name": "X-MS-Exchange-Organization-Network-Message-Id",
-        "value": "6c5a5a6f-ba2e-4cd2-f98b-08df4caa5690"
+        "value": "00000000-0000-0000-0000-0000000000fb"
       },
       {
         "name": "X-MS-PublicTrafficType",
@@ -152,7 +152,7 @@
       },
       {
         "name": "X-MS-Office365-Filtering-Correlation-Id",
-        "value": "6c5a5a6f-ba2e-4cd2-f98b-08df4caa5690"
+        "value": "00000000-0000-0000-0000-0000000000fb"
       },
       {
         "name": "X-MS-Exchange-AtpMessageProperties",
@@ -164,7 +164,7 @@
       },
       {
         "name": "X-Forefront-Antispam-Report",
-        "value": "CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW5PR03MB6906.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(6049299003)(23010399003)(366016)(18002099003)(55112099003)(10067099003)(56012099006)(85622065)(41050700001);DIR:INT;"
+        "value": "CIP:192.0.2.1;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW5PR03MB6906.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(6049299003)(23010399003)(366016)(18002099003)(55112099003)(10067099003)(56012099006)(85622065)(41050700001);DIR:INT;"
       },
       {
         "name": "X-MS-Exchange-CrossTenant-OriginalArrivalTime",
@@ -176,7 +176,7 @@
       },
       {
         "name": "X-MS-Exchange-CrossTenant-Id",
-        "value": "00000000-0000-0000-0000-000000000000"
+        "value": "00000000-0000-0000-0000-0000000000fd"
       },
       {
         "name": "X-MS-Exchange-CrossTenant-AuthSource",
@@ -188,7 +188,7 @@
       },
       {
         "name": "X-MS-Exchange-CrossTenant-Network-Message-Id",
-        "value": "6c5a5a6f-ba2e-4cd2-f98b-08df4caa5690"
+        "value": "00000000-0000-0000-0000-0000000000fb"
       },
       {
         "name": "X-MS-Exchange-CrossTenant-MailboxType",
@@ -258,7 +258,7 @@
         "@odata.type": "#microsoft.graph.fileAttachment",
         "@odata.mediaContentType": "text/plain",
         "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17MAAABEgAQAAFZUqGO8JhGi4_gC9xdYUk=",
-        "lastModifiedDateTime": "2026-11-27T17:17:39Z",
+        "lastModifiedDateTime": "2000-01-01T00:00:00Z",
         "name": "invoice-2026.txt",
         "contentType": "text/plain",
         "size": 224,
