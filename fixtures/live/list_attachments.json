@@ -1,0 +1,24 @@
+{
+  "operation": "list_attachments",
+  "connector": "microsoft-graph-mail",
+  "version": "1.6.0",
+  "params": {
+    "user_id": "user@example.test",
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17MAAA="
+  },
+  "ok": true,
+  "data": [
+    {
+      "@odata.type": "#microsoft.graph.fileAttachment",
+      "@odata.mediaContentType": "text/plain",
+      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17MAAABEgAQAAFZUqGO8JhGi4_gC9xdYUk=",
+      "lastModifiedDateTime": "2026-11-27T17:17:39Z",
+      "name": "invoice-2026.txt",
+      "contentType": "text/plain",
+      "size": 224,
+      "isInline": false,
+      "contentId": null,
+      "contentLocation": null
+    }
+  ]
+}

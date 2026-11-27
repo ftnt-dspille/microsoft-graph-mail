@@ -1,0 +1,14 @@
+{
+  "operation": "create_email_threat_submission",
+  "connector": "microsoft-graph-mail",
+  "version": "1.6.0",
+  "params": {
+    "input": "Email Content Threat Submission",
+    "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
+    "category": "Not Junk",
+    "recipientEmailAddress": "user@example.test",
+    "fileContent": "x"
+  },
+  "ok": false,
+  "error": "BadRequest: Invalid value for arg:X-MS-Exchange-Organization-Network-Message-Id, value:00000000-0000-0000-0000-000000000000\r\nParameter name: X-MS-Exchange-Organization-Network-Message-Id  Connector :: microsoft-graph-mailV1.6.0"
+}

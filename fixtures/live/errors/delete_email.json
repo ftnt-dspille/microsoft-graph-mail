@@ -1,0 +1,13 @@
+{
+  "operation": "delete_email",
+  "connector": "microsoft-graph-mail",
+  "version": "1.6.0",
+  "params": {
+    "user_id": "user@example.test",
+    "source": "Folder Path",
+    "folder_id": "Inbox",
+    "message_id": "AAMk-no-such-message"
+  },
+  "ok": false,
+  "error": "ErrorInvalidIdMalformed: Id is malformed.  Connector :: microsoft-graph-mailV1.6.0"
+}

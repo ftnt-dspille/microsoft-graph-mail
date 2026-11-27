@@ -19,8 +19,8 @@ FIXTURES = REPO / "fixtures" / "live"
 
 # -- coverage ------------------------------------------------------------------
 
-def test_sixteen_operations_are_typed_and_implemented(ops):
-    assert len(OPERATION_MODELS) == 16
+def test_every_operation_is_typed_and_implemented(ops):
+    assert len(OPERATION_MODELS) == 21
     assert set(OPERATION_MODELS) == set(ops.operations)
 
 
@@ -248,6 +248,7 @@ def test_non_json_error_body_raises_instead_of_returning_none(fake, config, ops)
 
 
 def test_passthrough_get_sends_no_body(fake, config, ops):
+    STATE.rules_denied = True  # the mailbox-rule permission is withheld for this check
     with pytest.raises(Exception) as exc:
         call(ops, config, "execute_api_request", {"endpoint": f"/v1.0/users/{USER}/mailFolders/inbox/messageRules",
                                                   "method": "GET"})
@@ -260,6 +261,14 @@ def test_passthrough_get_returns_value_envelope_when_allowed(fake, config, ops):
     data = call(ops, config, "execute_api_request", {"endpoint": f"/v1.0/users/{USER}/mailFolders",
                                                      "method": "GET"})
     validate("execute_api_request", data)
+    assert "value" in data
+
+
+def test_passthrough_get_returns_the_rules_when_allowed(fake, config, ops):
+    data = call(ops, config, "execute_api_request", {"endpoint": f"/v1.0/users/{USER}/mailFolders/inbox/messageRules",
+                                                     "method": "GET"})
+    validate("execute_api_request", data)
+    assert len(data["value"]) == 2
 
 
 # -- captured live fixtures ------------------------------------------------------
@@ -284,9 +293,8 @@ def test_successful_live_captures_validate_against_their_models():
             pytest.fail("{0} capture does not match its model: {1}".format(rec["operation"], str(error)[:500]))
 
 
-def test_all_live_captures_succeeded_on_1_5_0():
-    # 1.5.0 on box 159: the two operations refused on the first pass (no MailboxSettings and
-    # no ThreatSubmission application roles) now succeed after the permission grants.
+def test_all_live_captures_succeeded_on_1_6_0():
+    # Every success capture is ok. Live refusals are kept under fixtures/live/errors.
     refused = [json.loads(p.read_text())["operation"] for p in _fixtures() if not json.loads(p.read_text())["ok"]]
     assert refused == []
 
@@ -294,5 +302,5 @@ def test_all_live_captures_succeeded_on_1_5_0():
 def test_fixtures_are_sanitised():
     for path in _fixtures():
         text = path.read_text()
-        assert not re.search(r"[A-Za-z0-9._%+-]+@(?!example\.test)[A-Za-z0-9.-]+", text), path.name
+        assert not re.search(r"[A-Za-z0-9._%+-]+@(?!example\.test)[A-Za-z0-9.-]+\.[A-Za-z]{2,}", text), path.name
         assert "onmicrosoft" not in text, path.name

@@ -1,11 +1,11 @@
 {
   "operation": "send_email",
   "connector": "microsoft-graph-mail",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "params": {
     "from": "user@example.test",
     "body_type": "Rich Text",
-    "subject": "FS-GM-CAP 20261127-015155 A",
+    "subject": "FS-GM-CAP <capture-tag> A",
     "body": "<p>Capture message A (categories, copy).</p>",
     "to_recipients": "user@example.test",
     "cc_recipients": "",

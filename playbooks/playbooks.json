@@ -37,7 +37,7 @@
             "reporter"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795744702,
+          "lastModifyDate": 1795799574,
           "collection": "/api/3/workflow_collections/7890f276-f6ad-5a88-af86-3286dfae4fb1",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/781887ea-a8d1-52ac-b557-1e761b6ccde6",
@@ -105,19 +105,16 @@
               "description": null,
               "arguments": {
                 "connector": "microsoft-graph-mail",
-                "operation": "execute_api_request",
-                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "operation": "get_message",
+                "config": "6ac36429-bd83-49c1-ac7c-59c29f02a3bd",
                 "params": {
-                  "endpoint": "/v1.0/users/{{ vars.input.params.mailbox }}/messages/{{ vars.input.params.message_id }}",
-                  "method": "GET",
-                  "query_params": {
-                    "$select": "id,subject,bodyPreview,from,replyTo,receivedDateTime,hasAttachments,internetMessageHeaders,categories,parentFolderId"
-                  }
+                  "user_id": "{{ vars.input.params.mailbox }}",
+                  "message_id": "{{ vars.input.params.message_id }}"
                 },
-                "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-1\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"bodyPreview\": \"Wire the funds today.\",\n    \"from\": {\n      \"emailAddress\": {\n        \"address\": \"admin@contoso.example.test\"\n      }\n    },\n    \"replyTo\": [],\n    \"receivedDateTime\": \"2026-11-26T19:00:00Z\",\n    \"hasAttachments\": false,\n    \"internetMessageHeaders\": [\n      {\n        \"name\": \"Authentication-Results\",\n        \"value\": \"spf=pass; dkim=pass; dmarc=fail action=none\"\n      }\n    ],\n    \"categories\": [],\n    \"parentFolderId\": \"AAMkFAKE-inbox\"\n  }\n}",
-                "version": "1.5.0",
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-1\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"bodyPreview\": \"Wire the funds today.\",\n    \"from\": {\n      \"emailAddress\": {\n        \"address\": \"admin@contoso.example.test\"\n      }\n    },\n    \"replyTo\": [],\n    \"receivedDateTime\": \"2026-11-26T19:00:00Z\",\n    \"hasAttachments\": false,\n    \"internetMessageHeaders\": [\n      {\n        \"name\": \"Authentication-Results\",\n        \"value\": \"spf=pass; dkim=pass; dmarc=fail action=none\"\n      }\n    ],\n    \"attachments\": [],\n    \"categories\": [],\n    \"parentFolderId\": \"AAMkFAKE-inbox\"\n  }\n}",
+                "version": "1.6.0",
                 "name": "Microsoft Graph Mail",
-                "operationTitle": "Execute an API Request",
+                "operationTitle": "Get Message",
                 "step_variables": [],
                 "pickFromTenant": false
               },
@@ -180,7 +177,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "move_email",
-                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "config": "6ac36429-bd83-49c1-ac7c-59c29f02a3bd",
                 "params": {
                   "user_id": "{{ vars.input.params.mailbox }}",
                   "destination_folder": "Folder Path",
@@ -188,7 +185,7 @@
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-quarantined\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [],\n    \"isRead\": false\n  }\n}",
-                "version": "1.5.0",
+                "version": "1.6.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Move Email",
                 "step_variables": [],
@@ -208,14 +205,14 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "add_email_category",
-                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "config": "6ac36429-bd83-49c1-ac7c-59c29f02a3bd",
                 "params": {
                   "user_id": "{{ vars.input.params.mailbox }}",
                   "message_id": "{{ vars.steps.Quarantine_Message.data.id }}",
                   "category": "FS-Phish-Quarantined"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-quarantined\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [\n      \"FS-Phish-Quarantined\"\n    ],\n    \"isRead\": false\n  }\n}",
-                "version": "1.5.0",
+                "version": "1.6.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Add Email Category",
                 "step_variables": [],
@@ -253,7 +250,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "send_email",
-                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "config": "6ac36429-bd83-49c1-ac7c-59c29f02a3bd",
                 "params": {
                   "from": "{{ vars.input.params.mailbox }}",
                   "body_type": "Rich Text",
@@ -262,7 +259,7 @@
                   "body": "<p>Thanks for reporting. The message was moved to Junk and tagged for review. Do not click links or open attachments from it.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "1.5.0",
+                "version": "1.6.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -282,14 +279,14 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "add_email_category",
-                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "config": "6ac36429-bd83-49c1-ac7c-59c29f02a3bd",
                 "params": {
                   "user_id": "{{ vars.input.params.mailbox }}",
                   "message_id": "{{ vars.input.params.message_id }}",
                   "category": "FS-Reviewed-Clean"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-1\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-inbox\",\n    \"categories\": [\n      \"FS-Reviewed-Clean\"\n    ],\n    \"isRead\": false\n  }\n}",
-                "version": "1.5.0",
+                "version": "1.6.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Add Email Category",
                 "step_variables": [],
@@ -327,7 +324,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "send_email",
-                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "config": "6ac36429-bd83-49c1-ac7c-59c29f02a3bd",
                 "params": {
                   "from": "{{ vars.input.params.mailbox }}",
                   "body_type": "Rich Text",
@@ -336,7 +333,7 @@
                   "body": "<p>Thanks for reporting. We reviewed the message and found no phishing indicators. It stays in your mailbox.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "1.5.0",
+                "version": "1.6.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -520,7 +517,7 @@
             "body"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795744702,
+          "lastModifyDate": 1795799574,
           "collection": "/api/3/workflow_collections/7890f276-f6ad-5a88-af86-3286dfae4fb1",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/5028a3c9-1d40-5ae1-892d-366e798018c1",
@@ -593,7 +590,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "send_email",
-                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "config": "6ac36429-bd83-49c1-ac7c-59c29f02a3bd",
                 "params": {
                   "from": "{{ vars.input.params.from_mailbox }}",
                   "body_type": "Rich Text",
@@ -602,7 +599,7 @@
                   "body": "{{ vars.input.params.body }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "1.5.0",
+                "version": "1.6.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -684,7 +681,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795744702,
+          "lastModifyDate": 1795799574,
           "collection": "/api/3/workflow_collections/7890f276-f6ad-5a88-af86-3286dfae4fb1",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/8c7cce99-9ad0-5a9d-b2ac-97fda86e8206",
@@ -748,16 +745,15 @@
               "description": null,
               "arguments": {
                 "connector": "microsoft-graph-mail",
-                "operation": "execute_api_request",
-                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "operation": "list_inbox_rules",
+                "config": "6ac36429-bd83-49c1-ac7c-59c29f02a3bd",
                 "params": {
-                  "endpoint": "/v1.0/users/{{ vars.input.params.mailbox }}/mailFolders/inbox/messageRules",
-                  "method": "GET"
+                  "user_id": "{{ vars.input.params.mailbox }}"
                 },
-                "mock_result": "{\n  \"data\": {\n    \"value\": [\n      {\n        \"id\": \"AQAAAFAKE-rule-1\",\n        \"displayName\": \"FS-GM-SEED forward invoices\",\n        \"sequence\": 2,\n        \"isEnabled\": true,\n        \"conditions\": {\n          \"subjectContains\": [\n            \"invoice\"\n          ]\n        },\n        \"actions\": {\n          \"forwardTo\": [\n            {\n              \"emailAddress\": {\n                \"address\": \"user@example.test\"\n              }\n            }\n          ],\n          \"stopProcessingRules\": true\n        }\n      }\n    ]\n  }\n}",
-                "version": "1.5.0",
+                "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AQAAAFAKE-rule-1\",\n      \"displayName\": \"FS-GM-SEED forward invoices\",\n      \"sequence\": 2,\n      \"isEnabled\": true,\n      \"conditions\": {\n        \"subjectContains\": [\n          \"invoice\"\n        ]\n      },\n      \"actions\": {\n        \"forwardTo\": [\n          {\n            \"emailAddress\": {\n              \"address\": \"user@example.test\"\n            }\n          }\n        ],\n        \"stopProcessingRules\": true\n      },\n      \"forwardsOrRedirects\": true,\n      \"deletesMail\": false\n    }\n  ]\n}",
+                "version": "1.6.0",
                 "name": "Microsoft Graph Mail",
-                "operationTitle": "Execute an API Request",
+                "operationTitle": "List Inbox Rules",
                 "step_variables": [],
                 "pickFromTenant": false
               },
@@ -773,7 +769,7 @@
               "name": "Count Forwarding Rules",
               "description": null,
               "arguments": {
-                "forward_count": "{{ vars.steps.List_Inbox_Rules.data.value | selectattr('actions.forwardTo') | list | length }}"
+                "forward_count": "{{ vars.steps.List_Inbox_Rules.data | selectattr('forwardsOrRedirects') | list | length }}"
               },
               "status": null,
               "top": "380",
@@ -815,20 +811,20 @@
               "description": null,
               "arguments": {
                 "connector": "microsoft-graph-mail",
-                "operation": "execute_api_request",
-                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "operation": "delete_inbox_rule",
+                "config": "6ac36429-bd83-49c1-ac7c-59c29f02a3bd",
                 "params": {
-                  "endpoint": "/v1.0/users/{{ vars.input.params.mailbox }}/mailFolders/inbox/messageRules/{{ vars.item.id }}",
-                  "method": "DELETE"
+                  "user_id": "{{ vars.input.params.mailbox }}",
+                  "rule_id": "{{ vars.item.id }}"
                 },
-                "mock_result": "{\n  \"data\": {\n    \"value\": []\n  }\n}",
-                "version": "1.5.0",
+                "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Inbox rule deleted\",\n    \"rule_id\": \"AQAAAFAKE-rule-1\"\n  }\n}",
+                "version": "1.6.0",
                 "name": "Microsoft Graph Mail",
-                "operationTitle": "Execute an API Request",
+                "operationTitle": "Delete Inbox Rule",
                 "step_variables": [],
                 "pickFromTenant": false,
                 "for_each": {
-                  "item": "{{ vars.steps.List_Inbox_Rules.data.value | selectattr('actions.forwardTo') | list }}",
+                  "item": "{{ vars.steps.List_Inbox_Rules.data | selectattr('forwardsOrRedirects') | list }}",
                   "parallel": false,
                   "condition": ""
                 }
@@ -847,7 +843,7 @@
               "arguments": {
                 "resource": {
                   "name": "Mailbox forwarding rules removed: {{ vars.input.params.mailbox }}",
-                  "description": "Removed {{ vars.forward_count }} inbox rule(s) that forwarded mail: {{ vars.steps.List_Inbox_Rules.data.value | selectattr('actions.forwardTo') | map(attribute='displayName') | join(', ') }}. Account should be reset and sessions revoked."
+                  "description": "Removed {{ vars.forward_count }} inbox rule(s) that forwarded mail: {{ vars.steps.List_Inbox_Rules.data | selectattr('forwardsOrRedirects') | map(attribute='displayName') | join(', ') }}. Account should be reset and sessions revoked."
                 },
                 "collection": "/api/3/alerts"
               },
@@ -865,7 +861,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "send_email",
-                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "config": "6ac36429-bd83-49c1-ac7c-59c29f02a3bd",
                 "params": {
                   "from": "{{ vars.input.params.notify }}",
                   "body_type": "Rich Text",
@@ -874,7 +870,7 @@
                   "body": "<p>Inbox rules that forwarded mail were removed from {{ vars.input.params.mailbox }}. Review the account; sign-in sessions should be revoked and the password reset.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "1.5.0",
+                "version": "1.6.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -1045,7 +1041,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795744702,
+          "lastModifyDate": 1795799574,
           "collection": "/api/3/workflow_collections/7890f276-f6ad-5a88-af86-3286dfae4fb1",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/8e3ae9ab-e4b3-5948-86d0-1d52e0cccc95",
@@ -1152,7 +1148,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "send_email",
-                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "config": "6ac36429-bd83-49c1-ac7c-59c29f02a3bd",
                 "params": {
                   "from": "{{ vars.input.params.notify }}",
                   "body_type": "Rich Text",
@@ -1161,7 +1157,7 @@
                   "body": "<p>Sender sweep for {{ vars.input.params.sender }} finished. Moved messages per mailbox: {{ vars.steps.Sweep_Each_Mailbox | map(attribute='moved_count') | list | tojson }}.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "1.5.0",
+                "version": "1.6.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -1263,7 +1259,7 @@
             "sender"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795744702,
+          "lastModifyDate": 1795799574,
           "collection": "/api/3/workflow_collections/7890f276-f6ad-5a88-af86-3286dfae4fb1",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/064a6cb1-a8d4-5100-be8d-f6e92ebcb85e",
@@ -1328,7 +1324,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "search_emails",
-                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "config": "6ac36429-bd83-49c1-ac7c-59c29f02a3bd",
                 "params": {
                   "user_id": "{{ vars.input.params.mailbox }}",
                   "source": "Folder Path",
@@ -1339,7 +1335,7 @@
                   "parse_inline": false
                 },
                 "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AAMkFAKE-sweep-1\",\n      \"subject\": \"Invoice overdue\",\n      \"isRead\": false,\n      \"categories\": [],\n      \"attachments\": []\n    }\n  ]\n}",
-                "version": "1.5.0",
+                "version": "1.6.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Search Emails",
                 "step_variables": [],
@@ -1359,7 +1355,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail",
                 "operation": "move_email",
-                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "config": "6ac36429-bd83-49c1-ac7c-59c29f02a3bd",
                 "params": {
                   "user_id": "{{ vars.input.params.mailbox }}",
                   "destination_folder": "Folder Path",
@@ -1367,7 +1363,7 @@
                   "message_id": "{{ vars.item.id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-sweep-1-moved\",\n    \"subject\": \"Invoice overdue\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [],\n    \"isRead\": false\n  }\n}",
-                "version": "1.5.0",
+                "version": "1.6.0",
                 "name": "Microsoft Graph Mail",
                 "operationTitle": "Move Email",
                 "step_variables": [],

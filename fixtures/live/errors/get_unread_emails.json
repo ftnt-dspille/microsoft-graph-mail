@@ -1,0 +1,16 @@
+{
+  "operation": "get_unread_emails",
+  "connector": "microsoft-graph-mail",
+  "version": "1.6.0",
+  "params": {
+    "user_id": "user@example.test",
+    "source": "Folder Path",
+    "folder_id": "Inbox",
+    "limit": 5,
+    "mark_as_read": false,
+    "parse_inline": false,
+    "save_email": false
+  },
+  "ok": false,
+  "error": "ErrorInvalidUser: The requested user 'user@example.test' is invalid.  Connector :: microsoft-graph-mailV1.6.0"
+}

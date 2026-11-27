@@ -1,0 +1,12 @@
+{
+  "operation": "get_attachment",
+  "connector": "microsoft-graph-mail",
+  "version": "1.6.0",
+  "params": {
+    "user_id": "user@example.test",
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17JAAA=",
+    "attachment_id": "AAMk-no-such-attachment"
+  },
+  "ok": false,
+  "error": "ErrorItemNotFound: The specified object was not found in the store., The process failed to get the correct properties.  Connector :: microsoft-graph-mailV1.6.0"
+}

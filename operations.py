@@ -7,6 +7,7 @@ Copyright end
 """
 
 import base64
+import hashlib
 import json
 import requests
 import uuid
@@ -801,6 +802,154 @@ def get_email_templates(config, params, **kwargs):
         email_template_names.append(email_template['name'])
     return email_template_names
 
+MESSAGE_SELECT = ('id,subject,bodyPreview,body,from,sender,toRecipients,ccRecipients,bccRecipients,replyTo,'
+                  'receivedDateTime,sentDateTime,createdDateTime,parentFolderId,conversationId,'
+                  'internetMessageId,internetMessageHeaders,webLink,importance,isRead,isDraft,'
+                  'hasAttachments,categories,flag')
+ATTACHMENT_CONTENT_KEY = 'contentBytes'
+REFERENCE_ATTACHMENT = '#microsoft.graph.referenceAttachment'
+ITEM_ATTACHMENT_TYPE = '#microsoft.graph.itemAttachment'
+FILE_ATTACHMENT_TYPE = '#microsoft.graph.fileAttachment'
+INBOX_RULES_PATH = '/v1.0/users/{0}/mailFolders/inbox/messageRules'
+
+
+def _strip_content(attachment):
+    """Graph returns the base64 bytes of file attachments in list responses. Metadata only."""
+    attachment = dict(attachment)
+    attachment.pop(ATTACHMENT_CONTENT_KEY, None)
+    return attachment
+
+
+def list_message_attachments(ms, user_id, message_id):
+    resp = ms.make_rest_call(f'/v1.0/users/{user_id}/messages/{message_id}/attachments', method='GET')
+    values = (resp or {}).get('value') or []
+    return [_strip_content(item) for item in values]
+
+
+def get_message(config, params, **kwargs):
+    """One message with its internet headers (for phishing triage) and attachment metadata."""
+    try:
+        ms = MicrosoftGraphMail(config)
+        user_id = params.get('user_id')
+        message_id = params.get('message_id')
+        message = ms.make_rest_call(f'/v1.0/users/{user_id}/messages/{message_id}', method='GET',
+                                    params={'$select': MESSAGE_SELECT})
+        if not isinstance(message, dict):
+            raise ConnectorError('Unexpected response for message {0}'.format(message_id))
+        message['attachments'] = list_message_attachments(ms, user_id, message_id) if message.get(
+            'hasAttachments') else []
+        return message
+    except ConnectorError:
+        raise
+    except Exception as err:
+        logger.error("{0}".format(err))
+        raise ConnectorError(err)
+
+
+def list_attachments(config, params, **kwargs):
+    try:
+        ms = MicrosoftGraphMail(config)
+        return list_message_attachments(ms, params.get('user_id'), params.get('message_id'))
+    except Exception as err:
+        logger.error("{0}".format(err))
+        raise ConnectorError(err)
+
+
+def _safe_file_name(name, fallback):
+    name = (name or fallback).replace('\\', '/').split('/')[-1].strip()
+    return name or fallback
+
+
+def _write_tmp_file(content: bytes, file_name: str) -> str:
+    """Write bytes to the FortiSOAR temp root under a unique name and return that name."""
+    stored = uuid.uuid4().hex + '_' + file_name
+    with open(join(settings.TMP_FILE_ROOT, stored), 'wb') as fp:
+        fp.write(content)
+    return stored
+
+
+def get_attachment(config, params, **kwargs):
+    """Fetch one attachment. File and item attachments are saved to the FortiSOAR file store
+    and returned with cyops_file_path and sha256. Reference attachments are not downloaded."""
+    try:
+        ms = MicrosoftGraphMail(config)
+        user_id = params.get('user_id')
+        message_id = params.get('message_id')
+        attachment_id = params.get('attachment_id')
+        base = f'/v1.0/users/{user_id}/messages/{message_id}/attachments/{attachment_id}'
+        meta = ms.make_rest_call(base, method='GET')
+        if not isinstance(meta, dict):
+            raise ConnectorError('Unexpected response for attachment {0}'.format(attachment_id))
+        odata_type = meta.get('@odata.type', '')
+        out = {'id': meta.get('id', attachment_id), 'name': meta.get('name', ''),
+               'contentType': meta.get('contentType', ''), 'size': meta.get('size'),
+               '@odata.type': odata_type, 'sourceUrl': None, 'providerType': None,
+               'cyops_file_path': None, 'sha256': None}
+        env = kwargs.get('env', {})
+        if odata_type == FILE_ATTACHMENT_TYPE:
+            content = base64.b64decode(meta.get(ATTACHMENT_CONTENT_KEY) or '')
+            file_name = _safe_file_name(meta.get('name'), 'attachment-' + attachment_id[:12])
+            out.update(attachment_type='file', saved=True, note='')
+        elif odata_type == ITEM_ATTACHMENT_TYPE:
+            content = ms.make_rest_call(base + '/$value', method='GET')
+            if not isinstance(content, (bytes, bytearray)):
+                content = str(content).encode()
+            file_name = _safe_file_name(meta.get('name'), 'item-' + attachment_id[:12])
+            if not file_name.lower().endswith('.eml'):
+                file_name += '.eml'
+            out.update(attachment_type='item', saved=True,
+                       note='Attached item (message, event or contact) saved as an .eml file.')
+        elif odata_type == REFERENCE_ATTACHMENT:
+            out.update(attachment_type='reference', saved=False, sourceUrl=meta.get('sourceUrl'),
+                       providerType=meta.get('providerType'),
+                       note='Reference attachment: the file is stored with the provider at sourceUrl, '
+                            'not in the mailbox. Nothing was downloaded.')
+            return out
+        else:
+            out.update(attachment_type='unknown', saved=False,
+                       note='Unsupported attachment type {0}; nothing was downloaded.'.format(odata_type))
+            return out
+        stored = _write_tmp_file(content, file_name)
+        save_file_in_env(env=env, filename=stored)
+        out.update(name=file_name, cyops_file_path=stored, size=len(content),
+                   sha256=hashlib.sha256(content).hexdigest())
+        return out
+    except ConnectorError:
+        raise
+    except Exception as err:
+        logger.error("{0}".format(err))
+        raise ConnectorError(err)
+
+
+def list_inbox_rules(config, params, **kwargs):
+    """Inbox rules with two triage flags. Forwarding and redirect rules are the usual BEC
+    persistence; a rule that deletes mail hides replies."""
+    try:
+        ms = MicrosoftGraphMail(config)
+        resp = ms.make_rest_call(INBOX_RULES_PATH.format(params.get('user_id')), method='GET')
+        rules = (resp or {}).get('value') or []
+        for rule in rules:
+            actions = rule.get('actions') or {}
+            rule['forwardsOrRedirects'] = any(actions.get(key) for key in
+                                              ('forwardTo', 'forwardAsAttachmentTo', 'redirectTo'))
+            rule['deletesMail'] = bool(actions.get('delete'))
+        return rules
+    except Exception as err:
+        logger.error("{0}".format(err))
+        raise ConnectorError(err)
+
+
+def delete_inbox_rule(config, params, **kwargs):
+    try:
+        ms = MicrosoftGraphMail(config)
+        rule_id = params.get('rule_id')
+        ms.make_rest_call(INBOX_RULES_PATH.format(params.get('user_id')) + '/' + rule_id, method='DELETE')
+        return {'status': 'success', 'message': 'Inbox rule deleted', 'rule_id': rule_id}
+    except Exception as err:
+        logger.error("{0}".format(err))
+        raise ConnectorError(err)
+
+
 operations = {
     'get_unread_emails': get_unread_emails,
     'search_emails': search_emails,
@@ -817,5 +966,10 @@ operations = {
     'remove_email_category': remove_email_category,
     'get_email_categories': get_email_categories,
     'execute_api_request': execute_api_request,
-    'get_email_templates': get_email_templates
+    'get_email_templates': get_email_templates,
+    'get_message': get_message,
+    'list_attachments': list_attachments,
+    'get_attachment': get_attachment,
+    'list_inbox_rules': list_inbox_rules,
+    'delete_inbox_rule': delete_inbox_rule,
 }

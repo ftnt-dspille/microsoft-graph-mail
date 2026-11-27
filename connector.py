@@ -7,8 +7,10 @@ Copyright end
 """
 
 from connectors.core.connector import Connector, get_logger, ConnectorError
+from pydantic import ValidationError
 from .microsoft_api_auth import _check_health
 from .operations import operations
+from .typed import validate_input
 from .const import AUTH_BEHALF_OF_USER
 CONFIG_SUPPORTS_TOKEN = True
 try:
@@ -24,9 +26,16 @@ class MSGraphMail(Connector):
         try:
             config['connector_info'] = {"connector_name": self._info_json.get('name'),
                                         "connector_version": self._info_json.get('version')}
-            operation = operations.get(operation)
+            operation_name = operation
+            operation = operations.get(operation_name)
             if not operation:
                 raise ConnectorError("Unsupported Operation")
+            # Parameters are checked against the operation's input model before any request.
+            try:
+                validate_input(operation_name, params)
+            except ValidationError as err:
+                raise ConnectorError('Invalid parameters for {0}: {1}'.format(
+                    operation_name, '; '.join(e.get('msg', '') for e in err.errors())))
             return operation(config, params, **kwargs)
         except Exception as err:
             logger.error(str(err))

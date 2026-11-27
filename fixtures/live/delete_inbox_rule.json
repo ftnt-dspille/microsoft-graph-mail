@@ -1,0 +1,15 @@
+{
+  "operation": "delete_inbox_rule",
+  "connector": "microsoft-graph-mail",
+  "version": "1.6.0",
+  "params": {
+    "user_id": "user@example.test",
+    "rule_id": "AQAAAAF7Xs4="
+  },
+  "ok": true,
+  "data": {
+    "status": "success",
+    "message": "Inbox rule deleted",
+    "rule_id": "AQAAAAF7Xs4="
+  }
+}

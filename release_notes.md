@@ -1,5 +1,19 @@
 # Release notes
 
+## 1.6.0
+
+#### What's New
+- `Get Message` returns one message with its internet message headers (`internetMessageHeaders`, for phishing triage), body, and attachment metadata.
+- `List Attachments` lists a message's attachments as metadata (name, type, size, inline flag). Attachment bytes are not returned.
+- `Get Attachment` fetches one attachment. File attachments and item attachments (saved as `.eml`) are stored in the FortiSOAR file store and returned with `cyops_file_path` and a SHA-256. Reference attachments (links to cloud files) are not downloaded; `sourceUrl` is returned.
+- `List Inbox Rules` and `Delete Inbox Rule` for business email compromise (BEC) cleanup. Each rule carries `forwardsOrRedirects` and `deletesMail` flags.
+- Every operation has a pydantic input model and output model. Parameters are checked before any request, so a missing `message_id` fails with a clear message and no call to Graph.
+- Each operation has a live success capture and a live error mock. The offline suite checks that every operation has both, and that an error mock replays through the connector.
+
+#### What's Changed
+- Phishing report triage fetches the reported message with `Get Message` instead of a raw `Execute an API Request`.
+- Mailbox rule forensics lists and removes forwarding rules with `List Inbox Rules` and `Delete Inbox Rule`.
+
 ## 1.5.1
 
 #### What's Fixed

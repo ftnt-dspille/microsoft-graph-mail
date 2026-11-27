@@ -55,13 +55,11 @@ playbooks:
   - name: Fetch Reported Message
     type: connector
     connector: microsoft-graph-mail
-    operation: execute_api_request
+    operation: get_message
     config: "M365 Lab"
     params:
-      endpoint: "/v1.0/users/{{ vars.input.params.mailbox }}/messages/{{ vars.input.params.message_id }}"
-      method: GET
-      query_params:
-        $select: "id,subject,bodyPreview,from,replyTo,receivedDateTime,hasAttachments,internetMessageHeaders,categories,parentFolderId"
+      user_id: "{{ vars.input.params.mailbox }}"
+      message_id: "{{ vars.input.params.message_id }}"
     mock_result:
       data:
         id: AAMkFAKE-reported-1
@@ -73,6 +71,7 @@ playbooks:
         hasAttachments: false
         internetMessageHeaders:
           - {name: Authentication-Results, value: "spf=pass; dkim=pass; dmarc=fail action=none"}
+        attachments: []
         categories: []
         parentFolderId: AAMkFAKE-inbox
     next: Derive Indicators
@@ -278,28 +277,28 @@ playbooks:
   - name: List Inbox Rules
     type: connector
     connector: microsoft-graph-mail
-    operation: execute_api_request
+    operation: list_inbox_rules
     config: "M365 Lab"
     params:
-      endpoint: "/v1.0/users/{{ vars.input.params.mailbox }}/mailFolders/inbox/messageRules"
-      method: GET
+      user_id: "{{ vars.input.params.mailbox }}"
     mock_result:
       data:
-        value:
-          - id: AQAAAFAKE-rule-1
-            displayName: "FS-GM-SEED forward invoices"
-            sequence: 2
-            isEnabled: true
-            conditions: {subjectContains: [invoice]}
-            actions:
-              forwardTo: [{emailAddress: {address: user@example.test}}]
-              stopProcessingRules: true
+        - id: AQAAAFAKE-rule-1
+          displayName: "FS-GM-SEED forward invoices"
+          sequence: 2
+          isEnabled: true
+          conditions: {subjectContains: [invoice]}
+          actions:
+            forwardTo: [{emailAddress: {address: user@example.test}}]
+            stopProcessingRules: true
+          forwardsOrRedirects: true
+          deletesMail: false
     next: Count Forwarding Rules
 
   - name: Count Forwarding Rules
     type: set_variable
     vars:
-      forward_count: "{{ vars.steps.List_Inbox_Rules.data.value | selectattr('actions.forwardTo') | list | length }}"
+      forward_count: "{{ vars.steps.List_Inbox_Rules.data | selectattr('forwardsOrRedirects') | list | length }}"
     next: Any Forwarding Rule
 
   - name: Any Forwarding Rule
@@ -313,17 +312,19 @@ playbooks:
   - name: Remove Forwarding Rules
     type: connector
     connector: microsoft-graph-mail
-    operation: execute_api_request
+    operation: delete_inbox_rule
     config: "M365 Lab"
     params:
-      endpoint: "/v1.0/users/{{ vars.input.params.mailbox }}/mailFolders/inbox/messageRules/{{ vars.item.id }}"
-      method: DELETE
+      user_id: "{{ vars.input.params.mailbox }}"
+      rule_id: "{{ vars.item.id }}"
     for_each:
-      item: "{{ vars.steps.List_Inbox_Rules.data.value | selectattr('actions.forwardTo') | list }}"
+      item: "{{ vars.steps.List_Inbox_Rules.data | selectattr('forwardsOrRedirects') | list }}"
       parallel: false
     mock_result:
       data:
-        value: []
+        status: success
+        message: Inbox rule deleted
+        rule_id: AQAAAFAKE-rule-1
     next: Log Rule Removal
 
   - name: Log Rule Removal
@@ -331,7 +332,7 @@ playbooks:
     module: alerts
     fields:
       name: "Mailbox forwarding rules removed: {{ vars.input.params.mailbox }}"
-      description: "Removed {{ vars.forward_count }} inbox rule(s) that forwarded mail: {{ vars.steps.List_Inbox_Rules.data.value | selectattr('actions.forwardTo') | map(attribute='displayName') | join(', ') }}. Account should be reset and sessions revoked."
+      description: "Removed {{ vars.forward_count }} inbox rule(s) that forwarded mail: {{ vars.steps.List_Inbox_Rules.data | selectattr('forwardsOrRedirects') | map(attribute='displayName') | join(', ') }}. Account should be reset and sessions revoked."
     next: Notify Mailbox Owner
 
   - name: Notify Mailbox Owner

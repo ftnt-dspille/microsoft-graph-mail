@@ -1,13 +1,13 @@
 {
   "operation": "create_email_threat_submission",
   "connector": "microsoft-graph-mail",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "params": {
     "input": "Email Content Threat Submission",
     "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
     "category": "Not Junk",
     "recipientEmailAddress": "user@example.test",
-    "fileContent": "X-MS-Exchange-Organization-Network-Message-Id: be779535-6242-41b0-fd85-08df4c2906ba\nFrom: user@example.test\nTo: user@example.test\nSubject: FS-GM-CAP 20261127-015155 A\n\nBenign capture message.\n"
+    "fileContent": "X-MS-Exchange-Organization-Network-Message-Id: c5ec3be2-392e-4fa4-ab89-08df4caa4583\nFrom: user@example.test\nTo: user@example.test\nSubject: FS-GM-CAP <capture-tag> A\n\nBenign capture message.\n"
   },
   "ok": true,
   "data": {
@@ -15,7 +15,7 @@
     "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
     "id": "00000000-0000-0000-0000-000000000000",
     "clientSource": "microsoft",
-    "createdDateTime": "2026-11-27T01:52:19.6402367Z",
+    "createdDateTime": "2026-11-27T17:17:33.4523796Z",
     "contentType": "email",
     "status": "notStarted",
     "tenantId": "00000000-0000-0000-0000-000000000000",
@@ -23,7 +23,7 @@
     "source": "administrator",
     "recipientEmailAddress": "user@example.test",
     "internetMessageId": null,
-    "subject": "FS-GM-CAP 20261127-015155 A",
+    "subject": "FS-GM-CAP <capture-tag> A",
     "sender": null,
     "senderIP": null,
     "receivedDateTime": "0001-01-01T00:00:00Z",

@@ -1,0 +1,12 @@
+{
+  "operation": "add_email_category",
+  "connector": "microsoft-graph-mail",
+  "version": "1.6.0",
+  "params": {
+    "user_id": "user@example.test",
+    "message_id": "AAMk-no-such-message",
+    "category": "FS-GM-Capture"
+  },
+  "ok": false,
+  "error": "ErrorInvalidIdMalformed: Id is malformed.  Connector :: microsoft-graph-mailV1.6.0"
+}

@@ -1,12 +1,12 @@
 {
   "operation": "delete_email",
   "connector": "microsoft-graph-mail",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "params": {
     "user_id": "user@example.test",
     "source": "Folder Path",
     "folder_id": "Inbox",
-    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe166AAA="
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17JAAA="
   },
   "ok": true,
   "data": {

@@ -1,11 +1,11 @@
 {
   "operation": "forward_email",
   "connector": "microsoft-graph-mail",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "params": {
     "from_recipients": "user@example.test",
     "to_recipients": "user@example.test",
-    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe167AAA=",
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17KAAA=",
     "body": "Forwarded for review (capture)."
   },
   "ok": true,

@@ -9,9 +9,9 @@ reference and the test asserts the captured error instead.
 """
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator
 
 
 class _Out(BaseModel):
@@ -49,16 +49,24 @@ class Folder(_Out):
 
 
 class Attachment(_Out):
+    """Attachment metadata as Graph lists it (contentBytes is stripped by the connector)."""
     id: Optional[str] = None
     name: Optional[str] = None
     contentType: Optional[str] = None
     size: Optional[int] = None
     isInline: Optional[bool] = None
     contentId: Optional[str] = None
+    odata_type: Optional[str] = Field(default=None, alias="@odata.type")
+    lastModifiedDateTime: Optional[str] = None
+
+
+class Header(_Out):
+    name: str
+    value: Optional[str] = None
 
 
 class Message(_Out):
-    """A Graph message as the connector returns it, with its attachments attached."""
+    """A Graph message as the connector returns it, with its attachment metadata attached."""
     id: str
     subject: Optional[str] = None
     bodyPreview: Optional[str] = None
@@ -76,6 +84,7 @@ class Message(_Out):
     parentFolderId: Optional[str] = None
     conversationId: Optional[str] = None
     internetMessageId: Optional[str] = None
+    internetMessageHeaders: list[Header] = []
     webLink: Optional[str] = None
     importance: Optional[str] = None
     isRead: Optional[bool] = None
@@ -86,6 +95,48 @@ class Message(_Out):
     attachments: list[Attachment] = []
     parsed_attachment_data: list[Any] = []
     email_as_attachment: dict[str, Any] = {}
+
+
+class AttachmentContent(_Out):
+    """Result of get_attachment. A file attachment is written to the FortiSOAR file store
+    (cyops_file_path, sha256 of the bytes). An item attachment (message, event, contact) is
+    saved as an .eml. A reference attachment (a link to a cloud file) has no content in the
+    mailbox, so nothing is saved and sourceUrl says where the file lives."""
+    id: Optional[str] = None
+    name: Optional[str] = None
+    contentType: Optional[str] = None
+    size: Optional[int] = None
+    odata_type: Optional[str] = Field(default=None, alias="@odata.type")
+    attachment_type: Literal["file", "item", "reference", "unknown"]
+    saved: bool
+    cyops_file_path: Optional[str] = None
+    sha256: Optional[str] = None
+    sourceUrl: Optional[str] = None
+    providerType: Optional[str] = None
+    note: str = ""
+
+
+class InboxRule(_Out):
+    """A mailbox (inbox) rule as Graph returns it, plus two flags for BEC triage:
+    forwardsOrRedirects (forwardTo, forwardAsAttachmentTo or redirectTo is set) and
+    deletesMail (actions.delete is set)."""
+    id: str
+    displayName: Optional[str] = None
+    sequence: Optional[int] = None
+    isEnabled: Optional[bool] = None
+    hasError: Optional[bool] = None
+    isReadOnly: Optional[bool] = None
+    conditions: dict[str, Any] = {}
+    exceptions: dict[str, Any] = {}
+    actions: dict[str, Any] = {}
+    forwardsOrRedirects: bool = False
+    deletesMail: bool = False
+
+
+class RuleDeleted(_Out):
+    status: str
+    message: str
+    rule_id: str
 
 
 class Ack(_Out):
@@ -103,8 +154,8 @@ class EmailCategories(_Out):
 
 
 class ThreatSubmission(_Out):
-    """Graph security emailThreatSubmission. Not live-verified: the connector app lacks
-    ThreatSubmission permission on the trial tenant (captured as an error)."""
+    """Graph security emailThreatSubmission (beta endpoint). Live-verified on 1.5.0 after the
+    ThreatSubmission.ReadWrite.All grant; the refusal before the grant is kept as an error fixture."""
     id: Optional[str] = None
     category: Optional[str] = None
     createdDateTime: Optional[str] = None
@@ -113,33 +164,188 @@ class ThreatSubmission(_Out):
 
 class ApiPassthrough(_Out):
     """execute_api_request returns whatever Graph returned. Shape depends on the endpoint.
-    The live probe was refused (mailbox rules need MailboxSettings permission), so only the
-    collection envelope is typed here."""
+    Only the collection envelope is typed; a single object or a list is accepted as-is."""
     value: Optional[list[Any]] = None
 
 
-# Output type per operation. Pydantic models for objects, TypeAdapter-able types for lists.
-OPERATION_MODELS: dict[str, Any] = {
-    "get_folders": list[Folder],
-    "get_child_folders": list[Folder],
-    "get_unread_emails": list[Message],
-    "search_emails": list[Message],
-    "move_email": Message,
-    "copy_email": Message,
-    "delete_email": Ack,
-    "get_email_templates": list[str],
-    "send_email": Ack,
-    "forward_email": Ack,
-    "send_email_as_reply": Ack,
-    "create_email_threat_submission": ThreatSubmission,
-    "get_email_categories": EmailCategories,
-    "add_email_category": Message,
-    "remove_email_category": Message,
-    "execute_api_request": ApiPassthrough,
+# -- input models -------------------------------------------------------------------
+# Checked before any network call. Required fields are non-empty; everything else is loose,
+# because playbooks pass optional values as empty strings. Extra keys are allowed.
+
+class _In(BaseModel):
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+
+
+def _nonempty(value, field):
+    if value is None or (isinstance(value, (str, list, dict)) and not value):
+        raise ValueError(f"{field} is required")
+    return value
+
+
+class MailboxIn(_In):
+    user_id: str
+
+    @field_validator("user_id")
+    @classmethod
+    def _u(cls, v):
+        return _nonempty(v, "user_id")
+
+
+class FolderListIn(MailboxIn):
+    limit: Any = None
+    source_folder: Any = None
+    folder_id: Any = None
+
+
+class ListMessagesIn(MailboxIn):
+    source: Any = None
+    folder_id: Any = None
+    odata_query: Any = None
+    search: Any = None
+    mark_as_read: Any = None
+    mark_read: Any = None
+    parse_inline: Any = None
+    save_email: Any = None
+    limit: Any = None
+
+
+class MessageIn(MailboxIn):
+    message_id: str
+
+    @field_validator("message_id")
+    @classmethod
+    def _m(cls, v):
+        return _nonempty(v, "message_id")
+
+
+class MoveCopyIn(MessageIn):
+    destination_folder: Any = None
+    folder_id: Any = None
+
+
+class DeleteEmailIn(MessageIn):
+    source: Any = None
+    folder_id: Any = None
+
+
+class CategoryIn(MessageIn):
+    category: Any = None
+
+
+class SendEmailIn(_In):
+    to_recipients: Any
+
+    @field_validator("to_recipients")
+    @classmethod
+    def _t(cls, v):
+        return _nonempty(v, "to_recipients")
+
+
+class ForwardIn(_In):
+    """Forward and reply take the message id and the sending mailbox, not a user_id field."""
+    message_id: str
+    to_recipients: Any
+    from_recipients: Any
+
+    @field_validator("message_id", "to_recipients", "from_recipients")
+    @classmethod
+    def _r(cls, v, info):
+        return _nonempty(v, info.field_name)
+
+
+class ReplyIn(_In):
+    message_id: str
+    to: Any
+    from_recipients: Any = None
+
+    @field_validator("message_id", "to")
+    @classmethod
+    def _to(cls, v, info):
+        return _nonempty(v, info.field_name)
+
+
+class ThreatIn(_In):
+    input: str
+
+    @field_validator("input")
+    @classmethod
+    def _i(cls, v):
+        return _nonempty(v, "input")
+
+
+class NoIn(_In):
+    """Operations with no required parameters."""
+
+
+class AttachmentIn(MessageIn):
+    attachment_id: str
+
+    @field_validator("attachment_id")
+    @classmethod
+    def _a(cls, v):
+        return _nonempty(v, "attachment_id")
+
+
+class RuleIn(MailboxIn):
+    pass
+
+
+class DeleteRuleIn(MailboxIn):
+    rule_id: str
+
+    @field_validator("rule_id")
+    @classmethod
+    def _r(cls, v):
+        return _nonempty(v, "rule_id")
+
+
+class GraphRequestIn(_In):
+    endpoint: str
+    method: Literal["DELETE", "GET", "PATCH", "POST", "PUT"] = "GET"
+    query_params: Any = None
+    payload: Any = None
+
+    @field_validator("endpoint")
+    @classmethod
+    def _e(cls, v):
+        return _nonempty(v, "endpoint")
+
+
+# Per operation: (input model, output model). Output is what the connector returns (and what
+# playbook mock_result must match). Input is what validate_input checks before the call.
+OPERATION_MODELS: dict[str, tuple[type, Any]] = {
+    "get_folders": (FolderListIn, list[Folder]),
+    "get_child_folders": (FolderListIn, list[Folder]),
+    "get_unread_emails": (ListMessagesIn, list[Message]),
+    "search_emails": (ListMessagesIn, list[Message]),
+    "get_message": (MessageIn, Message),
+    "list_attachments": (MessageIn, list[Attachment]),
+    "get_attachment": (AttachmentIn, AttachmentContent),
+    "list_inbox_rules": (RuleIn, list[InboxRule]),
+    "delete_inbox_rule": (DeleteRuleIn, RuleDeleted),
+    "move_email": (MoveCopyIn, Message),
+    "copy_email": (MoveCopyIn, Message),
+    "delete_email": (DeleteEmailIn, Ack),
+    "get_email_templates": (NoIn, list[str]),
+    "send_email": (SendEmailIn, Ack),
+    "forward_email": (ForwardIn, Ack),
+    "send_email_as_reply": (ReplyIn, Ack),
+    "create_email_threat_submission": (ThreatIn, ThreatSubmission),
+    "get_email_categories": (MessageIn, EmailCategories),
+    "add_email_category": (CategoryIn, Message),
+    "remove_email_category": (CategoryIn, Message),
+    "execute_api_request": (GraphRequestIn, ApiPassthrough),
 }
 
 
 def validate(operation: str, data: Any):
-    """Validate an output against its operation's model. Raises pydantic.ValidationError."""
-    model = OPERATION_MODELS[operation]
+    """Validate an output against its operation's output model. Raises pydantic.ValidationError."""
+    _, model = OPERATION_MODELS[operation]
     return TypeAdapter(model).validate_python(data)
+
+
+def validate_input(operation: str, params: dict) -> dict:
+    """Validate the parameters of an operation before any network call.
+    Raises pydantic.ValidationError (the connector turns it into a ConnectorError)."""
+    model, _ = OPERATION_MODELS[operation]
+    return model.model_validate(params or {}).model_dump()

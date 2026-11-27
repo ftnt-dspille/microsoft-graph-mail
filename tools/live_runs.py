@@ -11,6 +11,9 @@ Usage:
   live_runs.py run phish-suspicious --env ... --message-id ID
   live_runs.py run phish-clean --env ... --message-id ID
   live_runs.py run notify --env ...
+  live_runs.py run forensics --env ...
+  live_runs.py run sweep --env ...
+  live_runs.py run sender-one --env ...
 
 Env keys read (never printed): M365_TEST_USER_UPN, M365_GRAPH_MAIL_SENDER.
 PYFSR_INSTANCE selects the box (default 159). The connector configuration is
@@ -33,6 +36,7 @@ PLAYBOOKS = {
     "notify": "Graph Mail - Notify owner (helper)",
     "forensics": "Graph Mail - Mailbox rule forensics",
     "sweep": "Graph Mail - Suspicious sender sweep",
+    "sender-one": "Graph Mail - Sender sweep (one mailbox)",
 }
 
 
@@ -96,6 +100,8 @@ def run_branch(c, kind: str, env: dict, message_id: str | None, mailbox: str, se
         inputs = {"mailbox": mailbox, "notify": sender}
     elif kind == "sweep":
         inputs = {"sender": sender, "mailboxes": mailbox, "notify": sender}
+    elif kind == "sender-one":
+        inputs = {"mailbox": mailbox, "sender": sender}
     else:
         inputs = {"mailbox": mailbox, "message_id": message_id, "reporter": sender}
     result = c.playbooks.run_and_wait(playbook_uuid=uuid, env=inputs, timeout=300)
@@ -116,7 +122,7 @@ def main(argv: list[str]) -> int:
     s = sub.add_parser("seed")
     s.add_argument("--env", required=True)
     r = sub.add_parser("run")
-    r.add_argument("kind", choices=["phish-suspicious", "phish-clean", "notify", "forensics", "sweep"])
+    r.add_argument("kind", choices=["phish-suspicious", "phish-clean", "notify", "forensics", "sweep", "sender-one"])
     r.add_argument("--env", required=True)
     r.add_argument("--message-id", default=None)
     args = p.parse_args(argv)
@@ -129,7 +135,7 @@ def main(argv: list[str]) -> int:
         ids = seed(c, mailbox, sender, tag)
         print(json.dumps({"tag": tag, "suspicious_id": ids["suspicious"], "clean_id": ids["clean"]}, indent=2))
         return 0
-    if args.kind in ("notify", "forensics", "sweep"):
+    if args.kind in ("notify", "forensics", "sweep", "sender-one"):
         run_branch(c, args.kind, env, None, mailbox, sender)
     else:
         if not args.message_id:

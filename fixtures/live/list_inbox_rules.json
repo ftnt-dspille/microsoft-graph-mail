@@ -1,0 +1,36 @@
+{
+  "operation": "list_inbox_rules",
+  "connector": "microsoft-graph-mail",
+  "version": "1.6.0",
+  "params": {
+    "user_id": "user@example.test"
+  },
+  "ok": true,
+  "data": [
+    {
+      "id": "AQAAAAF7Xs4=",
+      "displayName": "FS-GM-CAP <capture-tag> forward",
+      "sequence": 1,
+      "isEnabled": true,
+      "hasError": false,
+      "isReadOnly": false,
+      "conditions": {
+        "subjectContains": [
+          "FS-GM-CAP <capture-tag>"
+        ]
+      },
+      "actions": {
+        "forwardTo": [
+          {
+            "emailAddress": {
+              "name": "user@example.test",
+              "address": "user@example.test"
+            }
+          }
+        ]
+      },
+      "forwardsOrRedirects": true,
+      "deletesMail": false
+    }
+  ]
+}

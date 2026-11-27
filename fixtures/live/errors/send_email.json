@@ -1,0 +1,19 @@
+{
+  "operation": "send_email",
+  "connector": "microsoft-graph-mail",
+  "version": "1.6.0",
+  "params": {
+    "from": "user@example.test",
+    "body_type": "Rich Text",
+    "subject": "x",
+    "body": "x",
+    "to_recipients": "not-an-address",
+    "cc_recipients": "",
+    "bcc_recipients": "",
+    "iri_list": "",
+    "flag": "Not Flagged",
+    "importance": "Normal"
+  },
+  "ok": false,
+  "error": "ErrorInvalidRecipients: At least one recipient is not valid., Recipient 'not-an-address' is not resolved. All recipients must be resolved before a message can be submitted.  Connector :: microsoft-graph-mailV1.6.0"
+}

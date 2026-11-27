@@ -1,0 +1,271 @@
+{
+  "operation": "get_message",
+  "connector": "microsoft-graph-mail",
+  "version": "1.6.0",
+  "params": {
+    "user_id": "user@example.test",
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17MAAA="
+  },
+  "ok": true,
+  "data": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('alicia%example.test')/messages(id,subject,bodyPreview,body,from,sender,toRecipients,ccRecipients,bccRecipients,replyTo,receivedDateTime,sentDateTime,createdDateTime,parentFolderId,conversationId,internetMessageId,internetMessageHeaders,webLink,importance,isRead,isDraft,hasAttachments,categories,flag)/$entity",
+    "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABewmW\"",
+    "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17MAAA=",
+    "createdDateTime": "2026-11-27T17:17:39Z",
+    "categories": [],
+    "receivedDateTime": "2026-11-27T17:17:40Z",
+    "sentDateTime": "2026-11-27T17:17:39Z",
+    "hasAttachments": true,
+    "internetMessageId": "<user@example.test>",
+    "subject": "FS-GM-CAP <capture-tag> attachments",
+    "bodyPreview": "Attachment capture message.",
+    "importance": "normal",
+    "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAA=",
+    "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAEKgYNPM88RBnH_-vgKXhy4=",
+    "isRead": false,
+    "isDraft": false,
+    "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17MAAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
+    "internetMessageHeaders": [
+      {
+        "name": "Received",
+        "value": "from MN2PR03MB5040.namprd03.prod.outlook.com (2603:10b6:208:1a2::12) by DM6PR03MB4763.namprd03.prod.outlook.com with HTTPS; Fri, 27 Nov 2026 17:17:39 +0000"
+      },
+      {
+        "name": "Received",
+        "value": "from MW5PR03MB6906.namprd03.prod.outlook.com (2603:10b6:303:1c1::11) by MN2PR03MB5040.namprd03.prod.outlook.com (2603:10b6:208:1a2::12) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.10; Fri, 27 Nov 2026 17:17:39 +0000"
+      },
+      {
+        "name": "Received",
+        "value": "from MW5PR03MB6906.namprd03.prod.outlook.com ([fe80::2eae:5683:ac8c:cc19]) by MW5PR03MB6906.namprd03.prod.outlook.com ([fe80::2eae:5683:ac8c:cc19%7]) with mapi id 15.21.0662.004; Fri, 27 Nov 2026 17:17:39 +0000"
+      },
+      {
+        "name": "Authentication-Results",
+        "value": "mx.microsoft.com 1; dkim=none (message not signed) header.d=none;dmarc=none action=none header.from=example.test;"
+      },
+      {
+        "name": "Content-Type",
+        "value": "application/ms-tnef"
+      },
+      {
+        "name": "Content-Transfer-Encoding",
+        "value": "binary"
+      },
+      {
+        "name": "From",
+        "value": "\"Dylan Spille\" <user@example.test>"
+      },
+      {
+        "name": "To",
+        "value": "\"Alicia Archer\" <user@example.test>"
+      },
+      {
+        "name": "Subject",
+        "value": "FS-GM-CAP <capture-tag> attachments"
+      },
+      {
+        "name": "Thread-Topic",
+        "value": "FS-GM-CAP <capture-tag> attachments"
+      },
+      {
+        "name": "Thread-Index",
+        "value": "AQHdfpMzQqBg08zzxEGcf7++ApeHLg=="
+      },
+      {
+        "name": "Date",
+        "value": "Fri, 27 Nov 2026 17:17:39 +0000"
+      },
+      {
+        "name": "Message-ID",
+        "value": "<user@example.test>"
+      },
+      {
+        "name": "Accept-Language",
+        "value": "en-US"
+      },
+      {
+        "name": "Content-Language",
+        "value": "en-US"
+      },
+      {
+        "name": "X-MS-Has-Attach",
+        "value": "yes"
+      },
+      {
+        "name": "X-MS-Exchange-Organization-SCL",
+        "value": "1"
+      },
+      {
+        "name": "X-MS-TNEF-Correlator",
+        "value": "<user@example.test>"
+      },
+      {
+        "name": "MIME-Version",
+        "value": "1.0"
+      },
+      {
+        "name": "X-MS-Exchange-Organization-MessageDirectionality",
+        "value": "Originating"
+      },
+      {
+        "name": "X-MS-Exchange-Organization-AuthSource",
+        "value": "MW5PR03MB6906.namprd03.prod.outlook.com"
+      },
+      {
+        "name": "X-MS-Exchange-Organization-AuthAs",
+        "value": "Internal"
+      },
+      {
+        "name": "X-MS-Exchange-Organization-AuthMechanism",
+        "value": "04"
+      },
+      {
+        "name": "X-MS-Exchange-Organization-Network-Message-Id",
+        "value": "6c5a5a6f-ba2e-4cd2-f98b-08df4caa5690"
+      },
+      {
+        "name": "X-MS-PublicTrafficType",
+        "value": "Email"
+      },
+      {
+        "name": "X-MS-TrafficTypeDiagnostic",
+        "value": "MW5PR03MB6906:EE_|MN2PR03MB5040:EE_|DM6PR03MB4763:EE_"
+      },
+      {
+        "name": "Return-Path",
+        "value": "user@example.test"
+      },
+      {
+        "name": "X-MS-Exchange-Organization-ExpirationStartTime",
+        "value": "27 Nov 2026 17:17:39.2566 (UTC)"
+      },
+      {
+        "name": "X-MS-Exchange-Organization-ExpirationStartTimeReason",
+        "value": "OriginalSubmit"
+      },
+      {
+        "name": "X-MS-Exchange-Organization-ExpirationInterval",
+        "value": "1:00:00:00.0000000"
+      },
+      {
+        "name": "X-MS-Exchange-Organization-ExpirationIntervalReason",
+        "value": "OriginalSubmit"
+      },
+      {
+        "name": "X-MS-Office365-Filtering-Correlation-Id",
+        "value": "6c5a5a6f-ba2e-4cd2-f98b-08df4caa5690"
+      },
+      {
+        "name": "X-MS-Exchange-AtpMessageProperties",
+        "value": "SA|SL"
+      },
+      {
+        "name": "X-Microsoft-Antispam",
+        "value": "BCL:0;ARA:13230040|6049299003|23010399003|366016|18002099003|55112099003|10067099003|56012099006|85622065|41050700001;"
+      },
+      {
+        "name": "X-Forefront-Antispam-Report",
+        "value": "CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW5PR03MB6906.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(6049299003)(23010399003)(366016)(18002099003)(55112099003)(10067099003)(56012099006)(85622065)(41050700001);DIR:INT;"
+      },
+      {
+        "name": "X-MS-Exchange-CrossTenant-OriginalArrivalTime",
+        "value": "27 Nov 2026 17:17:39.0209 (UTC)"
+      },
+      {
+        "name": "X-MS-Exchange-CrossTenant-FromEntityHeader",
+        "value": "Hosted"
+      },
+      {
+        "name": "X-MS-Exchange-CrossTenant-Id",
+        "value": "00000000-0000-0000-0000-000000000000"
+      },
+      {
+        "name": "X-MS-Exchange-CrossTenant-AuthSource",
+        "value": "MW5PR03MB6906.namprd03.prod.outlook.com"
+      },
+      {
+        "name": "X-MS-Exchange-CrossTenant-AuthAs",
+        "value": "Internal"
+      },
+      {
+        "name": "X-MS-Exchange-CrossTenant-Network-Message-Id",
+        "value": "6c5a5a6f-ba2e-4cd2-f98b-08df4caa5690"
+      },
+      {
+        "name": "X-MS-Exchange-CrossTenant-MailboxType",
+        "value": "HOSTED"
+      },
+      {
+        "name": "X-MS-Exchange-CrossTenant-UserPrincipalName",
+        "value": "MWluPHZjec3T0UqmK8wVjcZYrUtx8K6SrPegSyxNs6L49SX33v5JLgIiUT/deW1K/9ey/6MmDQ8Mi/XJuuI7pr0qT+M/ts4OqvtpyTRp5UH15foE3Vix/2R2xB4YCfGUQIp2aoiq4X/DRjah3MnwFA=="
+      },
+      {
+        "name": "X-MS-Exchange-Transport-CrossTenantHeadersStamped",
+        "value": "MN2PR03MB5040"
+      },
+      {
+        "name": "X-MS-Exchange-Transport-EndToEndLatency",
+        "value": "00:00:00.8810251"
+      },
+      {
+        "name": "X-MS-Exchange-Processed-By-BccFoldering",
+        "value": "15.21.0662.001"
+      },
+      {
+        "name": "X-MS-Exchange-ExternalInOutlookResult",
+        "value": "NotEnabled"
+      },
+      {
+        "name": "X-Microsoft-Antispam-Mailbox-Delivery",
+        "value": "ucf:0;jmr:0;auth:0;dest:I;ENG:(910005)(944506478)(944626604)(920097)(425001)(930201)(20251009284)(140003)(1420198);"
+      },
+      {
+        "name": "X-Microsoft-Antispam-Message-Info",
+        "value": "izz7psbA5lY5LHpiPUWkPwxwOgKeAo2JinaAhPTiMZfHcFFYJuGpqdVxRoXPAysOTxk0KJwoTGYBZPeE2THC4Vj7Q+5Aqyep0cLpNyMoycOujZZRldujbFyrTmURGfNG10mQNjdZ3ZOZ2T4R+NhzEEWAfRcBpWjQisr/xJD0keRvoiDUZ0fKfKJctvRo/nGSXVDWDCLOiStHgEwZ/I9StoLFRU5VpJ/DFyrm74UIP5qzBjuTNCS+Zh0zoDIIyGyF5SNQIMLb4Dc/f601NoegWDtynCFprmZfuCrdmIsYCqf1fmBmQ6x6+jY8BxhfP5rqTSelHNX+ubvLg5lWt2vN3dfa9jFUXdu3ipYkTdARR2D4ltMGpuJu1fUjiwAUyNEFGqQEeYZMRdxy7ANNk5XqHRUl0/vDc2FTxL2ottEMilKz/wTydeCZjUr0nhfzcbwZJjcSESI4PO9T9axNQ8pXvdFcBkPihv9ubNbMtmI8o1WWghX/QaNlvT/ZgZ9Y6nr0CIyf/HodVh4eGiEHw7dv4UZTAQLUExFjEylubn3le/PClN7huCSkN2iG5iatYGnYOQ9JFIQczLOasFkiR0LC/VSkrySu/6aDsDVz4o8vCJEth+0sbdDlS6ndSE1/3Ao/ePhz0Oqh4FYCgSKAOJlNosGZ6P1Pl4JJJFspXgL7QSAWxCQJhyNlyulH5tW+ob6zz45EqW9LzzjK8RUOPOz98ESugjcesiHSOL2tbiEftEkAfi95R/QCsiD9eyRqAxliuKwDESQufoSW1Nht+STWH17pCqOmE8JEExflT2ktO6ZHsCd+h3TUbDR3s3hTXZ/nqy1kxc4fcdGZ0JbRSiNeqiHm93IFc382dPyjlSSm86Y="
+      }
+    ],
+    "body": {
+      "contentType": "text",
+      "content": "Attachment capture message."
+    },
+    "sender": {
+      "emailAddress": {
+        "name": "Dylan Spille",
+        "address": "user@example.test"
+      }
+    },
+    "from": {
+      "emailAddress": {
+        "name": "Dylan Spille",
+        "address": "user@example.test"
+      }
+    },
+    "toRecipients": [
+      {
+        "emailAddress": {
+          "name": "Alicia Archer",
+          "address": "user@example.test"
+        }
+      }
+    ],
+    "ccRecipients": [],
+    "bccRecipients": [],
+    "replyTo": [],
+    "flag": {
+      "flagStatus": "notFlagged"
+    },
+    "attachments": [
+      {
+        "@odata.type": "#microsoft.graph.fileAttachment",
+        "@odata.mediaContentType": "text/plain",
+        "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17MAAABEgAQAAFZUqGO8JhGi4_gC9xdYUk=",
+        "lastModifiedDateTime": "2026-11-27T17:17:39Z",
+        "name": "invoice-2026.txt",
+        "contentType": "text/plain",
+        "size": 224,
+        "isInline": false,
+        "contentId": null,
+        "contentLocation": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "operation": "get_attachment",
+  "connector": "microsoft-graph-mail",
+  "version": "1.6.0",
+  "params": {
+    "user_id": "user@example.test",
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17NAAA=",
+    "attachment_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17NAAABEgAQACGT_I3z44ZAqvo-1rq5PoI="
+  },
+  "ok": true,
+  "data": {
+    "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17NAAABEgAQACGT_I3z44ZAqvo-1rq5PoI=",
+    "name": "Forwarded note.eml",
+    "contentType": null,
+    "size": 274,
+    "@odata.type": "#microsoft.graph.itemAttachment",
+    "sourceUrl": null,
+    "providerType": null,
+    "cyops_file_path": "e7a1fc9847604b22b9c772fdaacaab6c_Forwarded note.eml",
+    "sha256": "f5a21e6bc52bdcd806d29c9056faf283da27cff189dff0cd6a739d0f70840ae6",
+    "attachment_type": "item",
+    "saved": true,
+    "note": "Attached item (message, event or contact) saved as an .eml file."
+  }
+}

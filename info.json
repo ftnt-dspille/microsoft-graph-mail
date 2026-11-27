@@ -6,7 +6,7 @@
   "contributor": "",
   "cs_approved": true,
   "cs_compatible": true,
-  "version": "1.5.1",
+  "version": "1.6.0",
   "category": "Email Server",
   "icon_small_name": "small.png",
   "icon_large_name": "large.png",
@@ -1457,8 +1457,7 @@
       "annotation": "get_unread_emails",
       "description": "Gets the categories assigned to the email based on the message ID and User ID or User Principal Name that you have specified.",
       "output_schema": {
-        "categories": [
-        ],
+        "categories": [],
         "message_id": "",
         "emai_address": ""
       },
@@ -1739,6 +1738,226 @@
         }
       ],
       "output_schema": {}
+    },
+    {
+      "operation": "get_message",
+      "title": "Get Message",
+      "description": "Gets one message by ID with its internet message headers (for phishing triage), body and attachment metadata.",
+      "category": "investigation",
+      "annotation": "get_message",
+      "output_schema": {
+        "id": "",
+        "subject": "",
+        "bodyPreview": "",
+        "internetMessageId": "",
+        "hasAttachments": "",
+        "internetMessageHeaders": [
+          {
+            "name": "",
+            "value": ""
+          }
+        ],
+        "attachments": [
+          {
+            "id": "",
+            "name": "",
+            "contentType": "",
+            "size": "",
+            "isInline": "",
+            "@odata.type": ""
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "title": "User ID/User Principal Name",
+          "name": "user_id",
+          "type": "text",
+          "description": "The User ID or User Principal Name (usually an email address) using which you want to retrieve unread emails from your Microsoft Outlook account.",
+          "tooltip": "The User ID or User Principal Name (usually an email address) using which you want to retrieve unread emails from your Microsoft Outlook account.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Message ID",
+          "name": "message_id",
+          "type": "text",
+          "tooltip": "The ID of the message that you want to move into the specified folder in Outlook.",
+          "description": "The ID of the message that you want to move into the specified folder in Outlook.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "handler_method": true,
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "operation": "list_attachments",
+      "title": "List Attachments",
+      "description": "Lists the attachments of one message as metadata (name, type, size, inline flag). Attachment bytes are not returned; use Get Attachment to fetch one.",
+      "category": "investigation",
+      "annotation": "list_attachments",
+      "output_schema": {
+        "value": [
+          {
+            "id": "",
+            "name": "",
+            "contentType": "",
+            "size": "",
+            "isInline": "",
+            "@odata.type": ""
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "title": "User ID/User Principal Name",
+          "name": "user_id",
+          "type": "text",
+          "description": "The User ID or User Principal Name (usually an email address) using which you want to retrieve unread emails from your Microsoft Outlook account.",
+          "tooltip": "The User ID or User Principal Name (usually an email address) using which you want to retrieve unread emails from your Microsoft Outlook account.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Message ID",
+          "name": "message_id",
+          "type": "text",
+          "tooltip": "The ID of the message that you want to move into the specified folder in Outlook.",
+          "description": "The ID of the message that you want to move into the specified folder in Outlook.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "handler_method": true,
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "operation": "get_attachment",
+      "title": "Get Attachment",
+      "description": "Fetches one attachment. File attachments and item attachments (saved as .eml) are stored in the FortiSOAR file store and returned with cyops_file_path and a SHA-256. Reference attachments are not downloaded; sourceUrl is returned.",
+      "category": "investigation",
+      "annotation": "get_attachment",
+      "output_schema": {
+        "id": "",
+        "name": "",
+        "attachment_type": "",
+        "saved": "",
+        "cyops_file_path": "",
+        "sha256": "",
+        "size": "",
+        "note": ""
+      },
+      "parameters": [
+        {
+          "title": "User ID/User Principal Name",
+          "name": "user_id",
+          "type": "text",
+          "description": "The User ID or User Principal Name (usually an email address) using which you want to retrieve unread emails from your Microsoft Outlook account.",
+          "tooltip": "The User ID or User Principal Name (usually an email address) using which you want to retrieve unread emails from your Microsoft Outlook account.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Message ID",
+          "name": "message_id",
+          "type": "text",
+          "tooltip": "The ID of the message that you want to move into the specified folder in Outlook.",
+          "description": "The ID of the message that you want to move into the specified folder in Outlook.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Attachment ID",
+          "name": "attachment_id",
+          "type": "text",
+          "tooltip": "The ID of the attachment, from List Attachments.",
+          "description": "The ID of the attachment to fetch.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "handler_method": true,
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "operation": "list_inbox_rules",
+      "title": "List Inbox Rules",
+      "description": "Lists the inbox rules of a mailbox. Each rule carries forwardsOrRedirects and deletesMail flags. Use it in business email compromise (BEC) checks.",
+      "category": "investigation",
+      "annotation": "list_inbox_rules",
+      "output_schema": {
+        "id": "",
+        "displayName": "",
+        "sequence": "",
+        "isEnabled": "",
+        "actions": {},
+        "conditions": {},
+        "forwardsOrRedirects": "",
+        "deletesMail": ""
+      },
+      "parameters": [
+        {
+          "title": "User ID/User Principal Name",
+          "name": "user_id",
+          "type": "text",
+          "description": "The User ID or User Principal Name (usually an email address) using which you want to retrieve unread emails from your Microsoft Outlook account.",
+          "tooltip": "The User ID or User Principal Name (usually an email address) using which you want to retrieve unread emails from your Microsoft Outlook account.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "handler_method": true,
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "operation": "delete_inbox_rule",
+      "title": "Delete Inbox Rule",
+      "description": "Deletes one inbox rule from a mailbox by its rule ID. Use it to remove attacker forwarding or deletion rules; the change is not reversible from this connector.",
+      "category": "investigation",
+      "annotation": "delete_inbox_rule",
+      "output_schema": {
+        "status": "",
+        "message": "",
+        "rule_id": ""
+      },
+      "parameters": [
+        {
+          "title": "User ID/User Principal Name",
+          "name": "user_id",
+          "type": "text",
+          "description": "The User ID or User Principal Name (usually an email address) using which you want to retrieve unread emails from your Microsoft Outlook account.",
+          "tooltip": "The User ID or User Principal Name (usually an email address) using which you want to retrieve unread emails from your Microsoft Outlook account.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "name": "rule_id",
+          "title": "Rule ID",
+          "type": "text",
+          "editable": true,
+          "visible": true,
+          "required": true,
+          "tooltip": "The ID of the inbox rule to delete, from List Inbox Rules.",
+          "description": "The ID of the inbox rule to delete."
+        }
+      ],
+      "handler_method": true,
+      "visible": true,
+      "enabled": true
     }
   ]
 }

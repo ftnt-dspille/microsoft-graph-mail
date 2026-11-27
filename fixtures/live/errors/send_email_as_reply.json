@@ -1,0 +1,13 @@
+{
+  "operation": "send_email_as_reply",
+  "connector": "microsoft-graph-mail",
+  "version": "1.6.0",
+  "params": {
+    "from_recipients": "user@example.test",
+    "message_id": "AAMk-no-such-message",
+    "to": "user@example.test",
+    "body": "x"
+  },
+  "ok": false,
+  "error": "ErrorInvalidIdMalformed: Id is malformed.  Connector :: microsoft-graph-mailV1.6.0"
+}

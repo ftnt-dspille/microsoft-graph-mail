@@ -44,6 +44,11 @@ def _message(mid, subject, body, folder, sender=SENDER, read=False, categories=N
         "webLink": "https://outlook.example.test/" + mid, "importance": "normal", "isRead": read,
         "isDraft": False, "hasAttachments": False, "categories": list(categories or []),
         "flag": {"flagStatus": "notFlagged"},
+        "internetMessageHeaders": [
+            {"name": "Received", "value": "from mail.example.test by mx.example.test"},
+            {"name": "Authentication-Results", "value": "spf=pass; dkim=pass; dmarc=fail action=none"},
+            {"name": "Return-Path", "value": "<" + sender + ">"},
+        ],
     }
 
 
@@ -69,6 +74,32 @@ class State:
         self.sent = []
         self.seq = 100
         self.calls = []
+        self.rules = [
+            {"id": "AQAA-rule-fwd", "displayName": "Forward invoices", "sequence": 2, "isEnabled": True,
+             "hasError": False, "isReadOnly": False, "conditions": {"subjectContains": ["invoice"]},
+             "exceptions": {}, "actions": {"forwardTo": [_addr("drop@example.test")], "stopProcessingRules": True}},
+            {"id": "AQAA-rule-del", "displayName": "Hide alerts", "sequence": 3, "isEnabled": True,
+             "hasError": False, "isReadOnly": False, "conditions": {"senderContains": ["alerts"]},
+             "exceptions": {}, "actions": {"delete": True}},
+        ]
+        self.rules_denied = False
+        self.force = None  # (status, body) returned by the next request, then cleared
+        self.messages["m-4"] = _message("m-4", "Quarterly invoice attached", "<p>See attachments.</p>",
+                                        WELL_KNOWN["inbox"])
+        self.messages["m-4"]["hasAttachments"] = True
+        self.messages["m-4"]["isRead"] = True  # keeps the unread-mail checks on the three seeded messages
+        self.attachments = {"m-4": [
+            {"@odata.type": "#microsoft.graph.fileAttachment", "id": "AAMk-att-file", "name": "invoice-2026.txt",
+             "contentType": "text/plain", "size": 27, "isInline": False, "lastModifiedDateTime": "2026-11-26T19:00:00Z",
+             "contentBytes": "SW52b2ljZSAyMDI2OiBwYXkgYWNtZSA0MjA="},
+            {"@odata.type": "#microsoft.graph.itemAttachment", "id": "AAMk-att-item", "name": "Forwarded note",
+             "contentType": "message/rfc822", "size": 120, "isInline": False,
+             "lastModifiedDateTime": "2026-11-26T19:00:00Z"},
+            {"@odata.type": "#microsoft.graph.referenceAttachment", "id": "AAMk-att-ref", "name": "shared-plan.docx",
+             "contentType": "application/vnd.openxmlformats", "size": 0, "isInline": False,
+             "sourceUrl": "https://files.example.test/shared-plan.docx", "providerType": "oneDriveConsumer",
+             "permission": "view", "lastModifiedDateTime": "2026-11-26T19:00:00Z"},
+        ]}
 
     def new_id(self, prefix):
         self.seq += 1
@@ -139,6 +170,10 @@ class Handler(BaseHTTPRequestHandler):
         STATE.calls.append({"method": method, "path": path, "query": query, "has_body": body is not None})
         if not self._auth_ok():
             return self._error(401, "InvalidAuthenticationToken", "Access token is invalid.")
+        if STATE.force is not None:
+            status, forced = STATE.force
+            STATE.force = None
+            return self._send(status, forced) if isinstance(forced, dict) else self._send(status, raw=forced, ctype="text/plain")
         m = re.match(r"^/v1\.0/users/([^/]+)(/.*)?$", path)
         if path.startswith("/beta/security/threatSubmission/emailThreats"):
             # Captured on the trial tenant: the connector app lacks ThreatSubmission permission.
@@ -165,6 +200,37 @@ class Handler(BaseHTTPRequestHandler):
                                                    msg.get("body", {}).get("content", ""),
                                                    WELL_KNOWN["inbox"], sender=sender)
             return self._send(202)
+
+        mm = re.match(r"^(?:/mailFolders/[^/]+)?/messages/([^/]+)/attachments(/([^/]+)(/\$value)?)?$", rest)
+        if mm:
+            mid, aid, value = mm.group(1), mm.group(3), mm.group(4)
+            if mid not in STATE.messages:
+                return self._error(404, "ErrorItemNotFound", "The specified object was not found in the store.")
+            items = STATE.attachments.get(mid, [])
+            if aid is None and method == "GET":
+                return self._send(200, {"value": copy.deepcopy(items)})
+            found = [a for a in items if a["id"] == aid]
+            if not found or method != "GET":
+                return self._error(404, "ErrorItemNotFound", "The specified object was not found in the store.")
+            att = found[0]
+            if value:
+                if att["@odata.type"] != "#microsoft.graph.itemAttachment":
+                    return self._error(400, "ErrorInvalidRequest", "Value is only available for item attachments.")
+                return self._send(200, raw=b"Subject: Forwarded note\r\nFrom: admin@contoso.example.test\r\n\r\nNote body.\r\n", ctype="message/rfc822")
+            return self._send(200, copy.deepcopy(att))
+
+        if rest == "/mailFolders/inbox/messageRules" and method == "GET":
+            if STATE.rules_denied:
+                return self._error(403, "ErrorAccessDenied", "Access is denied. Check credentials and try again.")
+            return self._send(200, {"value": copy.deepcopy(STATE.rules)})
+
+        mm = re.match(r"^/mailFolders/inbox/messageRules/([^/]+)$", rest)
+        if mm and method == "DELETE":
+            before = len(STATE.rules)
+            STATE.rules = [r for r in STATE.rules if r["id"] != mm.group(1)]
+            if len(STATE.rules) == before:
+                return self._error(404, "ErrorItemNotFound", "The specified object was not found in the store.")
+            return self._send(204)
 
         mm = re.match(r"^/mailFolders/msgfolderroot/childFolders$", rest)
         if mm and method == "GET":
@@ -199,9 +265,6 @@ class Handler(BaseHTTPRequestHandler):
             if not fid:
                 return self._error(404, "ErrorItemNotFound", "The specified folder was not found.")
             return self._send(200, dict(STATE.folders[fid], id=fid))
-
-        if rest == "/mailFolders/inbox/messageRules" and method == "GET":
-            return self._error(403, "ErrorAccessDenied", "Access is denied. Check credentials and try again.")
 
         if rest == "/mailFolders" and method == "GET":
             return self._send(200, {"value": list(STATE.folders.values())})
