@@ -375,7 +375,7 @@ def test_fixtures_have_no_leak_in_raw_or_base64_decoded_text():
 
 
 def test_leak_check_sees_through_base64():
-    plain = b"From: REDACTED\nTenant: 5b1f0c2e-8d4a-4f6b-9c1e-2a7d3e4f5a6b\nClient: 203.0.114.7"
+    plain = b"From: planted@contoso.onmicrosoft.com\nTenant: 5b1f0c2e-8d4a-4f6b-9c1e-2a7d3e4f5a6b\nClient: 203.0.114.7"
     for blob in (base64.b64encode(plain).decode(), base64.urlsafe_b64encode(plain).decode()):
         found = set()
         for view in base64_views(json.dumps({"fileContent": blob})):
