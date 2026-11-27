@@ -1,0 +1,270 @@
+"""Offline suite: every operation runs through the connector's own requests path
+against the stateful loopback Graph fake (real HTTP), and the outputs validate
+against typed/models.py. Also covers the defects fixed in 1.5.0 and the
+captured live fixtures."""
+import json
+import re
+from pathlib import Path
+
+import pytest
+from pydantic import ValidationError
+
+from conftest import call
+from fake_graph import NESTED_ID, USER, WELL_KNOWN, STATE
+from typed import OPERATION_MODELS, validate
+
+REPO = Path(__file__).resolve().parent.parent
+FIXTURES = REPO / "fixtures" / "live"
+
+
+# -- coverage ------------------------------------------------------------------
+
+def test_sixteen_operations_are_typed_and_implemented(ops):
+    assert len(OPERATION_MODELS) == 16
+    assert set(OPERATION_MODELS) == set(ops.operations)
+
+
+def test_info_json_lists_the_same_operations(ops):
+    info = json.loads((REPO / "info.json").read_text())
+    assert {o["operation"] for o in info["operations"]} == set(ops.operations)
+
+
+def test_info_version_has_release_notes_section():
+    info = json.loads((REPO / "info.json").read_text())
+    notes = (REPO / "release_notes.md").read_text()
+    assert ("version " + info["version"]) in notes or ("v" + info["version"]) in notes or info["version"] in notes
+
+
+def test_no_en_or_em_dashes_in_tracked_sources():
+    for path in list(REPO.glob("*.py")) + list((REPO / "typed").glob("*.py")) + [REPO / "info.json"]:
+        text = path.read_text(encoding="utf-8")
+        assert chr(0x2013) not in text and chr(0x2014) not in text, path.name
+
+
+# -- reads ---------------------------------------------------------------------
+
+def test_get_folders_lists_root_children(fake, config, ops):
+    data = call(ops, config, "get_folders", {"user_id": USER, "limit": 20})
+    validate("get_folders", data)
+    assert {f["displayName"] for f in data} >= {"Inbox", "Archive", "Deleted Items"}
+
+
+def test_get_unread_default_folder_is_inbox(fake, config, ops):
+    data = call(ops, config, "get_unread_emails", {"user_id": USER, "source": "Folder Path", "folder_id": "Inbox",
+                                                   "mark_as_read": False, "parse_inline": False,
+                                                   "save_email": False, "limit": 10})
+    validate("get_unread_emails", data)
+    assert {m["id"] for m in data} == {"m-1"}  # m-3 sits in a subfolder: Inbox-only read excludes it
+
+
+def test_get_unread_with_no_folder_uses_inbox_not_a_glued_url(fake, config, ops):
+    data = call(ops, config, "get_unread_emails", {"user_id": USER, "source": "Folder Path",
+                                                   "mark_as_read": False, "parse_inline": False, "save_email": False})
+    assert {m["id"] for m in data} == {"m-1"}
+    assert all("Inbox" not in c["path"] for c in STATE.calls if "messages" in c["path"])
+
+
+def test_search_by_subject(fake, config, ops):
+    data = call(ops, config, "search_emails", {"user_id": USER, "source": "Folder Path", "folder_id": "Inbox",
+                                               "search": "Project Falcon", "limit": 10,
+                                               "mark_read": False, "parse_inline": False})
+    validate("search_emails", data)
+    assert [m["id"] for m in data] == ["m-1"]
+
+
+def test_folder_id_mode_reads_a_nested_folder_by_id(fake, config, ops):
+    data = call(ops, config, "search_emails", {"user_id": USER, "source": "Folder ID", "folder_id": NESTED_ID,
+                                               "limit": 10, "mark_read": False, "parse_inline": False})
+    assert [m["id"] for m in data] == ["m-3"]
+
+
+def test_folder_path_mode_reads_a_nested_folder_by_path(fake, config, ops):
+    data = call(ops, config, "search_emails", {"user_id": USER, "source": "Folder Path",
+                                               "folder_id": "Inbox/Projects", "limit": 10,
+                                               "mark_read": False, "parse_inline": False})
+    assert [m["id"] for m in data] == ["m-3"]
+
+
+def test_get_child_folders_by_id_and_by_path(fake, config, ops):
+    by_id = call(ops, config, "get_child_folders", {"user_id": USER, "source_folder": "Folder ID",
+                                                    "folder_id": WELL_KNOWN["inbox"], "limit": 10})
+    validate("get_child_folders", by_id)
+    assert [f["id"] for f in by_id] == [NESTED_ID]
+    by_path = call(ops, config, "get_child_folders", {"user_id": USER, "source_folder": "Folder Path",
+                                                      "folder_id": "Inbox", "limit": 10})
+    assert [f["id"] for f in by_path] == [NESTED_ID]
+
+
+def test_get_child_folders_without_folder_lists_root(fake, config, ops):
+    data = call(ops, config, "get_child_folders", {"user_id": USER, "source_folder": "Folder Path", "limit": 10})
+    assert {f["displayName"] for f in data} >= {"Inbox", "Archive"}
+
+
+def test_get_email_categories_returns_both_address_keys(fake, config, ops):
+    data = call(ops, config, "get_email_categories", {"user_id": USER, "message_id": "m-1"})
+    validate("get_email_categories", data)
+    assert data["email_address"] == USER and data["emai_address"] == USER
+
+
+def _platform_templates(monkeypatch, ops):
+    """Templates live on the FortiSOAR platform (/api/3/email_templates), not in Graph."""
+    def fake_make_request(path, method, body=None, **kwargs):
+        if path == "/api/3/email_templates":
+            return {"hydra:member": [{"name": "System: Send email to new user", "subject": "Welcome",
+                                      "content": "<p>Hi {{ x }}</p>"}]}
+        if path == "/api/query/email_templates":
+            return {"hydra:member": [{"subject": "Welcome", "content": "<p>Hi</p>"}]}
+        raise AssertionError(path)
+    monkeypatch.setattr(ops, "make_request", fake_make_request)
+    monkeypatch.setattr(ops, "expand", lambda env, value: value)
+
+
+def test_get_email_templates_lists_the_platform_templates(fake, config, ops, monkeypatch):
+    _platform_templates(monkeypatch, ops)
+    data = call(ops, config, "get_email_templates", {})
+    validate("get_email_templates", data)
+    assert data == ["System: Send email to new user"]
+
+
+def test_send_email_from_a_template_uses_the_template_subject(fake, config, ops, monkeypatch):
+    _platform_templates(monkeypatch, ops)
+    data = call(ops, config, "send_email", {"from": "admin@contoso.example.test", "body_type": "Email Template",
+                                            "email_templates": "System: Send email to new user",
+                                            "to_recipients": USER})
+    validate("send_email", data)
+    assert STATE.sent[-1]["subject"] == "Welcome"
+
+
+# -- writes change state --------------------------------------------------------
+
+def test_move_changes_the_inbox(fake, config, ops):
+    data = call(ops, config, "move_email", {"user_id": USER, "destination_folder": "Folder Path",
+                                            "folder_id": "Archive", "message_id": "m-1"})
+    validate("move_email", data)
+    assert STATE.messages["m-1"]["parentFolderId"] == WELL_KNOWN["archive"]
+
+
+def test_copy_leaves_the_original_and_adds_a_copy(fake, config, ops):
+    before = len(STATE.messages)
+    data = call(ops, config, "copy_email", {"user_id": USER, "destination_folder": "Folder Path",
+                                            "folder_id": "Archive", "message_id": "m-2"})
+    validate("copy_email", data)
+    assert "m-2" in STATE.messages and len(STATE.messages) == before + 1
+
+
+def test_delete_removes_the_message(fake, config, ops):
+    data = call(ops, config, "delete_email", {"user_id": USER, "source": "Folder Path", "folder_id": "Inbox",
+                                              "message_id": "m-2"})
+    validate("delete_email", data)
+    assert "m-2" not in STATE.messages
+
+
+def test_add_then_remove_category_roundtrip(fake, config, ops):
+    add = call(ops, config, "add_email_category", {"user_id": USER, "message_id": "m-1",
+                                                   "category": "FS-Phish"})
+    validate("add_email_category", add)
+    assert "FS-Phish" in add["categories"]
+    rem = call(ops, config, "remove_email_category", {"user_id": USER, "message_id": "m-1",
+                                                      "category": "FS-Phish"})
+    validate("remove_email_category", rem)
+    assert "FS-Phish" not in rem["categories"]
+
+
+def test_send_email_lands_in_the_lab_inbox(fake, config, ops):
+    data = call(ops, config, "send_email", {"from": "admin@contoso.example.test", "body_type": "Rich Text",
+                                            "subject": "Hello", "body": "<p>Hi</p>",
+                                            "to_recipients": USER, "importance": "High", "flag": "Flagged"})
+    validate("send_email", data)
+    assert any(m["subject"] == "Hello" for m in STATE.messages.values())
+
+
+def test_send_email_without_subject_or_body_does_not_crash(fake, config, ops):
+    data = call(ops, config, "send_email", {"from": "admin@contoso.example.test", "body_type": "Rich Text",
+                                            "to_recipients": USER})
+    validate("send_email", data)
+    sent = STATE.sent[-1]
+    assert sent["subject"] == "" and sent["body"]["content"] == ""
+
+
+def test_forward_and_reply_acknowledge(fake, config, ops):
+    fwd = call(ops, config, "forward_email", {"from_recipients": USER, "to_recipients": "cara@contoso.example.test",
+                                              "message_id": "m-1", "body": "FYI"})
+    validate("forward_email", fwd)
+    rep = call(ops, config, "send_email_as_reply", {"from_recipients": USER, "message_id": "m-1",
+                                                    "to": "admin@contoso.example.test", "body": "Thanks"})
+    validate("send_email_as_reply", rep)
+
+
+# -- error handling and request shape --------------------------------------------
+
+def test_missing_message_raises_connector_error_with_graph_code(fake, config, ops):
+    with pytest.raises(Exception) as exc:
+        call(ops, config, "get_email_categories", {"user_id": USER, "message_id": "nope"})
+    assert "ErrorItemNotFound" in str(exc.value)
+
+
+def test_bad_token_raises_with_graph_error_object(fake, config, ops):
+    bad = dict(config, access_token="wrong")
+    with pytest.raises(Exception) as exc:
+        call(ops, bad, "get_folders", {"user_id": USER})
+    assert "InvalidAuthenticationToken" in str(exc.value)
+
+
+def test_non_json_error_body_raises_instead_of_returning_none(fake, config, ops):
+    with pytest.raises(Exception) as exc:
+        call(ops, config, "create_email_threat_submission", {
+            "input": "Email Content Threat Submission", "@odata.type": "#x", "category": "Not Junk",
+            "recipientEmailAddress": USER, "fileContent": "x"})
+    assert "401" in str(exc.value) or "Unauthorized" in str(exc.value)
+
+
+def test_passthrough_get_sends_no_body(fake, config, ops):
+    with pytest.raises(Exception) as exc:
+        call(ops, config, "execute_api_request", {"endpoint": f"/v1.0/users/{USER}/mailFolders/inbox/messageRules",
+                                                  "method": "GET"})
+    assert "ErrorAccessDenied" in str(exc.value)
+    last = [c for c in STATE.calls if c["path"].endswith("/messageRules")][-1]
+    assert last["has_body"] is False
+
+
+def test_passthrough_get_returns_value_envelope_when_allowed(fake, config, ops):
+    data = call(ops, config, "execute_api_request", {"endpoint": f"/v1.0/users/{USER}/mailFolders",
+                                                     "method": "GET"})
+    validate("execute_api_request", data)
+
+
+# -- captured live fixtures ------------------------------------------------------
+
+def _fixtures():
+    return sorted(FIXTURES.glob("*.json"))
+
+
+def test_every_operation_has_a_live_fixture():
+    names = {json.loads(p.read_text())["operation"] for p in _fixtures()}
+    assert names == set(OPERATION_MODELS)
+
+
+def test_successful_live_captures_validate_against_their_models():
+    for path in _fixtures():
+        rec = json.loads(path.read_text())
+        if not rec["ok"]:
+            continue
+        try:
+            validate(rec["operation"], rec["data"])
+        except ValidationError as error:
+            pytest.fail("{0} capture does not match its model: {1}".format(rec["operation"], str(error)[:500]))
+
+
+def test_refused_live_captures_are_recorded_as_errors():
+    refused = {json.loads(p.read_text())["operation"]: json.loads(p.read_text())
+               for p in _fixtures() if not json.loads(p.read_text())["ok"]}
+    assert set(refused) == {"create_email_threat_submission", "execute_api_request"}
+    assert "Unauthorized" in refused["create_email_threat_submission"]["error"]
+    assert "ErrorAccessDenied" in refused["execute_api_request"]["error"]
+
+
+def test_fixtures_are_sanitised():
+    for path in _fixtures():
+        text = path.read_text()
+        assert not re.search(r"[A-Za-z0-9._%+-]+@(?!example\.test)[A-Za-z0-9.-]+", text), path.name
+        assert "onmicrosoft" not in text, path.name

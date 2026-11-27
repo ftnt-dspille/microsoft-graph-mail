@@ -1,0 +1,67 @@
+{
+  "operation": "move_email",
+  "connector": "microsoft-graph-mail",
+  "version": "1.4.0",
+  "params": {
+    "user_id": "user@example.test",
+    "destination_folder": "Folder Path",
+    "folder_id": "Archive",
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe160AAA="
+  },
+  "ok": true,
+  "data": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('alicia%example.test')/messages/$entity",
+    "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPw\"",
+    "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAALWIAAAsFsVLc9KCTLu1eafuoabOAAABe6cdAAA=",
+    "createdDateTime": "2026-11-27T01:31:40Z",
+    "lastModifiedDateTime": "2026-11-27T01:31:55Z",
+    "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPw",
+    "categories": [],
+    "receivedDateTime": "2026-11-27T01:31:40Z",
+    "sentDateTime": "2026-11-27T01:31:39Z",
+    "hasAttachments": false,
+    "internetMessageId": "<user@example.test>",
+    "subject": "FS-GM-CAP 20261127-013135 C",
+    "bodyPreview": "Capture message C (move, delete).",
+    "importance": "normal",
+    "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAALWIAAA=",
+    "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAPoYtCk6t69CjntcLHwW8fE=",
+    "conversationIndex": "AQHPLACEHOLDER==",
+    "isDeliveryReceiptRequested": false,
+    "isReadReceiptRequested": false,
+    "isRead": false,
+    "isDraft": false,
+    "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAALWIAAAsFsVLc9KCTLu1eafuoabOAAABe6cdAAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
+    "inferenceClassification": "focused",
+    "body": {
+      "contentType": "html",
+      "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body><p>Capture message C (move, delete).</p></body></html>"
+    },
+    "sender": {
+      "emailAddress": {
+        "name": "Dylan Spille",
+        "address": "user@example.test"
+      }
+    },
+    "from": {
+      "emailAddress": {
+        "name": "Dylan Spille",
+        "address": "user@example.test"
+      }
+    },
+    "toRecipients": [
+      {
+        "emailAddress": {
+          "name": "Alicia Archer",
+          "address": "user@example.test"
+        }
+      }
+    ],
+    "ccRecipients": [],
+    "bccRecipients": [],
+    "replyTo": [],
+    "flag": {
+      "flagStatus": "notFlagged"
+    }
+  }
+}

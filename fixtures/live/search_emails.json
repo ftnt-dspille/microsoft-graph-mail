@@ -1,0 +1,182 @@
+{
+  "operation": "search_emails",
+  "connector": "microsoft-graph-mail",
+  "version": "1.4.0",
+  "params": {
+    "user_id": "user@example.test",
+    "source": "Folder Path",
+    "folder_id": "Inbox",
+    "search": "FS-GM-CAP 20261127-013135",
+    "limit": 10,
+    "mark_read": false,
+    "parse_inline": false
+  },
+  "ok": true,
+  "data": [
+    {
+      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPn\"",
+      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe160AAA=",
+      "createdDateTime": "2026-11-27T01:31:40Z",
+      "lastModifiedDateTime": "2026-11-27T01:31:42Z",
+      "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPn",
+      "categories": [],
+      "receivedDateTime": "2026-11-27T01:31:40Z",
+      "sentDateTime": "2026-11-27T01:31:39Z",
+      "hasAttachments": false,
+      "internetMessageId": "<user@example.test>",
+      "subject": "FS-GM-CAP 20261127-013135 C",
+      "bodyPreview": "Capture message C (move, delete).",
+      "importance": "normal",
+      "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAA=",
+      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAPoYtCk6t69CjntcLHwW8fE=",
+      "conversationIndex": "AQHPLACEHOLDER==",
+      "isDeliveryReceiptRequested": false,
+      "isReadReceiptRequested": false,
+      "isRead": false,
+      "isDraft": false,
+      "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe160AAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
+      "inferenceClassification": "focused",
+      "body": {
+        "contentType": "html",
+        "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body><p>Capture message C (move, delete).</p></body></html>"
+      },
+      "sender": {
+        "emailAddress": {
+          "name": "Dylan Spille",
+          "address": "user@example.test"
+        }
+      },
+      "from": {
+        "emailAddress": {
+          "name": "Dylan Spille",
+          "address": "user@example.test"
+        }
+      },
+      "toRecipients": [
+        {
+          "emailAddress": {
+            "name": "Alicia Archer",
+            "address": "user@example.test"
+          }
+        }
+      ],
+      "ccRecipients": [],
+      "bccRecipients": [],
+      "replyTo": [],
+      "flag": {
+        "flagStatus": "notFlagged"
+      },
+      "attachments": []
+    },
+    {
+      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPj\"",
+      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe16zAAA=",
+      "createdDateTime": "2026-11-27T01:31:39Z",
+      "lastModifiedDateTime": "2026-11-27T01:31:41Z",
+      "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPj",
+      "categories": [],
+      "receivedDateTime": "2026-11-27T01:31:39Z",
+      "sentDateTime": "2026-11-27T01:31:38Z",
+      "hasAttachments": false,
+      "internetMessageId": "<user@example.test>",
+      "subject": "FS-GM-CAP 20261127-013135 B",
+      "bodyPreview": "Capture message B (forward, reply).",
+      "importance": "normal",
+      "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAA=",
+      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQADdz3n8uF2tLir59ukjhzTg=",
+      "conversationIndex": "AQHPLACEHOLDER==",
+      "isDeliveryReceiptRequested": false,
+      "isReadReceiptRequested": false,
+      "isRead": false,
+      "isDraft": false,
+      "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe16zAAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
+      "inferenceClassification": "focused",
+      "body": {
+        "contentType": "html",
+        "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body><p>Capture message B (forward, reply).</p></body></html>"
+      },
+      "sender": {
+        "emailAddress": {
+          "name": "Dylan Spille",
+          "address": "user@example.test"
+        }
+      },
+      "from": {
+        "emailAddress": {
+          "name": "Dylan Spille",
+          "address": "user@example.test"
+        }
+      },
+      "toRecipients": [
+        {
+          "emailAddress": {
+            "name": "Alicia Archer",
+            "address": "user@example.test"
+          }
+        }
+      ],
+      "ccRecipients": [],
+      "bccRecipients": [],
+      "replyTo": [],
+      "flag": {
+        "flagStatus": "notFlagged"
+      },
+      "attachments": []
+    },
+    {
+      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPZ\"",
+      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe16yAAA=",
+      "createdDateTime": "2026-11-27T01:31:38Z",
+      "lastModifiedDateTime": "2026-11-27T01:31:40Z",
+      "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABeqPZ",
+      "categories": [],
+      "receivedDateTime": "2026-11-27T01:31:39Z",
+      "sentDateTime": "2026-11-27T01:31:37Z",
+      "hasAttachments": false,
+      "internetMessageId": "<user@example.test>",
+      "subject": "FS-GM-CAP 20261127-013135 A",
+      "bodyPreview": "Capture message A (categories, copy).",
+      "importance": "normal",
+      "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAA=",
+      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAPW3ol2x3_BMmSiHxju0ATQ=",
+      "conversationIndex": "AQHPLACEHOLDER==",
+      "isDeliveryReceiptRequested": false,
+      "isReadReceiptRequested": false,
+      "isRead": false,
+      "isDraft": false,
+      "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe16yAAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
+      "inferenceClassification": "focused",
+      "body": {
+        "contentType": "html",
+        "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body><p>Capture message A (categories, copy).</p></body></html>"
+      },
+      "sender": {
+        "emailAddress": {
+          "name": "Dylan Spille",
+          "address": "user@example.test"
+        }
+      },
+      "from": {
+        "emailAddress": {
+          "name": "Dylan Spille",
+          "address": "user@example.test"
+        }
+      },
+      "toRecipients": [
+        {
+          "emailAddress": {
+            "name": "Alicia Archer",
+            "address": "user@example.test"
+          }
+        }
+      ],
+      "ccRecipients": [],
+      "bccRecipients": [],
+      "replyTo": [],
+      "flag": {
+        "flagStatus": "notFlagged"
+      },
+      "attachments": []
+    }
+  ]
+}

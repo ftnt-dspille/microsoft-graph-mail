@@ -48,21 +48,25 @@ class MicrosoftGraphMail(object):
             response = requests.request(method, service_url, data=payload, headers=headers, json=json, params=params,
                                         verify=self.verify_ssl)
             if response.ok:
-                content_type = response.headers.get('Content-Type')
+                content_type = response.headers.get('Content-Type') or ''
                 if response.text != "" and 'application/json' in content_type:
                     return response.json()
                 else:
                     return response.content
             else:
-                if response.text != "":
-                    err_resp = response.json()
-                    if "error" in err_resp:
-                        error_msg = "{}: {}".format(err_resp.get('error').get('code'),
-                                                    err_resp.get('error').get('message'))
-                        raise ConnectorError(error_msg)
+                # Every failure raises. A non-JSON body (a gateway page, a bare 401) or a
+                # JSON body without an 'error' object used to fall through and return None
+                # or raise a JSON decode error, which hid the Graph status from the playbook.
+                try:
+                    err_resp = response.json() if response.text else {}
+                except ValueError:
+                    err_resp = {}
+                error = err_resp.get('error') if isinstance(err_resp, dict) else None
+                if isinstance(error, dict):
+                    error_msg = "{}: {}".format(error.get('code'), error.get('message'))
                 else:
-                    error_msg = '{0}: {1}'.format(response.status_code, response.reason)
-                    raise ConnectorError(error_msg)
+                    error_msg = '{0}: {1}'.format(response.status_code, response.reason or response.text[:300])
+                raise ConnectorError(error_msg)
         except requests.exceptions.SSLError:
             logger.error('An SSL error occurred')
             raise ConnectorError('An SSL error occurred')
@@ -149,6 +153,21 @@ class MicrosoftGraphMail(object):
         except Exception as err:
             logger.error("{0}".format(err))
             raise ConnectorError(err)
+
+    def folder_endpoint(self, user_id, folder, source=None):
+        """Mailbox path segment for a folder, e.g. '/mailFolders/inbox'.
+
+        The 'Source Folder' select decides how the folder value is read: 'Folder ID'
+        takes it as a folder id or well-known name (nested ids work too); anything
+        else is a folder path. No folder means the Inbox. Before this resolver the
+        select was never read, so ids were resolved as paths and no folder gave the
+        bare string 'Inbox' in the URL.
+        """
+        if not folder or not str(folder).strip():
+            return '/mailFolders/inbox'
+        if source == 'Folder ID':
+            return '/mailFolders/{0}'.format(str(folder).strip())
+        return self.build_endpoint_by_path(user_id, folder)
 
     def get_folder_id_by_path(self, user_id, folder_path):
         try:
@@ -326,7 +345,7 @@ def get_unread_emails(config, params, **kwargs):
         is_save_email_as_eml = params.get('save_email')
         parse_inline = params.get('parse_inline')
         limit = params.get('limit') if params.get('limit') else DEFAULT_MESSAGE_LIMIT
-        mailbox_endpoint = ms.build_endpoint_by_path(user_id, folder_path)
+        mailbox_endpoint = ms.folder_endpoint(user_id, folder_path, params.get('source'))
         base_url = f'/v1.0/users/{user_id}'
         message_endpoint = f'{base_url}{mailbox_endpoint}/messages'
         query_string = f'?$filter=isRead eq false&$top={limit}'
@@ -364,11 +383,8 @@ def search_emails(config, params, **kwargs):
         parse_inline = params.get('parse_inline')
         search = params.get('search')
         mark_as_read = params.get('mark_read')
-        mailbox_endpoint = ms.build_endpoint_by_path(user_id, folder_path)
-        if not mailbox_endpoint.startswith('/'):
-            message_endpoint = f'/v1.0/users/{user_id}/{mailbox_endpoint}/messages'
-        else:
-            message_endpoint = f'/v1.0/users/{user_id}{mailbox_endpoint}/messages'
+        mailbox_endpoint = ms.folder_endpoint(user_id, folder_path, params.get('source'))
+        message_endpoint = f'/v1.0/users/{user_id}{mailbox_endpoint}/messages'
         endpoint = message_endpoint
         query_string = f'{odata}&$top={limit}' if odata else f'$top={limit}'
         if search:
@@ -463,7 +479,8 @@ def get_email_categories(config, params, **kwargs):
         message_id = params.get('message_id')
         endpoint = f'/v1.0/users/{user_id}/messages/{message_id}'
         resp = ms.make_rest_call(endpoint, method='GET')
-        response = {'emai_address': user_id, 'message_id': message_id, 'categories': []}
+        # 'emai_address' is the historical (misspelt) key, kept for playbooks built on it.
+        response = {'emai_address': user_id, 'email_address': user_id, 'message_id': message_id, 'categories': []}
         if response and isinstance(response, dict):
             response.update({'categories': resp.get('categories', [])})
         return response
@@ -490,7 +507,11 @@ def get_child_folders(config, params, **kwargs):
         limit = params.get('limit')
         source = params.get('source_folder')
         folder_id = params.get('folder_id')
-        if source == 'Folder Path' or '/' in folder_id:
+        if not folder_id or not str(folder_id).strip():
+            return ms.get_root_folder_children(user_id, limit)
+        if source == 'Folder ID':
+            folder_id = str(folder_id).strip()
+        else:
             folder_id = ms.get_folder_id_by_path(user_id, folder_id)
         return ms.get_folder_children(user_id, folder_id, limit)
     except Exception as err:
@@ -532,10 +553,10 @@ def delete_email(config, params, **kwargs):
         folder_path = params.get('folder_id')
         message_id = params.get('message_id')
         if folder_path:
-            mailbox_endpoint = ms.build_endpoint_by_path(user_id, folder_path)
-            folder_path = f'/v1.0/users/{user_id}{mailbox_endpoint}/messages/{message_id}'
-        default_path = f'/v1.0/users/{user_id}/messages/{message_id}'
-        endpoint = folder_path if folder_path else default_path
+            mailbox_endpoint = ms.folder_endpoint(user_id, folder_path, params.get('source'))
+            endpoint = f'/v1.0/users/{user_id}{mailbox_endpoint}/messages/{message_id}'
+        else:
+            endpoint = f'/v1.0/users/{user_id}/messages/{message_id}'
         resp = ms.make_rest_call(endpoint, method="DELETE")
         if not resp:
             return {'status': 'success', 'message': 'Message successfully deleted'}
@@ -567,8 +588,9 @@ def build_message_payload(params, env={}):
             email_template = params.get('email_templates')
             subject, body = _email_template_handler(email_template, env=env)
         else:
-            body = params.get('body')
-            subject = str(params.get('subject'))
+            # A missing subject or body used to become the text 'None' or crash on body[:255].
+            body = params.get('body') or ''
+            subject = str(params.get('subject') or '')
         if iri_list:
             file_attachment = _handle_attachments(iri_list)
         message = {
@@ -665,7 +687,7 @@ def build_reply_message_payload(params):
         to_recipients = params.get('to')
         cc_recipients = params.get('cc_recipients')
         bcc_recipients = params.get('bcc_recipients')
-        body = params.get('body')
+        body = params.get('body') or ''
         iri_list = params.get('iri_list')
         if iri_list:
             file_attachment = _handle_attachments(iri_list)
@@ -743,7 +765,9 @@ def execute_api_request(config, params, **kwargs):
     payload = params.get('payload')
     if not endpoint.startswith('/'):
         endpoint = f'/{endpoint}'
-    return ms.make_rest_call(endpoint=endpoint, method=method,params=query_params, payload=json.dumps(payload))
+    # Only send a body when one was given; json.dumps(None) put the literal 'null' on GET/DELETE.
+    body = json.dumps(payload) if payload is not None else None
+    return ms.make_rest_call(endpoint=endpoint, method=method, params=query_params, payload=body)
 
 
 def _build_payload(params: dict, options_dict: dict = {}) -> dict:
@@ -789,7 +813,6 @@ operations = {
     'forward_email': forward_email,
     'send_email_as_reply': send_email_as_reply,
     'create_email_threat_submission': create_email_threat_submission,
-    'update_email_categories': update_email_categories,
     'add_email_category': add_email_category,
     'remove_email_category': remove_email_category,
     'get_email_categories': get_email_categories,

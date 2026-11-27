@@ -1,0 +1,15 @@
+{
+  "operation": "get_email_categories",
+  "connector": "microsoft-graph-mail",
+  "version": "1.4.0",
+  "params": {
+    "user_id": "user@example.test",
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe16yAAA="
+  },
+  "ok": true,
+  "data": {
+    "emai_address": "user@example.test",
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe16yAAA=",
+    "categories": []
+  }
+}

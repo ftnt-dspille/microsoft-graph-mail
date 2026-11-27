@@ -1,0 +1,14 @@
+{
+  "operation": "get_email_templates",
+  "connector": "microsoft-graph-mail",
+  "version": "1.4.0",
+  "params": {},
+  "ok": true,
+  "data": [
+    "System: Send email to new user",
+    "System: Send email for reset password by admin",
+    "System: Send Email on forgot password",
+    "System: Send email for password change",
+    "System: Send email for non-FSR user manual input"
+  ]
+}

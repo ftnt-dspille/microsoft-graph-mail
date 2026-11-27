@@ -1,0 +1,16 @@
+{
+  "operation": "delete_email",
+  "connector": "microsoft-graph-mail",
+  "version": "1.4.0",
+  "params": {
+    "user_id": "user@example.test",
+    "source": "Folder Path",
+    "folder_id": "Inbox",
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe16yAAA="
+  },
+  "ok": true,
+  "data": {
+    "status": "success",
+    "message": "Message successfully deleted"
+  }
+}

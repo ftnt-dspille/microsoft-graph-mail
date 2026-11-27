@@ -1,0 +1,13 @@
+{
+  "operation": "get_child_folders",
+  "connector": "microsoft-graph-mail",
+  "version": "1.4.0",
+  "params": {
+    "user_id": "user@example.test",
+    "source_folder": "Folder Path",
+    "folder_id": "Inbox",
+    "limit": 10
+  },
+  "ok": true,
+  "data": []
+}

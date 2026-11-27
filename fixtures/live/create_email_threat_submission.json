@@ -1,0 +1,14 @@
+{
+  "operation": "create_email_threat_submission",
+  "connector": "microsoft-graph-mail",
+  "version": "1.4.0",
+  "params": {
+    "input": "Email Content Threat Submission",
+    "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
+    "category": "Not Junk",
+    "recipientEmailAddress": "user@example.test",
+    "fileContent": "From: user@example.test\nSubject: capture\n\nBenign capture message.\n"
+  },
+  "ok": false,
+  "error": "Unauthorized: Required authentication information is either missing or not valid for the resource.  Connector :: microsoft-graph-mailV1.4.0"
+}

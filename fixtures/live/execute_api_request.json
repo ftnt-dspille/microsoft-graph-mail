@@ -1,0 +1,11 @@
+{
+  "operation": "execute_api_request",
+  "connector": "microsoft-graph-mail",
+  "version": "1.4.0",
+  "params": {
+    "endpoint": "/v1.0/users/user@example.test/mailFolders/inbox/messageRules",
+    "method": "GET"
+  },
+  "ok": false,
+  "error": "ErrorAccessDenied: Access is denied. Check credentials and try again.  Connector :: microsoft-graph-mailV1.4.0"
+}

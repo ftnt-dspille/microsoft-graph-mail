@@ -1,0 +1,22 @@
+{
+  "operation": "send_email",
+  "connector": "microsoft-graph-mail",
+  "version": "1.4.0",
+  "params": {
+    "from": "user@example.test",
+    "body_type": "Rich Text",
+    "subject": "FS-GM-CAP 20261127-013135 A",
+    "body": "<p>Capture message A (categories, copy).</p>",
+    "to_recipients": "user@example.test",
+    "cc_recipients": "",
+    "bcc_recipients": "",
+    "iri_list": "",
+    "flag": "Not Flagged",
+    "importance": "Normal"
+  },
+  "ok": true,
+  "data": {
+    "status": "success",
+    "message": "Email successfully sent"
+  }
+}
