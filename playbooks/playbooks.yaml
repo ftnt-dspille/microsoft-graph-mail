@@ -1,0 +1,252 @@
+# Microsoft Graph Mail use-case playbooks (lab).
+#
+# Build with `python3 playbooks/build.py`; do not hand-edit playbooks.json.
+#
+# Delivery: start steps declare module + inputVariables, so values arrive as
+# vars.input.params.<name> when run with top-level body keys (pyfsr
+# run_and_wait(env={...})). Every connector step carries mock_result, the
+# operation's real output shape (tests/test_playbooks.py validates each against
+# typed/models.py).
+#
+# Runs against the connector configuration "M365 Lab". The branches here use only
+# the operation paths that work on the stock 1.4.0 connector (explicit Folder Path
+# values, explicit subject and body). See release_notes.md for the 1.5.0 fixes.
+#
+# connectors: microsoft-graph-mail
+
+collection: SOC Use Cases - Microsoft Graph Mail (lab)
+description: >-
+  Use-case playbooks for the Microsoft Graph Mail connector on a Microsoft 365
+  tenant: triage of a user-reported phishing message (quarantine and tag, or clear
+  and reply), and a reusable notify-owner helper that sends through Graph.
+visible: true
+tags:
+  - microsoft-graph-mail
+  - Microsoft
+  - use-case
+playbooks:
+
+# ---------------------------------------------------------------------------
+# UC-1 Phishing report triage
+# ---------------------------------------------------------------------------
+- name: "Graph Mail - Phishing report triage"
+  description: >-
+    Pulls a user-reported message with its headers, reads the Authentication-Results
+    header and the subject and preview for phishing keywords, and derives a verdict.
+    Suspicious: moves the message to Junk, tags it, logs an alert and replies to the
+    reporter. Clean: tags it as reviewed, logs an alert and tells the reporter.
+  is_active: false
+  parameters:
+    mailbox: string
+    message_id: string
+    reporter: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: Graph Mail - Phishing report triage
+    inputVariables:
+      - {name: mailbox}
+      - {name: message_id}
+      - {name: reporter}
+    next: Fetch Reported Message
+
+  - name: Fetch Reported Message
+    type: connector
+    connector: microsoft-graph-mail
+    operation: execute_api_request
+    config: "M365 Lab"
+    params:
+      endpoint: "/v1.0/users/{{ vars.input.params.mailbox }}/messages/{{ vars.input.params.message_id }}"
+      method: GET
+      query_params:
+        $select: "id,subject,bodyPreview,from,replyTo,receivedDateTime,hasAttachments,internetMessageHeaders,categories,parentFolderId"
+    mock_result:
+      data:
+        id: AAMkFAKE-reported-1
+        subject: Project Falcon wire transfer
+        bodyPreview: Wire the funds today.
+        from: {emailAddress: {address: admin@contoso.example.test}}
+        replyTo: []
+        receivedDateTime: "2026-11-26T19:00:00Z"
+        hasAttachments: false
+        internetMessageHeaders:
+          - {name: Authentication-Results, value: "spf=pass; dkim=pass; dmarc=fail action=none"}
+        categories: []
+        parentFolderId: AAMkFAKE-inbox
+    next: Derive Indicators
+
+  - name: Derive Indicators
+    type: set_variable
+    vars:
+      auth_results: "{{ (vars.steps.Fetch_Reported_Message.data.internetMessageHeaders | selectattr('name', 'equalto', 'Authentication-Results') | map(attribute='value') | first | default('')) | lower }}"
+      dmarc_failed: "{{ 'dmarc=fail' in ((vars.steps.Fetch_Reported_Message.data.internetMessageHeaders | selectattr('name', 'equalto', 'Authentication-Results') | map(attribute='value') | first | default('')) | lower) }}"
+      sender_address: "{{ vars.steps.Fetch_Reported_Message.data.from.emailAddress.address | default('') }}"
+      subject_text: "{{ ((vars.steps.Fetch_Reported_Message.data.subject | default('')) ~ ' ' ~ (vars.steps.Fetch_Reported_Message.data.bodyPreview | default(''))) | lower }}"
+      keyword_hits: "{{ ['wire transfer', 'password expires', 'invoice', 'verify your account', 'shared document', 'urgent'] | select('in', ((vars.steps.Fetch_Reported_Message.data.subject | default('')) ~ ' ' ~ (vars.steps.Fetch_Reported_Message.data.bodyPreview | default(''))) | lower) | list }}"
+    next: Verdict
+
+  - name: Verdict
+    type: decision
+    conditions:
+      - display: suspicious (DMARC failed or phishing keywords)
+        when: "{{ (vars.dmarc_failed | string | lower == 'true') or ((vars.keyword_hits | length) > 0) }}"
+        next: Quarantine Message
+    default: Clear Message
+
+  - name: Quarantine Message
+    type: connector
+    connector: microsoft-graph-mail
+    operation: move_email
+    config: "M365 Lab"
+    params:
+      user_id: "{{ vars.input.params.mailbox }}"
+      destination_folder: "Folder Path"
+      folder_id: "Junk Email"
+      message_id: "{{ vars.input.params.message_id }}"
+    mock_result:
+      data:
+        id: AAMkFAKE-reported-quarantined
+        subject: Project Falcon wire transfer
+        parentFolderId: AAMkFAKE-junk
+        categories: []
+        isRead: false
+    next: Tag Quarantined
+
+  - name: Tag Quarantined
+    type: connector
+    connector: microsoft-graph-mail
+    operation: add_email_category
+    config: "M365 Lab"
+    params:
+      user_id: "{{ vars.input.params.mailbox }}"
+      message_id: "{{ vars.steps.Quarantine_Message.data.id }}"
+      category: "FS-Phish-Quarantined"
+    mock_result:
+      data:
+        id: AAMkFAKE-reported-quarantined
+        subject: Project Falcon wire transfer
+        parentFolderId: AAMkFAKE-junk
+        categories: ["FS-Phish-Quarantined"]
+        isRead: false
+    next: Log Quarantine
+
+  - name: Log Quarantine
+    type: create_record
+    module: alerts
+    fields:
+      name: "Phishing report quarantined: {{ vars.steps.Fetch_Reported_Message.data.subject }}"
+      description: "Reported by {{ vars.input.params.reporter }}. DMARC failed: {{ vars.dmarc_failed }}. Keyword hits: {{ vars.keyword_hits | join(', ') }}. Moved to Junk and tagged FS-Phish-Quarantined."
+    next: Reply To Reporter Quarantined
+
+  - name: Reply To Reporter Quarantined
+    type: connector
+    connector: microsoft-graph-mail
+    operation: send_email
+    config: "M365 Lab"
+    params:
+      from: "{{ vars.input.params.mailbox }}"
+      body_type: "Rich Text"
+      to_recipients: "{{ vars.input.params.reporter }}"
+      subject: "Re: reported message quarantined"
+      body: "<p>Thanks for reporting. The message was moved to Junk and tagged for review. Do not click links or open attachments from it.</p>"
+    mock_result:
+      data:
+        status: success
+        message: Email successfully sent
+    next: End
+
+  - name: Clear Message
+    type: connector
+    connector: microsoft-graph-mail
+    operation: add_email_category
+    config: "M365 Lab"
+    params:
+      user_id: "{{ vars.input.params.mailbox }}"
+      message_id: "{{ vars.input.params.message_id }}"
+      category: "FS-Reviewed-Clean"
+    mock_result:
+      data:
+        id: AAMkFAKE-reported-1
+        subject: Project Falcon wire transfer
+        parentFolderId: AAMkFAKE-inbox
+        categories: ["FS-Reviewed-Clean"]
+        isRead: false
+    next: Log Clear
+
+  - name: Log Clear
+    type: create_record
+    module: alerts
+    fields:
+      name: "Phishing report reviewed, no indicators: {{ vars.steps.Fetch_Reported_Message.data.subject }}"
+      description: "Reported by {{ vars.input.params.reporter }}. DMARC failed: {{ vars.dmarc_failed }}. No phishing keywords. Tagged FS-Reviewed-Clean; message left in place."
+    next: Reply To Reporter Clean
+
+  - name: Reply To Reporter Clean
+    type: connector
+    connector: microsoft-graph-mail
+    operation: send_email
+    config: "M365 Lab"
+    params:
+      from: "{{ vars.input.params.mailbox }}"
+      body_type: "Rich Text"
+      to_recipients: "{{ vars.input.params.reporter }}"
+      subject: "Re: reported message reviewed"
+      body: "<p>Thanks for reporting. We reviewed the message and found no phishing indicators. It stays in your mailbox.</p>"
+    mock_result:
+      data:
+        status: success
+        message: Email successfully sent
+    next: End
+
+  - name: End
+    type: end
+
+# ---------------------------------------------------------------------------
+# Helper: notify owner through Microsoft Graph
+# ---------------------------------------------------------------------------
+- name: "Graph Mail - Notify owner (helper)"
+  description: >-
+    Sends one plain notification through Microsoft Graph from a mailbox to an owner.
+    Callable on its own (manual inputs) and suitable for other playbooks, for example
+    the SharePoint oversharing response. Does not reply to anything; it sends a new
+    message.
+  is_active: false
+  parameters:
+    from_mailbox: string
+    to_address: string
+    subject: string
+    body: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: Graph Mail - Notify owner
+    inputVariables:
+      - {name: from_mailbox}
+      - {name: to_address}
+      - {name: subject}
+      - {name: body}
+    next: Send Notification
+
+  - name: Send Notification
+    type: connector
+    connector: microsoft-graph-mail
+    operation: send_email
+    config: "M365 Lab"
+    params:
+      from: "{{ vars.input.params.from_mailbox }}"
+      body_type: "Rich Text"
+      to_recipients: "{{ vars.input.params.to_address }}"
+      subject: "{{ vars.input.params.subject }}"
+      body: "{{ vars.input.params.body }}"
+    mock_result:
+      data:
+        status: success
+        message: Email successfully sent
+    next: End
+
+  - name: End
+    type: end

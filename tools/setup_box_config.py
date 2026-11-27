@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Create or refresh the 'M365 Lab' configuration of microsoft-graph-mail on a box.
+
+Idempotent: upserts by name. Reads the tenant values from the local env file;
+never prints secrets. Does NOT install or replace the connector bundle (see the
+plan notes: replace=True on a different version removed the stock record on 159).
+
+Usage: setup_box_config.py --env /path/to/.env.m365   (PYFSR_INSTANCE, default 159)
+"""
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from live_runs import client, load_env, CONNECTOR, CONFIG_NAME  # noqa: E402
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--env", required=True)
+    args = p.parse_args()
+    env = load_env(args.env)
+    body = {
+        "auth_type": "Without a User - Application Permission",
+        "resource": "https://graph.microsoft.com",
+        "tenant_id": env["M365_TENANT_ID"],
+        "client_id": env["M365_CLIENT_ID"],
+        "client_secret": env["M365_CLIENT_SECRET"],
+        "verify_ssl": True,
+    }
+    c = client()
+    cfg = c.connectors.upsert_configuration(CONNECTOR, body, name=CONFIG_NAME, version="1.4.0", validate=True)
+    print("config", CONFIG_NAME, "id", getattr(cfg, "id", None), "config_id", getattr(cfg, "config_id", None))
+    print(c.connectors.healthcheck(CONNECTOR, config=CONFIG_NAME))
+
+
+if __name__ == "__main__":
+    main()
