@@ -87,12 +87,25 @@ def describe(run) -> str:
     return str(status)
 
 
+def v2_collection_uuid() -> str:
+    """uuid of the v2 sample collection, read from the build output."""
+    doc = json.loads((ROOT / "playbooks" / "playbooks.json").read_text())
+    return doc["data"][0]["uuid"]
+
+
+def resolve_v2(c, name: str) -> str:
+    """uuid of the v2 workflow. Name lookup alone is ambiguous: the box also holds the
+    same-named workflows of the older graph-mail collection, so match the collection too."""
+    coll = v2_collection_uuid()
+    rows = [r for r in c.playbooks.find(name=name) if r["collection"].rsplit("/", 1)[-1] == coll]
+    if len(rows) != 1:
+        sys.exit(f"expected one {name!r} in the v2 collection, found {len(rows)}")
+    return rows[0]["uuid"]
+
+
 def run_branch(c, kind: str, env: dict, message_id: str | None, mailbox: str, sender: str) -> None:
     name = PLAYBOOKS[kind]
-    pb = c.playbooks.resolve(name)
-    if not pb:
-        sys.exit(f"playbook not deployed: {name}")
-    uuid = pb["@id"].rsplit("/", 1)[-1]
+    uuid = resolve_v2(c, name)
     if kind == "notify":
         inputs = {"from_mailbox": mailbox, "to_address": sender,
                   "subject": "Graph Mail helper check", "body": "<p>Notify-owner helper run.</p>"}
