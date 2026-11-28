@@ -1,0 +1,11 @@
+{
+  "params": {},
+  "error": "InvalidAuthenticationToken: Access token is invalid.",
+  "error_class": "401",
+  "synthetic": true,
+  "basis": "Graph documents this for an expired or invalid token; not produced live.",
+  "operation": "list_mailbox_users",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}

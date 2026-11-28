@@ -1,0 +1,19 @@
+{
+  "params": {
+    "user_id": "user@example.test",
+    "source": "Folder Path",
+    "folder_id": "Inbox",
+    "limit": 5,
+    "mark_as_read": false,
+    "parse_inline": false,
+    "save_email": false
+  },
+  "error": "ErrorInvalidUser: The requested user 'user@example.test' is invalid.  Connector :: microsoft-graph-mail-v2V3.0.1",
+  "error_class": "404",
+  "synthetic": false,
+  "basis": "Same live capture as the per-op error mock; the Graph error code maps to HTTP 404.",
+  "operation": "get_unread_emails",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}

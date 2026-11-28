@@ -1,0 +1,16 @@
+{
+  "params": {
+    "from_recipients": "user@example.test",
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UoAAA=",
+    "to": "user@example.test",
+    "body": "x"
+  },
+  "error": "ErrorItemNotFound: The specified object was not found in the store., The process failed to get the correct properties.  Connector :: microsoft-graph-mail-v2V3.0.1",
+  "error_class": "404",
+  "synthetic": false,
+  "basis": "Same live capture as the per-op error mock; the Graph error code maps to HTTP 404.",
+  "operation": "send_email_as_reply",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}

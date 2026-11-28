@@ -1,0 +1,19 @@
+{
+  "params": {
+    "user_list": [
+      {
+        "user_id": "user@example.test",
+        "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UoAAA="
+      }
+    ]
+  },
+  "error": "ErrorItemNotFound: The specified object was not found in the store., The process failed to get the correct properties.",
+  "error_class": "404",
+  "synthetic": false,
+  "reported_in": "Error_List",
+  "basis": "Same live capture as the per-op error mock; the Graph error code maps to HTTP 404.",
+  "operation": "delete_messages_bulk",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}

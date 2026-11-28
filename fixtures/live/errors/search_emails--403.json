@@ -1,0 +1,19 @@
+{
+  "params": {
+    "user_id": "user@example.test",
+    "source": "Folder Path",
+    "folder_id": "Inbox",
+    "search": "x",
+    "limit": 5,
+    "mark_read": false,
+    "parse_inline": false
+  },
+  "error": "ErrorAccessDenied: Access is denied. Check credentials and try again.",
+  "error_class": "403",
+  "synthetic": true,
+  "basis": "ErrorAccessDenied was produced live by execute_api_request on the lab tenant; the lab app holds this op's permission, so this class is replayed from the Graph error shape.",
+  "operation": "search_emails",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}

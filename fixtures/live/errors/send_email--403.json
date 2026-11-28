@@ -1,0 +1,22 @@
+{
+  "params": {
+    "from": "user@example.test",
+    "body_type": "Rich Text",
+    "subject": "x",
+    "body": "x",
+    "to_recipients": "not-an-address",
+    "cc_recipients": "",
+    "bcc_recipients": "",
+    "iri_list": "",
+    "flag": "Not Flagged",
+    "importance": "Normal"
+  },
+  "error": "ErrorAccessDenied: Access is denied. Check credentials and try again.",
+  "error_class": "403",
+  "synthetic": true,
+  "basis": "ErrorAccessDenied was produced live by execute_api_request on the lab tenant; the lab app holds this op's permission, so this class is replayed from the Graph error shape.",
+  "operation": "send_email",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}

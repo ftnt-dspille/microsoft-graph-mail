@@ -1,0 +1,16 @@
+{
+  "params": {
+    "user_id": "user@example.test",
+    "source_folder": "Folder ID",
+    "folder_id": "AAMk-no-such-folder",
+    "limit": 5
+  },
+  "error": "ErrorItemNotFound: The specified object was not found in the store.",
+  "error_class": "404",
+  "synthetic": true,
+  "basis": "Graph returns ErrorItemNotFound for a missing object. The lab produced a different class for this op, so this 404 is replayed from the Graph error shape.",
+  "operation": "get_child_folders",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}

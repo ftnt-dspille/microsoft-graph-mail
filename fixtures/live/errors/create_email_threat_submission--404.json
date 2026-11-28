@@ -1,0 +1,17 @@
+{
+  "params": {
+    "input": "Email Content Threat Submission",
+    "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
+    "category": "Not Junk",
+    "recipientEmailAddress": "user@example.test",
+    "fileContent": "x"
+  },
+  "error": "ErrorItemNotFound: The specified object was not found in the store.",
+  "error_class": "404",
+  "synthetic": true,
+  "basis": "Graph returns ErrorItemNotFound for a missing object. The lab produced a different class for this op, so this 404 is replayed from the Graph error shape.",
+  "operation": "create_email_threat_submission",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}

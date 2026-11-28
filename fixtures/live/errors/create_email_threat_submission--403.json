@@ -1,0 +1,17 @@
+{
+  "params": {
+    "input": "Email Content Threat Submission",
+    "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
+    "category": "Not Junk",
+    "recipientEmailAddress": "user@example.test",
+    "fileContent": "x"
+  },
+  "error": "ErrorAccessDenied: Access is denied. Check credentials and try again.",
+  "error_class": "403",
+  "synthetic": true,
+  "basis": "ErrorAccessDenied was produced live by execute_api_request on the lab tenant; the lab app holds this op's permission, so this class is replayed from the Graph error shape.",
+  "operation": "create_email_threat_submission",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}

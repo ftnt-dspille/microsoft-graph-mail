@@ -1,0 +1,11 @@
+{
+  "params": {},
+  "error": "ResourceNotFound: Resource 'users' does not exist.",
+  "error_class": "404",
+  "synthetic": true,
+  "basis": "Graph documents ResourceNotFound for a missing resource; not produced live.",
+  "operation": "list_mailbox_users",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}

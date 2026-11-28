@@ -1,0 +1,11 @@
+{
+  "params": {},
+  "error": "ApplicationThrottled: Too many requests. Retry after the Retry-After interval.",
+  "error_class": "429",
+  "synthetic": true,
+  "basis": "Graph documents this for throttled application requests; not produced live on the lab tenant.",
+  "operation": "list_mailbox_users",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}

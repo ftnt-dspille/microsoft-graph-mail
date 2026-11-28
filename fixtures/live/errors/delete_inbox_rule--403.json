@@ -1,0 +1,14 @@
+{
+  "params": {
+    "user_id": "user@example.test",
+    "rule_id": "AQAA-no-such-rule"
+  },
+  "error": "ErrorAccessDenied: Access is denied. Check credentials and try again.",
+  "error_class": "403",
+  "synthetic": true,
+  "basis": "ErrorAccessDenied was produced live by execute_api_request on the lab tenant; the lab app holds this op's permission, so this class is replayed from the Graph error shape.",
+  "operation": "delete_inbox_rule",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}

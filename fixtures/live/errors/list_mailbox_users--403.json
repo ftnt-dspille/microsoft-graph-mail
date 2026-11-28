@@ -1,0 +1,11 @@
+{
+  "params": {},
+  "error": "ErrorAccessDenied: Access is denied. Check credentials and try again.",
+  "error_class": "403",
+  "synthetic": true,
+  "basis": "Graph refuses /v1.0/users without the directory read grant; the lab app holds it, so not produced live.",
+  "operation": "list_mailbox_users",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}

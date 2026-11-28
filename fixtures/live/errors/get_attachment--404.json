@@ -1,0 +1,15 @@
+{
+  "params": {
+    "user_id": "user@example.test",
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UlAAA=",
+    "attachment_id": "AAMk-no-such-attachment"
+  },
+  "error": "ErrorItemNotFound: The specified object was not found in the store., The process failed to get the correct properties.  Connector :: microsoft-graph-mail-v2V3.0.1",
+  "error_class": "404",
+  "synthetic": false,
+  "basis": "Same live capture as the per-op error mock; the Graph error code maps to HTTP 404.",
+  "operation": "get_attachment",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "ok": false
+}
