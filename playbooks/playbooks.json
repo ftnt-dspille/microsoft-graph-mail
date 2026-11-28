@@ -37,7 +37,7 @@
             "reporter"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904590,
+          "lastModifyDate": 1795904663,
           "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/169ad4ef-93d7-5ae6-af4c-329d7e0a9569",
@@ -111,7 +111,7 @@
                   "user_id": "{{ vars.input.params.mailbox }}",
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
-                "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-1\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"bodyPreview\": \"Wire the funds today.\",\n    \"from\": {\n      \"emailAddress\": {\n        \"address\": \"admin@contoso.example.test\"\n      }\n    },\n    \"replyTo\": [],\n    \"receivedDateTime\": \"2026-11-26T19:00:00Z\",\n    \"hasAttachments\": false,\n    \"internetMessageHeaders\": [\n      {\n        \"name\": \"Authentication-Results\",\n        \"value\": \"spf=pass; dkim=pass; dmarc=fail action=none\"\n      }\n    ],\n    \"attachments\": [],\n    \"categories\": [],\n    \"parentFolderId\": \"AAMkFAKE-inbox\"\n  }\n}",
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-1\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"bodyPreview\": \"Wire the funds today.\",\n    \"from\": {\n      \"emailAddress\": {\n        \"address\": \"admin@example.com.test\"\n      }\n    },\n    \"replyTo\": [],\n    \"receivedDateTime\": \"2026-11-26T19:00:00Z\",\n    \"hasAttachments\": false,\n    \"internetMessageHeaders\": [\n      {\n        \"name\": \"Authentication-Results\",\n        \"value\": \"spf=pass; dkim=pass; dmarc=fail action=none\"\n      }\n    ],\n    \"attachments\": [],\n    \"categories\": [],\n    \"parentFolderId\": \"AAMkFAKE-inbox\"\n  }\n}",
                 "version": "3.0.1",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Get Message",
@@ -517,7 +517,7 @@
             "body"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904590,
+          "lastModifyDate": 1795904663,
           "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/9388d7c0-d634-592a-8dff-fede78c82864",
@@ -681,7 +681,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904590,
+          "lastModifyDate": 1795904663,
           "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/74d69cb4-1388-528c-b48f-5fbcbd56d0ba",
@@ -1041,7 +1041,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904590,
+          "lastModifyDate": 1795904663,
           "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/1b551aca-735c-5ae1-8d93-eef324411321",
@@ -1259,7 +1259,7 @@
             "sender"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904590,
+          "lastModifyDate": 1795904663,
           "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/e80cbbdd-3f5f-5807-8242-10850d467bfe",
@@ -1455,7 +1455,7 @@
             "alert_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904590,
+          "lastModifyDate": 1795904663,
           "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/7dc37eb0-61f9-5606-aae5-57ad7b4a2d65",
@@ -1526,9 +1526,9 @@
               "name": "Resolve Inputs",
               "description": null,
               "arguments": {
-                "approver": "{{ vars.input.params.approver | default('soc-oncall@contoso.example', true) }}",
+                "approver": "{{ vars.input.params.approver | default('soc-oncall@example.com', true) }}",
                 "phishing_subject": "{{ vars.input.params.phishing_subject | default('Action required: payroll update', true) }}",
-                "user_list": "{{ vars.input.params.user_list | default('user1@contoso.example, user2@contoso.example', true) }}",
+                "user_list": "{{ vars.input.params.user_list | default('user1@example.com, user2@example.com', true) }}",
                 "alert_id": "{{ vars.input.params.alert_id | default('00000000-0000-0000-0000-000000000b01', true) }}"
               },
               "status": null,
@@ -1682,7 +1682,7 @@
                   "user_list": "{{ vars.purge_targets }}"
                 },
                 "ignore_errors": true,
-                "mock_result": "{\n  \"data\": {\n    \"Message_Deleted_List\": [\n      {\n        \"user_id\": \"user1@contoso.example\",\n        \"message_id\": \"AAMkSYNTH0001AAA=\",\n        \"msg_deleted\": \"Yes\"\n      }\n    ],\n    \"Error_List\": [],\n    \"Total_Requested\": 1,\n    \"Total_Users_Processed\": 1\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"delete_messages_bulk\"\n}",
+                "mock_result": "{\n  \"data\": {\n    \"Message_Deleted_List\": [\n      {\n        \"user_id\": \"user1@example.com\",\n        \"message_id\": \"AAMkSYNTH0001AAA=\",\n        \"msg_deleted\": \"Yes\"\n      }\n    ],\n    \"Error_List\": [],\n    \"Total_Requested\": 1,\n    \"Total_Users_Processed\": 1\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"delete_messages_bulk\"\n}",
                 "version": "3.0.1",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Delete Messages (Bulk)",
@@ -2177,7 +2177,7 @@
             "phishing_subject"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904590,
+          "lastModifyDate": 1795904663,
           "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/7436ccd5-618c-5a65-9d2e-68d0123e0093",
@@ -2272,7 +2272,7 @@
               "name": "Build Targets",
               "description": null,
               "arguments": {
-                "mock_result": "{\n  \"data\": {\n    \"code_output\": {\n      \"found\": 1,\n      \"targets\": [\n        {\n          \"user_id\": \"user1@contoso.example\",\n          \"message_id\": \"AAMkSYNTH0001AAA=\"\n        }\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"python_inline_code_editor\"\n}",
+                "mock_result": "{\n  \"data\": {\n    \"code_output\": {\n      \"found\": 1,\n      \"targets\": [\n        {\n          \"user_id\": \"user1@example.com\",\n          \"message_id\": \"AAMkSYNTH0001AAA=\"\n        }\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"python_inline_code_editor\"\n}",
                 "connector": "code-snippet",
                 "operation": "python_inline_code_editor",
                 "operationTitle": "Execute Python Code",

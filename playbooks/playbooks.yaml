@@ -65,7 +65,7 @@ playbooks:
         id: AAMkFAKE-reported-1
         subject: Project Falcon wire transfer
         bodyPreview: Wire the funds today.
-        from: {emailAddress: {address: admin@contoso.example.test}}
+        from: {emailAddress: {address: admin@example.com.test}}
         replyTo: []
         receivedDateTime: "2026-11-26T19:00:00Z"
         hasAttachments: false
@@ -541,9 +541,9 @@ playbooks:
       type: set_variable
       next: Split Mailboxes
       vars:
-        approver: "{{ vars.input.params.approver | default('soc-oncall@contoso.example', true) }}"
+        approver: "{{ vars.input.params.approver | default('soc-oncall@example.com', true) }}"
         phishing_subject: "{{ vars.input.params.phishing_subject | default('Action required: payroll update', true) }}"
-        user_list: "{{ vars.input.params.user_list | default('user1@contoso.example, user2@contoso.example', true) }}"
+        user_list: "{{ vars.input.params.user_list | default('user1@example.com, user2@example.com', true) }}"
         alert_id: "{{ vars.input.params.alert_id | default('00000000-0000-0000-0000-000000000b01', true) }}"
 
     - name: Split Mailboxes
@@ -619,7 +619,7 @@ playbooks:
       mock_result:
         data:
           Message_Deleted_List:
-            - user_id: user1@contoso.example
+            - user_id: user1@example.com
               message_id: AAMkSYNTH0001AAA=
               msg_deleted: "Yes"
           Error_List: []
@@ -818,7 +818,7 @@ playbooks:
           code_output:
             found: 1
             targets:
-              - user_id: user1@contoso.example
+              - user_id: user1@example.com
                 message_id: AAMkSYNTH0001AAA=
         status: success
         message: ""
