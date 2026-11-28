@@ -1,0 +1,8 @@
+{
+  "operation": "list_mailbox_users",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "params": {},
+  "ok": false,
+  "no_graph_error": "Takes no input, so there is no user or folder to make Graph refuse; the lab app lists users fine. A missing User.Read.All grant would surface as a Graph 403 on /v1.0/users, replayed by the offline fake."
+}

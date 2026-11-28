@@ -494,3 +494,338 @@ playbooks:
     vars:
       moved_count: "{{ vars.steps.Find_Sender_Mail.data | length }}"
       mailbox: "{{ vars.input.params.mailbox }}"
+
+# ---------------------------------------------------------------------------
+# UC-5 Purge reported phishing mail (ported from microsoft-graph_dev and rewired
+# to this connector and the security connector for the alert comment)
+# ---------------------------------------------------------------------------
+- name: "Purge Reported Phishing Mail"
+  description: >-
+    Removes a reported phishing message from every mailbox the reporter listed. One
+    child run per mailbox searches the Inbox for the exact subject (search_emails). The
+    matches are gathered into one target list, the run pauses for an approval card
+    showing how many messages matched, and on approval delete_messages_bulk deletes
+    them in one call. Each deletion is reported on its own, so an already-gone copy
+    shows as an error without stopping the others. The outcome is written to the
+    reported alert as a comment through the Graph Security connector (add_alert_comment).
+
+    Inputs: approver (who receives the approval card), phishing_subject (the exact
+    subject to match), user_list (comma-separated mailboxes to sweep), alert_id (the
+    alerts_v2 id to comment on). Outputs: outcome (purged, purged_with_errors,
+    not_approved or no_mail_found), deleted_count, error_count, targets.
+
+    Scope: the search reads the Inbox of each mailbox (search_emails reads one folder per
+    call). Copies moved to other folders by rules are not matched.
+
+    Live prerequisites: Mail.Read and Mail.ReadWrite on the mailboxes in user_list
+    (application permissions with an application access policy), and
+    SecurityAlert.ReadWrite.All on the Graph Security connector configuration.
+  is_active: true
+  debug: true
+  parameters: [approver, phishing_subject, user_list, alert_id]
+  steps:
+
+    - name: Start
+      type: start
+      module: alerts
+      requires_record: false
+      button_label: Purge Reported Phishing Mail
+      inputVariables:
+        - {name: approver}
+        - {name: phishing_subject}
+        - {name: user_list}
+        - {name: alert_id}
+      next: Resolve Inputs
+
+    - name: Resolve Inputs
+      type: set_variable
+      next: Split Mailboxes
+      vars:
+        approver: "{{ vars.input.params.approver | default('soc-oncall@contoso.example', true) }}"
+        phishing_subject: "{{ vars.input.params.phishing_subject | default('Action required: payroll update', true) }}"
+        user_list: "{{ vars.input.params.user_list | default('user1@contoso.example, user2@contoso.example', true) }}"
+        alert_id: "{{ vars.input.params.alert_id | default('00000000-0000-0000-0000-000000000b01', true) }}"
+
+    - name: Split Mailboxes
+      type: set_variable
+      next: Search Each Mailbox
+      vars:
+        mailbox_list: "{{ vars.user_list.split(',') | map('trim') | reject('equalto', '') | list }}"
+
+    - name: Search Each Mailbox
+      type: workflow_reference
+      target: "Purge Reported Phishing Mail - Search (one mailbox)"
+      apply_async: false
+      mailbox: "{{ vars.item }}"
+      phishing_subject: "{{ vars.phishing_subject }}"
+      for_each:
+        item: "{{ vars.mailbox_list }}"
+        parallel: false
+      next: Collect Targets
+
+    - name: Collect Targets
+      type: set_variable
+      next: Messages Found
+      comment: >-
+        Each child run exports its matches as found_targets ({user_id, message_id}
+        pairs). A child that failed exports nothing and contributes no targets.
+      vars:
+        purge_targets: "{{ vars.steps.Search_Each_Mailbox | map(attribute='found_targets') | map('default', [], true) | sum(start=[]) }}"
+        found_count: "{{ (vars.steps.Search_Each_Mailbox | map(attribute='found_targets') | map('default', [], true) | sum(start=[])) | length }}"
+
+    - name: Messages Found
+      type: decision
+      conditions:
+        - display: Matched messages found
+          when: "{{ vars.found_count | int > 0 }}"
+          next: Approval
+        - display: No matched mail
+          default: true
+          next: No Mail Found
+
+    - name: Approval
+      type: manual_input
+      options:
+        - display: approve
+          primary: true
+          next: Purge Mail
+        - display: reject
+          next: Reject Comment
+      title: "Approve purge of '{{ vars.phishing_subject }}' mail?"
+      description: >-
+        The subject search matched {{ vars.found_count }} message(s) across the
+        mailboxes in the sweep. On <b>approve</b> those messages are deleted with one
+        bulk call (each deleted message stays recoverable in the mailbox's Deleted
+        Items). On <b>reject</b> nothing is deleted and the alert records that the
+        purge was not approved.
+      owner_detail:
+        isAssigned: false
+        externalRecipients: "{{ vars.approver }}"
+      inputInternalUsers: true
+      unauthenticated_input: true
+
+    - name: Purge Mail
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: delete_messages_bulk
+      config: "M365 Lab"
+      comment: >-
+        One call for every mailbox: the op deletes each {user_id, message_id} pair and
+        reports each failure in Error_List. A 404 (the copy was already gone) is a normal
+        outcome for phishing sweeps and does not fail the run.
+      params:
+        user_list: "{{ vars.purge_targets }}"
+      ignore_errors: true
+      mock_result:
+        data:
+          Message_Deleted_List:
+            - user_id: user1@contoso.example
+              message_id: AAMkSYNTH0001AAA=
+              msg_deleted: "Yes"
+          Error_List: []
+          Total_Requested: 1
+          Total_Users_Processed: 1
+        status: success
+        message: ""
+        operation: delete_messages_bulk
+      next: Purge Checked
+
+    - name: Purge Checked
+      type: decision
+      conditions:
+        - display: Every matched message was deleted
+          when: "{{ (vars.steps.Purge_Mail.data.Error_List | default([], true)) | length == 0 and (vars.steps.Purge_Mail.data.Message_Deleted_List | default([], true)) | length == vars.found_count | int }}"
+          next: Close Out Purged
+        - display: Some deletions failed or the call failed
+          default: true
+          next: Close Out Partial
+
+    - name: Close Out Purged
+      type: connector
+      connector: microsoft-graph-api-security-v2
+      operation: add_alert_comment
+      config: "M365 Lab"
+      params:
+        alertID: "{{ vars.alert_id }}"
+        comment: >-
+          Phishing mail purge (approved): deleted
+          {{ (vars.steps.Purge_Mail.data.Message_Deleted_List | default([], true)) | length }}
+          message(s) matching "{{ vars.phishing_subject }}"; 0 deletions failed.
+      mock_result:
+        data:
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('00000000-0000-0000-0000-000000000b01')/comments"
+          value:
+            - comment: "Phishing mail purge (approved): deleted 1 message(s) matching \"Action required: payroll update\"; 0 deletions failed."
+              createdByDisplayName: Analyst One
+              createdDateTime: "2026-01-15T09:50:00Z"
+        status: success
+        message: ""
+        operation: add_alert_comment
+      next: Purged
+
+    - name: Close Out Partial
+      type: connector
+      connector: microsoft-graph-api-security-v2
+      operation: add_alert_comment
+      config: "M365 Lab"
+      comment: >-
+        A partial purge is still a purge: the comment says how many deletions failed so a
+        person can chase the stragglers (usually copies that were already gone).
+      params:
+        alertID: "{{ vars.alert_id }}"
+        comment: >-
+          Phishing mail purge (approved, partial): deleted
+          {{ (vars.steps.Purge_Mail.data.Message_Deleted_List | default([], true)) | length }}
+          message(s) matching "{{ vars.phishing_subject }}";
+          {{ (vars.steps.Purge_Mail.data.Error_List | default([], true)) | length }}
+          deletion(s) failed and need follow-up (typically already-purged copies answering 404).
+      mock_result:
+        data:
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('00000000-0000-0000-0000-000000000b01')/comments"
+          value:
+            - comment: "Phishing mail purge (approved, partial): deleted 1 message(s) matching \"Action required: payroll update\"; 1 deletion(s) failed and need follow-up."
+              createdByDisplayName: Analyst One
+              createdDateTime: "2026-01-15T09:51:00Z"
+        status: success
+        message: ""
+        operation: add_alert_comment
+      next: Purged With Errors
+
+    - name: Reject Comment
+      type: connector
+      connector: microsoft-graph-api-security-v2
+      operation: add_alert_comment
+      config: "M365 Lab"
+      params:
+        alertID: "{{ vars.alert_id }}"
+        comment: >-
+          Phishing mail purge REJECTED at approval: no mail matching
+          "{{ vars.phishing_subject }}" was deleted. The report stays with the analyst for
+          follow-up.
+      mock_result:
+        data:
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('00000000-0000-0000-0000-000000000b01')/comments"
+          value:
+            - comment: "Phishing mail purge REJECTED at approval: no mail matching \"Action required: payroll update\" was deleted."
+              createdByDisplayName: Analyst One
+              createdDateTime: "2026-01-15T09:52:00Z"
+        status: success
+        message: ""
+        operation: add_alert_comment
+      next: Not Approved
+
+    - name: Purged
+      type: set_variable
+      next: End
+      vars:
+        outcome: purged
+        deleted_count: "{{ (vars.steps.Purge_Mail.data.Message_Deleted_List | default([], true)) | length }}"
+        error_count: 0
+        targets: "{{ vars.purge_targets }}"
+
+    - name: Purged With Errors
+      type: set_variable
+      next: End
+      vars:
+        outcome: purged_with_errors
+        deleted_count: "{{ (vars.steps.Purge_Mail.data.Message_Deleted_List | default([], true)) | length }}"
+        error_count: "{{ (vars.steps.Purge_Mail.data.Error_List | default([], true)) | length }}"
+        targets: "{{ vars.purge_targets }}"
+
+    - name: Not Approved
+      type: set_variable
+      next: End
+      vars:
+        outcome: not_approved
+        deleted_count: 0
+        error_count: 0
+        targets: []
+
+    - name: No Mail Found
+      type: set_variable
+      next: End
+      comment: >-
+        Nothing matched the subject in any reported mailbox: the sweep ran and the answer
+        is "already gone". The run outcome says so; no alert comment is written.
+      vars:
+        outcome: no_mail_found
+        deleted_count: 0
+        error_count: 0
+        targets: []
+
+    - name: End
+      type: end
+
+# Child: one mailbox. Exports the matched {user_id, message_id} pairs to the parent.
+- name: "Purge Reported Phishing Mail - Search (one mailbox)"
+  description: >-
+    Finds every Inbox message in one mailbox whose subject matches exactly and exports the
+    {user_id, message_id} pairs to the parent purge run. A search error exports no targets
+    so one broken mailbox does not stop the sweep of the others.
+  is_active: true
+  parameters:
+    mailbox: string
+    phishing_subject: string
+  steps:
+
+    - name: Start
+      type: start
+      module: alerts
+      requires_record: false
+      button_label: Purge Reported Phishing Mail - Search (one mailbox)
+      inputVariables:
+        - {name: mailbox}
+        - {name: phishing_subject}
+      next: Find Subject Mail
+
+    - name: Find Subject Mail
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: search_emails
+      config: "M365 Lab"
+      ignore_errors: true
+      params:
+        user_id: "{{ vars.input.params.mailbox }}"
+        source: "Folder Path"
+        folder_id: "Inbox"
+        odata_query: "$filter=subject eq '{{ vars.input.params.phishing_subject | replace(\"'\", \"''\") }}'"
+        limit: 50
+        mark_read: false
+        parse_inline: false
+      mock_result:
+        data:
+          - id: AAMkSYNTH0001AAA=
+            subject: "Action required: payroll update"
+            isRead: false
+            categories: []
+            attachments: []
+      next: Build Targets
+
+    - name: Build Targets
+      type: code_snippet
+      next: Export Targets
+      comment: >-
+        The snippet body is a Jinja template: its for-loops emit one append per matched
+        message, so the Python source holds only literals and no imports.
+      code: |
+        targets = []
+        {% for message in vars.steps.Find_Subject_Mail.data | default([], true) %}
+        targets.append({"user_id": {{ vars.input.params.mailbox | tojson }}, "message_id": {{ message.id | tojson }}})
+        {% endfor %}
+        print({"targets": targets, "found": len(targets)})
+      mock_result:
+        data:
+          code_output:
+            found: 1
+            targets:
+              - user_id: user1@contoso.example
+                message_id: AAMkSYNTH0001AAA=
+        status: success
+        message: ""
+        operation: python_inline_code_editor
+
+    - name: Export Targets
+      type: set_variable
+      vars:
+        found_targets: "{{ vars.steps.Build_Targets.data.code_output.targets | default([], true) }}"
+        mailbox: "{{ vars.input.params.mailbox }}"

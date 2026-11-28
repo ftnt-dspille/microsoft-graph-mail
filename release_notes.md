@@ -1,3 +1,15 @@
+## 3.0.1
+
+- Dropdowns from the tenant: every mailbox field (User ID) lists the tenant's users; Folder Path fields list the mailbox folders, nested as Parent/Child; Delete Inbox Rule lists the mailbox's rules as Name [rule id]. The dropdowns are fed by the hidden operations List Mailbox Users, List Mail Folder Paths and List Inbox Rule Choices. A bare rule ID still works.
+- Search Emails has an All Folders source: it reads the whole mailbox in one call (the mailbox-wide message list, what graph_dev searched) and hides the folder field.
+- Delete Inbox Rule accepts the dropdown value (Name [rule id]) as well as the bare ID.
+
+## 3.0.0
+
+- New operation: Delete Messages (Bulk) (`delete_messages_bulk`). Ported from microsoft-graph_dev `del_message_bulk`. Takes up to 200 `{user_id, message_id}` pairs across any mailboxes and deletes each one. A message that fails (already gone, forbidden, throttled) is listed in `Error_List` and the rest still run; only a malformed list is refused before any request.
+- Parity check against microsoft-graph_dev mail ops: single delete (`del_message`) is covered by `delete_email`; search (`search_message`) is covered by `search_emails`, which reads one folder per call (the Inbox by default), and by its All Folders source from 3.0.1.
+- New playbook: Purge Reported Phishing Mail (moved from microsoft-graph_dev and rewired to this connector). It searches the reported subject per mailbox, asks for approval, bulk-deletes the matches and comments on the alert through microsoft-graph-api-security-v2 `add_alert_comment`.
+
 # Release notes
 
 ## 2.0.0

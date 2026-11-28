@@ -1,7 +1,7 @@
 {
   "operation": "forward_email",
   "connector": "microsoft-graph-mail-v2",
-  "version": "1.6.0",
+  "version": "3.0.0",
   "params": {
     "from_recipients": "user@example.test",
     "to_recipients": "user@example.test",
@@ -9,5 +9,5 @@
     "body": "x"
   },
   "ok": false,
-  "error": "ErrorInvalidIdMalformed: Id is malformed.  Connector :: microsoft-graph-mailV1.6.0"
+  "error": "ErrorInvalidIdMalformed: Id is malformed.  Connector :: microsoft-graph-mail-v2V3.0.0"
 }

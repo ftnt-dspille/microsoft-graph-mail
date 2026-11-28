@@ -37,7 +37,7 @@
             "reporter"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795818122,
+          "lastModifyDate": 1795887949,
           "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/169ad4ef-93d7-5ae6-af4c-329d7e0a9569",
@@ -112,7 +112,7 @@
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-1\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"bodyPreview\": \"Wire the funds today.\",\n    \"from\": {\n      \"emailAddress\": {\n        \"address\": \"admin@contoso.example.test\"\n      }\n    },\n    \"replyTo\": [],\n    \"receivedDateTime\": \"2026-11-26T19:00:00Z\",\n    \"hasAttachments\": false,\n    \"internetMessageHeaders\": [\n      {\n        \"name\": \"Authentication-Results\",\n        \"value\": \"spf=pass; dkim=pass; dmarc=fail action=none\"\n      }\n    ],\n    \"attachments\": [],\n    \"categories\": [],\n    \"parentFolderId\": \"AAMkFAKE-inbox\"\n  }\n}",
-                "version": "2.0.0",
+                "version": "3.0.0",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Get Message",
                 "step_variables": [],
@@ -185,7 +185,7 @@
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-quarantined\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [],\n    \"isRead\": false\n  }\n}",
-                "version": "2.0.0",
+                "version": "3.0.0",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Move Email",
                 "step_variables": [],
@@ -212,7 +212,7 @@
                   "category": "FS-Phish-Quarantined"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-quarantined\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [\n      \"FS-Phish-Quarantined\"\n    ],\n    \"isRead\": false\n  }\n}",
-                "version": "2.0.0",
+                "version": "3.0.0",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Add Email Category",
                 "step_variables": [],
@@ -259,7 +259,7 @@
                   "body": "<p>Thanks for reporting. The message was moved to Junk and tagged for review. Do not click links or open attachments from it.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "2.0.0",
+                "version": "3.0.0",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -286,7 +286,7 @@
                   "category": "FS-Reviewed-Clean"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-1\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-inbox\",\n    \"categories\": [\n      \"FS-Reviewed-Clean\"\n    ],\n    \"isRead\": false\n  }\n}",
-                "version": "2.0.0",
+                "version": "3.0.0",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Add Email Category",
                 "step_variables": [],
@@ -333,7 +333,7 @@
                   "body": "<p>Thanks for reporting. We reviewed the message and found no phishing indicators. It stays in your mailbox.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "2.0.0",
+                "version": "3.0.0",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -517,7 +517,7 @@
             "body"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795818122,
+          "lastModifyDate": 1795887949,
           "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/9388d7c0-d634-592a-8dff-fede78c82864",
@@ -599,7 +599,7 @@
                   "body": "{{ vars.input.params.body }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "2.0.0",
+                "version": "3.0.0",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -681,7 +681,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795818122,
+          "lastModifyDate": 1795887949,
           "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/74d69cb4-1388-528c-b48f-5fbcbd56d0ba",
@@ -751,7 +751,7 @@
                   "user_id": "{{ vars.input.params.mailbox }}"
                 },
                 "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AQAAAFAKE-rule-1\",\n      \"displayName\": \"FS-GM-SEED forward invoices\",\n      \"sequence\": 2,\n      \"isEnabled\": true,\n      \"conditions\": {\n        \"subjectContains\": [\n          \"invoice\"\n        ]\n      },\n      \"actions\": {\n        \"forwardTo\": [\n          {\n            \"emailAddress\": {\n              \"address\": \"user@example.test\"\n            }\n          }\n        ],\n        \"stopProcessingRules\": true\n      },\n      \"forwardsOrRedirects\": true,\n      \"deletesMail\": false\n    }\n  ]\n}",
-                "version": "2.0.0",
+                "version": "3.0.0",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "List Inbox Rules",
                 "step_variables": [],
@@ -818,7 +818,7 @@
                   "rule_id": "{{ vars.item.id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Inbox rule deleted\",\n    \"rule_id\": \"AQAAAFAKE-rule-1\"\n  }\n}",
-                "version": "2.0.0",
+                "version": "3.0.0",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Delete Inbox Rule",
                 "step_variables": [],
@@ -870,7 +870,7 @@
                   "body": "<p>Inbox rules that forwarded mail were removed from {{ vars.input.params.mailbox }}. Review the account; sign-in sessions should be revoked and the password reset.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "2.0.0",
+                "version": "3.0.0",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -1041,7 +1041,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795818122,
+          "lastModifyDate": 1795887949,
           "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/1b551aca-735c-5ae1-8d93-eef324411321",
@@ -1157,7 +1157,7 @@
                   "body": "<p>Sender sweep for {{ vars.input.params.sender }} finished. Moved messages per mailbox: {{ vars.steps.Sweep_Each_Mailbox | map(attribute='moved_count') | list | tojson }}.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "2.0.0",
+                "version": "3.0.0",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -1259,7 +1259,7 @@
             "sender"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795818122,
+          "lastModifyDate": 1795887949,
           "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/e80cbbdd-3f5f-5807-8242-10850d467bfe",
@@ -1335,7 +1335,7 @@
                   "parse_inline": false
                 },
                 "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AAMkFAKE-sweep-1\",\n      \"subject\": \"Invoice overdue\",\n      \"isRead\": false,\n      \"categories\": [],\n      \"attachments\": []\n    }\n  ]\n}",
-                "version": "2.0.0",
+                "version": "3.0.0",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Search Emails",
                 "step_variables": [],
@@ -1363,7 +1363,7 @@
                   "message_id": "{{ vars.item.id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-sweep-1-moved\",\n    \"subject\": \"Invoice overdue\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [],\n    \"isRead\": false\n  }\n}",
-                "version": "2.0.0",
+                "version": "3.0.0",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Move Email",
                 "step_variables": [],
@@ -1434,6 +1434,933 @@
           "playbookOrigin": null,
           "isEditable": true,
           "uuid": "f3d139bd-6fad-5a6c-8c3d-39995fd8fff3",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Purge Reported Phishing Mail",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Removes a reported phishing message from every mailbox the reporter listed. One child run per mailbox searches the Inbox for the exact subject (search_emails). The matches are gathered into one target list, the run pauses for an approval card showing how many messages matched, and on approval delete_messages_bulk deletes them in one call. Each deletion is reported on its own, so an already-gone copy shows as an error without stopping the others. The outcome is written to the reported alert as a comment through the Graph Security connector (add_alert_comment).\nInputs: approver (who receives the approval card), phishing_subject (the exact subject to match), user_list (comma-separated mailboxes to sweep), alert_id (the alerts_v2 id to comment on). Outputs: outcome (purged, purged_with_errors, not_approved or no_mail_found), deleted_count, error_count, targets.\nScope: the search reads the Inbox of each mailbox (search_emails reads one folder per call). Copies moved to other folders by rules are not matched.\nLive prerequisites: Mail.Read and Mail.ReadWrite on the mailboxes in user_list (application permissions with an application access policy), and SecurityAlert.ReadWrite.All on the Graph Security connector configuration.",
+          "isActive": true,
+          "debug": true,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "approver",
+            "phishing_subject",
+            "user_list",
+            "alert_id"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795887949,
+          "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/7dc37eb0-61f9-5606-aae5-57ad7b4a2d65",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "approver"
+                  },
+                  {
+                    "name": "phishing_subject"
+                  },
+                  {
+                    "name": "user_list"
+                  },
+                  {
+                    "name": "alert_id"
+                  }
+                ],
+                "title": "Purge Reported Phishing Mail",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "105693f6-4681-503c-b28c-dac89e4e41d2",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "approver": "{{vars.request.data[\"approver\"]}}",
+                      "phishing_subject": "{{vars.request.data[\"phishing_subject\"]}}",
+                      "user_list": "{{vars.request.data[\"user_list\"]}}",
+                      "alert_id": "{{vars.request.data[\"alert_id\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "7dc37eb0-61f9-5606-aae5-57ad7b4a2d65"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Resolve Inputs",
+              "description": null,
+              "arguments": {
+                "approver": "{{ vars.input.params.approver | default('soc-oncall@contoso.example', true) }}",
+                "phishing_subject": "{{ vars.input.params.phishing_subject | default('Action required: payroll update', true) }}",
+                "user_list": "{{ vars.input.params.user_list | default('user1@contoso.example, user2@contoso.example', true) }}",
+                "alert_id": "{{ vars.input.params.alert_id | default('00000000-0000-0000-0000-000000000b01', true) }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "2013831c-4a67-5860-ae6a-a0c364ffd154"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Split Mailboxes",
+              "description": null,
+              "arguments": {
+                "mailbox_list": "{{ vars.user_list.split(',') | map('trim') | reject('equalto', '') | list }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "a1b6689c-f529-58fb-8533-cf9bf437e378"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Search Each Mailbox",
+              "description": null,
+              "arguments": {
+                "apply_async": false,
+                "arguments": {
+                  "mailbox": "{{ vars.item }}",
+                  "phishing_subject": "{{ vars.phishing_subject }}"
+                },
+                "workflowReference": "/api/3/workflows/061166d7-4e66-594e-b41c-f994bdf3e375",
+                "for_each": {
+                  "item": "{{ vars.mailbox_list }}",
+                  "parallel": false,
+                  "condition": ""
+                }
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
+              "group": null,
+              "uuid": "3dfa4909-8847-5eea-882f-2e9543bf9c58"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Collect Targets",
+              "description": null,
+              "arguments": {
+                "purge_targets": "{{ vars.steps.Search_Each_Mailbox | map(attribute='found_targets') | map('default', [], true) | sum(start=[]) }}",
+                "found_count": "{{ (vars.steps.Search_Each_Mailbox | map(attribute='found_targets') | map('default', [], true) | sum(start=[])) | length }}"
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "e34c670f-491b-5469-b206-75b82510da10"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Messages Found",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Matched messages found",
+                    "condition": "{{ vars.found_count | int > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/7df14d66-9d5a-53f5-a2c8-10cd45c0fe12",
+                    "step_name": "Approval"
+                  },
+                  {
+                    "option": "No matched mail",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/93a92c87-07eb-503d-841c-8c67fbe52946",
+                    "step_name": "No Mail Found"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "fcf17311-b12a-5755-a4a8-d4ff270dc144"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Approval",
+              "description": "The subject search matched {{ vars.found_count }} message(s) across the mailboxes in the sweep. On <b>approve</b> those messages are deleted with one bulk call (each deleted message stays recoverable in the mailbox's Deleted Items). On <b>reject</b> nothing is deleted and the alert records that the purge was not approved.",
+              "arguments": {
+                "owner_detail": {
+                  "isAssigned": false,
+                  "externalRecipients": "{{ vars.approver }}"
+                },
+                "inputInternalUsers": true,
+                "unauthenticated_input": true,
+                "type": "DecisionBased",
+                "input": {
+                  "schema": {
+                    "title": "Approve purge of '{{ vars.phishing_subject }}' mail?",
+                    "description": "The subject search matched {{ vars.found_count }} message(s) across the mailboxes in the sweep. On <b>approve</b> those messages are deleted with one bulk call (each deleted message stays recoverable in the mailbox's Deleted Items). On <b>reject</b> nothing is deleted and the alert records that the purge was not approved.",
+                    "inputVariables": []
+                  }
+                },
+                "record": "",
+                "is_approval": false,
+                "isRecordLinked": false,
+                "step_variables": [],
+                "response_mapping": {
+                  "options": [
+                    {
+                      "option": "approve",
+                      "primary": true,
+                      "step_iri": "/api/3/workflow_steps/1cf829af-8f8c-599f-a210-3efd588904f9"
+                    },
+                    {
+                      "option": "reject",
+                      "step_iri": "/api/3/workflow_steps/82dcc286-b1bc-5241-8f32-8c3f3ece46bb"
+                    }
+                  ],
+                  "duplicateOption": false,
+                  "customSuccessMessage": "Awaiting Playbook resumed successfully."
+                },
+                "email_notification": {
+                  "enabled": false,
+                  "smtpParameters": []
+                },
+                "inline_channel_list": [],
+                "external_channel_list": []
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/fc04082a-d7dc-4299-96fb-6837b1baa0fe",
+              "group": null,
+              "uuid": "7df14d66-9d5a-53f5-a2c8-10cd45c0fe12"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Purge Mail",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-mail-v2",
+                "operation": "delete_messages_bulk",
+                "config": "61140c05-e851-4c38-a767-419cd14edc3f",
+                "params": {
+                  "user_list": "{{ vars.purge_targets }}"
+                },
+                "ignore_errors": true,
+                "mock_result": "{\n  \"data\": {\n    \"Message_Deleted_List\": [\n      {\n        \"user_id\": \"user1@contoso.example\",\n        \"message_id\": \"AAMkSYNTH0001AAA=\",\n        \"msg_deleted\": \"Yes\"\n      }\n    ],\n    \"Error_List\": [],\n    \"Total_Requested\": 1,\n    \"Total_Users_Processed\": 1\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"delete_messages_bulk\"\n}",
+                "version": "3.0.0",
+                "name": "Microsoft Graph Mail v2",
+                "operationTitle": "Delete Messages (Bulk)",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1030",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "1cf829af-8f8c-599f-a210-3efd588904f9"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Purge Checked",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Every matched message was deleted",
+                    "condition": "{{ (vars.steps.Purge_Mail.data.Error_List | default([], true)) | length == 0 and (vars.steps.Purge_Mail.data.Message_Deleted_List | default([], true)) | length == vars.found_count | int }}",
+                    "step_iri": "/api/3/workflow_steps/c1d1906d-3f61-5a1c-b2ce-48875659714a",
+                    "step_name": "Close Out Purged"
+                  },
+                  {
+                    "option": "Some deletions failed or the call failed",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/0bfe1253-692b-524c-8cf5-b08396bf17b7",
+                    "step_name": "Close Out Partial"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "1160",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "9933a072-a15e-5d98-b88d-8395230e3dfc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Close Out Purged",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-api-security-v2",
+                "operation": "add_alert_comment",
+                "config": "6cb4e8f8-0d02-427d-a4a6-77496ac7cd8c",
+                "params": {
+                  "alertID": "{{ vars.alert_id }}",
+                  "comment": "Phishing mail purge (approved): deleted {{ (vars.steps.Purge_Mail.data.Message_Deleted_List | default([], true)) | length }} message(s) matching \"{{ vars.phishing_subject }}\"; 0 deletions failed."
+                },
+                "mock_result": "{\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('00000000-0000-0000-0000-000000000b01')/comments\",\n    \"value\": [\n      {\n        \"comment\": \"Phishing mail purge (approved): deleted 1 message(s) matching \\\"Action required: payroll update\\\"; 0 deletions failed.\",\n        \"createdByDisplayName\": \"Analyst One\",\n        \"createdDateTime\": \"2026-01-15T09:50:00Z\"\n      }\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"add_alert_comment\"\n}",
+                "version": "4.0.0",
+                "name": "Microsoft Graph API Security v2",
+                "operationTitle": "Add Alert Comment",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1290",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c1d1906d-3f61-5a1c-b2ce-48875659714a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Close Out Partial",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-api-security-v2",
+                "operation": "add_alert_comment",
+                "config": "6cb4e8f8-0d02-427d-a4a6-77496ac7cd8c",
+                "params": {
+                  "alertID": "{{ vars.alert_id }}",
+                  "comment": "Phishing mail purge (approved, partial): deleted {{ (vars.steps.Purge_Mail.data.Message_Deleted_List | default([], true)) | length }} message(s) matching \"{{ vars.phishing_subject }}\"; {{ (vars.steps.Purge_Mail.data.Error_List | default([], true)) | length }} deletion(s) failed and need follow-up (typically already-purged copies answering 404)."
+                },
+                "mock_result": "{\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('00000000-0000-0000-0000-000000000b01')/comments\",\n    \"value\": [\n      {\n        \"comment\": \"Phishing mail purge (approved, partial): deleted 1 message(s) matching \\\"Action required: payroll update\\\"; 1 deletion(s) failed and need follow-up.\",\n        \"createdByDisplayName\": \"Analyst One\",\n        \"createdDateTime\": \"2026-01-15T09:51:00Z\"\n      }\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"add_alert_comment\"\n}",
+                "version": "4.0.0",
+                "name": "Microsoft Graph API Security v2",
+                "operationTitle": "Add Alert Comment",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1290",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0bfe1253-692b-524c-8cf5-b08396bf17b7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Reject Comment",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-api-security-v2",
+                "operation": "add_alert_comment",
+                "config": "6cb4e8f8-0d02-427d-a4a6-77496ac7cd8c",
+                "params": {
+                  "alertID": "{{ vars.alert_id }}",
+                  "comment": "Phishing mail purge REJECTED at approval: no mail matching \"{{ vars.phishing_subject }}\" was deleted. The report stays with the analyst for follow-up."
+                },
+                "mock_result": "{\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('00000000-0000-0000-0000-000000000b01')/comments\",\n    \"value\": [\n      {\n        \"comment\": \"Phishing mail purge REJECTED at approval: no mail matching \\\"Action required: payroll update\\\" was deleted.\",\n        \"createdByDisplayName\": \"Analyst One\",\n        \"createdDateTime\": \"2026-01-15T09:52:00Z\"\n      }\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"add_alert_comment\"\n}",
+                "version": "4.0.0",
+                "name": "Microsoft Graph API Security v2",
+                "operationTitle": "Add Alert Comment",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "82dcc286-b1bc-5241-8f32-8c3f3ece46bb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Purged",
+              "description": null,
+              "arguments": {
+                "outcome": "purged",
+                "deleted_count": "{{ (vars.steps.Purge_Mail.data.Message_Deleted_List | default([], true)) | length }}",
+                "error_count": 0,
+                "targets": "{{ vars.purge_targets }}"
+              },
+              "status": null,
+              "top": "1420",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "a3665972-d71c-5473-8a32-eec7ce13b937"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Purged With Errors",
+              "description": null,
+              "arguments": {
+                "outcome": "purged_with_errors",
+                "deleted_count": "{{ (vars.steps.Purge_Mail.data.Message_Deleted_List | default([], true)) | length }}",
+                "error_count": "{{ (vars.steps.Purge_Mail.data.Error_List | default([], true)) | length }}",
+                "targets": "{{ vars.purge_targets }}"
+              },
+              "status": null,
+              "top": "1420",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "4c4000c2-83a3-5da9-b176-d07bd8cfa5e2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Not Approved",
+              "description": null,
+              "arguments": {
+                "outcome": "not_approved",
+                "deleted_count": 0,
+                "error_count": 0,
+                "targets": []
+              },
+              "status": null,
+              "top": "1160",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "108704cb-8cb6-5add-886c-44d181421e8a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "No Mail Found",
+              "description": null,
+              "arguments": {
+                "outcome": "no_mail_found",
+                "deleted_count": 0,
+                "error_count": 0,
+                "targets": []
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "93a92c87-07eb-503d-841c-8c67fbe52946"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1550",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "a4de4184-b539-5b97-9530-450725e62e78"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Resolve Inputs",
+              "targetStep": "/api/3/workflow_steps/2013831c-4a67-5860-ae6a-a0c364ffd154",
+              "sourceStep": "/api/3/workflow_steps/7dc37eb0-61f9-5606-aae5-57ad7b4a2d65",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a9abc09e-493d-50de-8baa-9e897d809559"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Resolve Inputs -> Split Mailboxes",
+              "targetStep": "/api/3/workflow_steps/a1b6689c-f529-58fb-8533-cf9bf437e378",
+              "sourceStep": "/api/3/workflow_steps/2013831c-4a67-5860-ae6a-a0c364ffd154",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "316ffaf7-b6eb-59be-acf0-afe7e3e75830"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Split Mailboxes -> Search Each Mailbox",
+              "targetStep": "/api/3/workflow_steps/3dfa4909-8847-5eea-882f-2e9543bf9c58",
+              "sourceStep": "/api/3/workflow_steps/a1b6689c-f529-58fb-8533-cf9bf437e378",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "85aeca39-47a4-51ab-a786-14534992ebcb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Search Each Mailbox -> Collect Targets",
+              "targetStep": "/api/3/workflow_steps/e34c670f-491b-5469-b206-75b82510da10",
+              "sourceStep": "/api/3/workflow_steps/3dfa4909-8847-5eea-882f-2e9543bf9c58",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "af44e5e5-383c-5b6b-9f9f-22dd11a2cfbe"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Collect Targets -> Messages Found",
+              "targetStep": "/api/3/workflow_steps/fcf17311-b12a-5755-a4a8-d4ff270dc144",
+              "sourceStep": "/api/3/workflow_steps/e34c670f-491b-5469-b206-75b82510da10",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "83de4c06-7a09-5f31-ad79-02c37ff8ce3c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Messages Found -> Approval",
+              "targetStep": "/api/3/workflow_steps/7df14d66-9d5a-53f5-a2c8-10cd45c0fe12",
+              "sourceStep": "/api/3/workflow_steps/fcf17311-b12a-5755-a4a8-d4ff270dc144",
+              "label": "Matched messages found",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b1875a80-5220-5783-8311-d65e9aa65c8d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Messages Found -> No Mail Found",
+              "targetStep": "/api/3/workflow_steps/93a92c87-07eb-503d-841c-8c67fbe52946",
+              "sourceStep": "/api/3/workflow_steps/fcf17311-b12a-5755-a4a8-d4ff270dc144",
+              "label": "No matched mail",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e1ee2142-6b96-53f2-ad2d-0226aa52a72a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Approval -> Purge Mail",
+              "targetStep": "/api/3/workflow_steps/1cf829af-8f8c-599f-a210-3efd588904f9",
+              "sourceStep": "/api/3/workflow_steps/7df14d66-9d5a-53f5-a2c8-10cd45c0fe12",
+              "label": "approve",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ccf8b3fb-737e-5e31-93b9-417842ced493"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Approval -> Reject Comment",
+              "targetStep": "/api/3/workflow_steps/82dcc286-b1bc-5241-8f32-8c3f3ece46bb",
+              "sourceStep": "/api/3/workflow_steps/7df14d66-9d5a-53f5-a2c8-10cd45c0fe12",
+              "label": "reject",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5ba53075-28fc-5fde-83da-81d7ffce9be2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Purge Mail -> Purge Checked",
+              "targetStep": "/api/3/workflow_steps/9933a072-a15e-5d98-b88d-8395230e3dfc",
+              "sourceStep": "/api/3/workflow_steps/1cf829af-8f8c-599f-a210-3efd588904f9",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "97c2fc03-f0fe-56cd-bea4-d43b81a22152"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Purge Checked -> Close Out Purged",
+              "targetStep": "/api/3/workflow_steps/c1d1906d-3f61-5a1c-b2ce-48875659714a",
+              "sourceStep": "/api/3/workflow_steps/9933a072-a15e-5d98-b88d-8395230e3dfc",
+              "label": "Every matched message was deleted",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6730c781-e580-5c13-a10e-98754eb74cab"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Purge Checked -> Close Out Partial",
+              "targetStep": "/api/3/workflow_steps/0bfe1253-692b-524c-8cf5-b08396bf17b7",
+              "sourceStep": "/api/3/workflow_steps/9933a072-a15e-5d98-b88d-8395230e3dfc",
+              "label": "Some deletions failed or the call failed",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "86ed4f74-82cf-5a19-936f-f86e56d3ebbf"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Close Out Purged -> Purged",
+              "targetStep": "/api/3/workflow_steps/a3665972-d71c-5473-8a32-eec7ce13b937",
+              "sourceStep": "/api/3/workflow_steps/c1d1906d-3f61-5a1c-b2ce-48875659714a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4466fa45-a947-5f88-988a-bc36a9c8c238"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Close Out Partial -> Purged With Errors",
+              "targetStep": "/api/3/workflow_steps/4c4000c2-83a3-5da9-b176-d07bd8cfa5e2",
+              "sourceStep": "/api/3/workflow_steps/0bfe1253-692b-524c-8cf5-b08396bf17b7",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "066e5f8d-d5f5-5ea3-9191-78cbc41db918"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Reject Comment -> Not Approved",
+              "targetStep": "/api/3/workflow_steps/108704cb-8cb6-5add-886c-44d181421e8a",
+              "sourceStep": "/api/3/workflow_steps/82dcc286-b1bc-5241-8f32-8c3f3ece46bb",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c1e99468-bceb-5131-8eb6-fae1d05e558e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Purged -> End",
+              "targetStep": "/api/3/workflow_steps/a4de4184-b539-5b97-9530-450725e62e78",
+              "sourceStep": "/api/3/workflow_steps/a3665972-d71c-5473-8a32-eec7ce13b937",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "45db1dad-3002-5948-87e9-041e347fa6da"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Purged With Errors -> End",
+              "targetStep": "/api/3/workflow_steps/a4de4184-b539-5b97-9530-450725e62e78",
+              "sourceStep": "/api/3/workflow_steps/4c4000c2-83a3-5da9-b176-d07bd8cfa5e2",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "41808ad0-cd36-5b52-857a-9a0efa49ea50"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Not Approved -> End",
+              "targetStep": "/api/3/workflow_steps/a4de4184-b539-5b97-9530-450725e62e78",
+              "sourceStep": "/api/3/workflow_steps/108704cb-8cb6-5add-886c-44d181421e8a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "59846698-4ea7-5ce5-a1e9-b54476ced73e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "No Mail Found -> End",
+              "targetStep": "/api/3/workflow_steps/a4de4184-b539-5b97-9530-450725e62e78",
+              "sourceStep": "/api/3/workflow_steps/93a92c87-07eb-503d-841c-8c67fbe52946",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "48b4bd40-3658-54ed-bfc0-7dc3d17aa6c9"
+            }
+          ],
+          "groups": [
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Collect Targets",
+              "description": "Each child run exports its matches as found_targets ({user_id, message_id} pairs). A child that failed exports nothing and contributes no targets.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "640",
+              "left": "540",
+              "height": "116",
+              "width": "440",
+              "uuid": "70401989-71ab-5d7d-a118-44a1e5e28918",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Purge Mail",
+              "description": "One call for every mailbox: the op deletes each {user_id, message_id} pair and reports each failure in Error_List. A 404 (the copy was already gone) is a normal outcome for phishing sweeps and does not fail the run.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "1036",
+              "left": "880",
+              "height": "138",
+              "width": "440",
+              "uuid": "032fd9e4-14ee-50ae-b326-4f133fe50644",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Close Out Partial",
+              "description": "A partial purge is still a purge: the comment says how many deletions failed so a person can chase the stragglers (usually copies that were already gone).",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "1290",
+              "left": "880",
+              "height": "116",
+              "width": "440",
+              "uuid": "b375629d-e2bb-5dff-97f7-395e8d00e724",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: No Mail Found",
+              "description": "Nothing matched the subject in any reported mailbox: the sweep ran and the answer is \"already gone\". The run outcome says so; no alert comment is written.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "900",
+              "left": "880",
+              "height": "116",
+              "width": "440",
+              "uuid": "ffcbfaf3-3551-5c6d-b0ae-a24321df918a",
+              "recordTags": []
+            }
+          ],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "6ced0e67-c304-50a4-9ee9-554d82add03d",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Purge Reported Phishing Mail - Search (one mailbox)",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Finds every Inbox message in one mailbox whose subject matches exactly and exports the {user_id, message_id} pairs to the parent purge run. A search error exports no targets so one broken mailbox does not stop the sweep of the others.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "mailbox",
+            "phishing_subject"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795887949,
+          "collection": "/api/3/workflow_collections/af231652-10ad-5d56-b76e-561208796300",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/7436ccd5-618c-5a65-9d2e-68d0123e0093",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "mailbox"
+                  },
+                  {
+                    "name": "phishing_subject"
+                  }
+                ],
+                "title": "Purge Reported Phishing Mail - Search (one mailbox)",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "4ed7a046-89e2-5cf3-abc6-1642a2ab5d35",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "mailbox": "{{vars.request.data[\"mailbox\"]}}",
+                      "phishing_subject": "{{vars.request.data[\"phishing_subject\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "7436ccd5-618c-5a65-9d2e-68d0123e0093"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Find Subject Mail",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-mail-v2",
+                "operation": "search_emails",
+                "config": "61140c05-e851-4c38-a767-419cd14edc3f",
+                "ignore_errors": true,
+                "params": {
+                  "user_id": "{{ vars.input.params.mailbox }}",
+                  "source": "Folder Path",
+                  "folder_id": "Inbox",
+                  "odata_query": "$filter=subject eq '{{ vars.input.params.phishing_subject | replace(\"'\", \"''\") }}'",
+                  "limit": 50,
+                  "mark_read": false,
+                  "parse_inline": false
+                },
+                "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AAMkSYNTH0001AAA=\",\n      \"subject\": \"Action required: payroll update\",\n      \"isRead\": false,\n      \"categories\": [],\n      \"attachments\": []\n    }\n  ]\n}",
+                "version": "3.0.0",
+                "name": "Microsoft Graph Mail v2",
+                "operationTitle": "Search Emails",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "d267d946-56dd-5f6a-855a-e13503912ed2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Build Targets",
+              "description": null,
+              "arguments": {
+                "mock_result": "{\n  \"data\": {\n    \"code_output\": {\n      \"found\": 1,\n      \"targets\": [\n        {\n          \"user_id\": \"user1@contoso.example\",\n          \"message_id\": \"AAMkSYNTH0001AAA=\"\n        }\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"python_inline_code_editor\"\n}",
+                "connector": "code-snippet",
+                "operation": "python_inline_code_editor",
+                "operationTitle": "Execute Python Code",
+                "version": "2.1.4",
+                "step_variables": [],
+                "params": {
+                  "python_function": "targets = []\n{% for message in vars.steps.Find_Subject_Mail.data | default([], true) %}\ntargets.append({\"user_id\": {{ vars.input.params.mailbox | tojson }}, \"message_id\": {{ message.id | tojson }}})\n{% endfor %}\nprint({\"targets\": targets, \"found\": len(targets)})\n"
+                },
+                "config": "acbb094c-db08-49d5-9772-2aaca10c0311"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/1fdd14cc-d6b4-4335-a3af-ab49c8ed2fd8",
+              "group": null,
+              "uuid": "a1c7cb51-c5ff-5da0-b067-bc8ce8ac6a44"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Export Targets",
+              "description": null,
+              "arguments": {
+                "found_targets": "{{ vars.steps.Build_Targets.data.code_output.targets | default([], true) }}",
+                "mailbox": "{{ vars.input.params.mailbox }}"
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "9283b641-4129-53d3-83fb-f9c66a90509e"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Find Subject Mail",
+              "targetStep": "/api/3/workflow_steps/d267d946-56dd-5f6a-855a-e13503912ed2",
+              "sourceStep": "/api/3/workflow_steps/7436ccd5-618c-5a65-9d2e-68d0123e0093",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fdfe221a-ebb2-5047-8f35-2d6a53735a50"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Find Subject Mail -> Build Targets",
+              "targetStep": "/api/3/workflow_steps/a1c7cb51-c5ff-5da0-b067-bc8ce8ac6a44",
+              "sourceStep": "/api/3/workflow_steps/d267d946-56dd-5f6a-855a-e13503912ed2",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fe3d5d7f-5faf-58a7-8d74-bf15aa699bbb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Build Targets -> Export Targets",
+              "targetStep": "/api/3/workflow_steps/9283b641-4129-53d3-83fb-f9c66a90509e",
+              "sourceStep": "/api/3/workflow_steps/a1c7cb51-c5ff-5da0-b067-bc8ce8ac6a44",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "73cfb9b5-f5d5-5225-86c3-2acc83e88ef2"
+            }
+          ],
+          "groups": [
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Build Targets",
+              "description": "The snippet body is a Jinja template: its for-loops emit one append per matched message, so the Python source holds only literals and no imports.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "380",
+              "left": "540",
+              "height": "116",
+              "width": "440",
+              "uuid": "4c2127fc-4aca-510d-9e5f-49fceaf83f6b",
+              "recordTags": []
+            }
+          ],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "061166d7-4e66-594e-b41c-f994bdf3e375",
           "owners": [],
           "isPrivate": false
         }

@@ -8,7 +8,7 @@ import pytest
 from pydantic import ValidationError
 
 from conftest import call
-from fake_graph import USER, STATE
+from fake_graph import USER, SENDER, STATE
 from typed import validate, validate_input
 
 MSG_WITH_ATTACHMENTS = "m-4"
@@ -137,3 +137,116 @@ def test_execute_api_request_input_needs_an_endpoint():
     with pytest.raises(ValidationError):
         validate_input("execute_api_request", {"method": "GET"})
     validate_input("execute_api_request", {"endpoint": "/v1.0/me", "method": "GET", "query_params": {}})
+
+
+# --- delete_messages_bulk (ported from microsoft-graph_dev del_message_bulk) ---------------------
+
+def test_bulk_delete_removes_each_listed_message_and_reports_it(fake, config, ops):
+    data = call(ops, config, "delete_messages_bulk", {"user_list": [
+        {"user_id": USER, "message_id": "m-1"}, {"user_id": USER, "message_id": "m-3"}]})
+    validate("delete_messages_bulk", data)
+    assert [m["message_id"] for m in data["Message_Deleted_List"]] == ["m-1", "m-3"]
+    assert data["Error_List"] == [] and data["Total_Requested"] == 2 and data["Total_Users_Processed"] == 1
+    assert "m-1" not in STATE.messages and "m-3" not in STATE.messages
+    assert "m-2" in STATE.messages
+
+
+def test_bulk_delete_accepts_the_list_as_a_json_string(fake, config, ops):
+    data = call(ops, config, "delete_messages_bulk", {"user_list": '[{"user_id": "%s", "message_id": "m-2"}]' % USER})
+    assert data["Message_Deleted_List"][0]["message_id"] == "m-2"
+
+
+def test_bulk_delete_reports_a_missing_message_and_still_deletes_the_rest(fake, config, ops):
+    data = call(ops, config, "delete_messages_bulk", {"user_list": [
+        {"user_id": USER, "message_id": "AAMk-gone"}, {"user_id": USER, "message_id": "m-1"}]})
+    validate("delete_messages_bulk", data)
+    assert [m["message_id"] for m in data["Message_Deleted_List"]] == ["m-1"]
+    assert data["Error_List"][0]["message_id"] == "AAMk-gone"
+    assert "ErrorItemNotFound" in data["Error_List"][0]["error_msg"]
+
+
+def test_bulk_delete_reports_a_throttled_message_without_failing_the_run(fake, config, ops):
+    STATE.force = (429, {"error": {"code": "ApplicationThrottled", "message": "Too many requests."}})
+    data = call(ops, config, "delete_messages_bulk", {"user_list": [{"user_id": USER, "message_id": "m-1"}]})
+    assert data["Message_Deleted_List"] == [] and "ApplicationThrottled" in data["Error_List"][0]["error_msg"]
+    assert "m-1" in STATE.messages
+
+
+def test_bulk_delete_reports_a_forbidden_message(fake, config, ops):
+    STATE.force = (403, {"error": {"code": "ErrorAccessDenied", "message": "Access is denied."}})
+    data = call(ops, config, "delete_messages_bulk", {"user_list": [{"user_id": USER, "message_id": "m-2"}]})
+    assert "ErrorAccessDenied" in data["Error_List"][0]["error_msg"] and "m-2" in STATE.messages
+
+
+def test_bulk_delete_reports_an_unauthorised_token_per_message(fake, config, ops):
+    STATE.force = (401, {"error": {"code": "InvalidAuthenticationToken", "message": "Access token is invalid."}})
+    data = call(ops, config, "delete_messages_bulk", {"user_list": [{"user_id": USER, "message_id": "m-2"}]})
+    assert "InvalidAuthenticationToken" in data["Error_List"][0]["error_msg"]
+
+
+@pytest.mark.parametrize("bad", ["not json", "[]", "{}", 7])
+def test_bulk_delete_refuses_a_malformed_list_before_any_request(fake, config, ops, bad):
+    with pytest.raises(ValidationError):
+        validate_input("delete_messages_bulk", {"user_list": bad})
+    with pytest.raises(Exception):
+        call(ops, config, "delete_messages_bulk", {"user_list": bad})
+    assert not any(c["method"] == "DELETE" for c in STATE.calls)
+
+
+def test_bulk_delete_refuses_more_than_200_messages(fake, config, ops):
+    too_many = [{"user_id": USER, "message_id": "m-%d" % i} for i in range(201)]
+    with pytest.raises(ValidationError):
+        validate_input("delete_messages_bulk", {"user_list": too_many})
+
+
+def test_bulk_delete_refuses_ids_that_could_change_the_url(fake, config):
+    with pytest.raises(ValidationError):
+        validate_input("delete_messages_bulk", {"user_list": [{"user_id": "a/b", "message_id": "m-1"}]})
+    with pytest.raises(ValidationError):
+        validate_input("delete_messages_bulk", {"user_list": [{"user_id": USER, "message_id": "m 1"}]})
+
+
+# --- 3.0.1: dropdown sources, all-folders search, rule picker ------------------------------------
+
+def test_mailbox_dropdown_lists_the_tenant_users_sorted(fake, config, ops):
+    names = call(ops, config, "list_mailbox_users", {})
+    validate("list_mailbox_users", names)
+    assert names == sorted(names, key=str.lower) and USER in names and SENDER in names
+
+
+def test_folder_dropdown_lists_nested_folders_as_paths(fake, config, ops):
+    paths = call(ops, config, "list_mail_folder_paths", {"user_id": USER})
+    validate("list_mail_folder_paths", paths)
+    assert "Inbox" in paths and "Inbox/Projects" in paths and "Sent Items" in paths
+
+
+def test_folder_dropdown_is_empty_until_a_mailbox_is_picked(fake, config, ops):
+    assert call(ops, config, "list_mail_folder_paths", {"user_id": ""}) == []
+    assert call(ops, config, "list_inbox_rule_choices", {}) == []
+
+
+def test_rule_dropdown_shows_name_and_id(fake, config, ops):
+    choices = call(ops, config, "list_inbox_rule_choices", {"user_id": USER})
+    validate("list_inbox_rule_choices", choices)
+    assert "Hide alerts [AQAA-rule-del]" in choices
+
+
+def test_delete_inbox_rule_accepts_the_dropdown_value(fake, config, ops):
+    data = call(ops, config, "delete_inbox_rule", {"user_id": USER, "rule_id": "Hide alerts [AQAA-rule-del]"})
+    assert data["rule_id"] == "AQAA-rule-del"
+    assert all(r["id"] != "AQAA-rule-del" for r in STATE.rules)
+
+
+def test_search_all_folders_reads_the_mailbox_wide_collection(fake, config, ops):
+    data = call(ops, config, "search_emails", {"user_id": USER, "source": "All Folders", "limit": 50})
+    validate("search_emails", data)
+    ids = {m["id"] for m in data}
+    assert {"m-1", "m-3"} <= ids
+    last = [c for c in STATE.calls if c["path"] == f"/v1.0/users/{USER}/messages"][-1]
+    assert "mailFolders" not in last["path"]
+
+
+def test_search_one_folder_is_unchanged(fake, config, ops):
+    data = call(ops, config, "search_emails", {"user_id": USER, "source": "Folder Path", "folder_id": "Inbox", "limit": 50})
+    ids = {m["id"] for m in data}
+    assert "m-1" in ids and "m-3" not in ids

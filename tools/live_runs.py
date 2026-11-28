@@ -16,7 +16,7 @@ Usage:
   live_runs.py run sender-one --env ...
 
 Env keys read (never printed): M365_TEST_USER_UPN, M365_GRAPH_MAIL_SENDER.
-PYFSR_INSTANCE selects the box (default 159). The connector configuration is
+PYFSR_INSTANCE selects the box (required). The connector configuration is
 "M365 Lab".
 """
 from __future__ import annotations
@@ -50,9 +50,17 @@ def load_env(path: str) -> dict:
     return env
 
 
+def instance_alias() -> str:
+    """The pyfsr registry alias of the box to run against (set PYFSR_INSTANCE; no default)."""
+    alias = os.environ.get("PYFSR_INSTANCE", "").strip()
+    if not alias:
+        sys.exit("set PYFSR_INSTANCE to the pyfsr alias of the FortiSOAR box")
+    return alias
+
+
 def client():
     from pyfsr.instances import InstanceRegistry
-    return InstanceRegistry.load().client(os.environ.get("PYFSR_INSTANCE", "159"))
+    return InstanceRegistry.load().client(instance_alias())
 
 
 def seed(c, mailbox: str, sender: str, tag: str) -> dict:

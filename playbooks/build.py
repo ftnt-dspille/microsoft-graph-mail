@@ -2,8 +2,8 @@
 """Compile playbooks/playbooks.yaml to playbooks/playbooks.json (FortiSOAR import envelope).
 
 Uses the fsrpb CLI on the reference catalog copy in .cache/ (warm it from the
-lab box with: fsrpb warmup --db .cache/fsr_reference_159.db --label 159, with
-PYFSR_INSTANCE=159). Validates first; refuses to write the JSON on any error.
+lab box with: fsrpb warmup --db .cache/fsr_reference.db --label <alias>, with
+PYFSR_INSTANCE=<alias>). Validates first; refuses to write the JSON on any error.
 
 Usage: python3 playbooks/build.py [--db PATH]
 """
@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 YAML = ROOT / "playbooks" / "playbooks.yaml"
 JSON = ROOT / "playbooks" / "playbooks.json"
-DEFAULT_DB = ROOT / ".cache" / "fsr_reference_159.db"
+DEFAULT_DB = ROOT / ".cache" / "fsr_reference.db"
 
 
 def fsrpb():
@@ -28,7 +28,7 @@ def fsrpb():
 def main(argv):
     db = Path(argv[argv.index("--db") + 1]) if "--db" in argv else DEFAULT_DB
     if not db.exists():
-        sys.exit("catalog copy missing: {0}\nwarm it: PYFSR_INSTANCE=159 fsrpb warmup --db {0} --label 159".format(db))
+        sys.exit("catalog copy missing: {0}\nwarm it: PYFSR_INSTANCE=<alias> fsrpb warmup --db {0} --label <alias>".format(db))
     base = [fsrpb(), "--db", str(db)]
     check = subprocess.run(base + ["validate", str(YAML)], capture_output=True, text=True)
     if check.returncode != 0 or "error" in check.stdout.lower():

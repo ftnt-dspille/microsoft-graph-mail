@@ -1,7 +1,7 @@
 {
   "operation": "get_folders",
   "connector": "microsoft-graph-mail-v2",
-  "version": "1.6.0",
+  "version": "3.0.0",
   "params": {
     "user_id": "user@example.test",
     "limit": 20
@@ -13,9 +13,9 @@
       "displayName": "Archive",
       "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAAAEIAAA=",
       "childFolderCount": 0,
-      "unreadItemCount": 10,
-      "totalItemCount": 10,
-      "sizeInBytes": 232623,
+      "unreadItemCount": 0,
+      "totalItemCount": 0,
+      "sizeInBytes": 0,
       "wellKnownName": "archive",
       "isHidden": false
     },
@@ -57,9 +57,9 @@
       "displayName": "Inbox",
       "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAAAEIAAA=",
       "childFolderCount": 0,
-      "unreadItemCount": 10,
-      "totalItemCount": 10,
-      "sizeInBytes": 641495,
+      "unreadItemCount": 32,
+      "totalItemCount": 32,
+      "sizeInBytes": 1650209,
       "wellKnownName": "inbox",
       "isHidden": false
     },
@@ -68,9 +68,9 @@
       "displayName": "Junk Email",
       "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAAAEIAAA=",
       "childFolderCount": 0,
-      "unreadItemCount": 26,
-      "totalItemCount": 29,
-      "sizeInBytes": 693632,
+      "unreadItemCount": 35,
+      "totalItemCount": 35,
+      "sizeInBytes": 811238,
       "wellKnownName": "junkemail",
       "isHidden": false
     },
@@ -91,8 +91,8 @@
       "parentFolderId": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAuAAAAAABndO6jy8pvSaBDvdVYoXFXAQAsFsVLc9KCTLu1eafuoabOAAAAAAEIAAA=",
       "childFolderCount": 0,
       "unreadItemCount": 0,
-      "totalItemCount": 17,
-      "sizeInBytes": 134429,
+      "totalItemCount": 26,
+      "sizeInBytes": 195040,
       "wellKnownName": "sentitems",
       "isHidden": false
     }

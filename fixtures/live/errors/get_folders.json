@@ -1,10 +1,10 @@
 {
   "operation": "get_folders",
   "connector": "microsoft-graph-mail-v2",
-  "version": "1.6.0",
+  "version": "3.0.0",
   "params": {
     "user_id": "user@example.test"
   },
   "ok": false,
-  "error": "ErrorInvalidUser: The requested user 'user@example.test' is invalid.  Connector :: microsoft-graph-mailV1.6.0"
+  "error": "ErrorInvalidUser: The requested user 'user@example.test' is invalid.  Connector :: microsoft-graph-mail-v2V3.0.0"
 }

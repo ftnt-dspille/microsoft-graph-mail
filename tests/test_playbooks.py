@@ -34,16 +34,26 @@ def test_two_use_case_playbooks_with_inputs():
         "Graph Mail - Mailbox rule forensics",
         "Graph Mail - Suspicious sender sweep",
         "Graph Mail - Sender sweep (one mailbox)",
+        "Purge Reported Phishing Mail",
+        "Purge Reported Phishing Mail - Search (one mailbox)",
     ]
     for pb in pbs:
         start = pb["steps"][0]
         assert start["type"] == "start" and start["module"] and start["inputVariables"]
 
 
+SECURITY_CONNECTOR = "microsoft-graph-api-security-v2"
+
+
 def test_every_connector_step_has_a_known_operation_and_a_mock():
     seen = 0
     for name, step in _connector_steps():
         seen += 1
+        if step["connector"] == SECURITY_CONNECTOR:
+            # The alert comment lives on the security connector; its own tests validate the model.
+            assert step["operation"] == "add_alert_comment", name
+            assert "mock_result" in step and step["config"] == "M365 Lab", name
+            continue
         assert step["connector"] == "microsoft-graph-mail-v2", name
         assert step["operation"] in OPERATION_MODELS, step["operation"]
         assert step["config"] == "M365 Lab", "{0} / {1}".format(name, step["name"])
@@ -53,6 +63,8 @@ def test_every_connector_step_has_a_known_operation_and_a_mock():
 
 def test_mock_results_validate_against_the_typed_models():
     for name, step in _connector_steps():
+        if step["connector"] == SECURITY_CONNECTOR:
+            continue
         try:
             validate(step["operation"], step["mock_result"]["data"])
         except ValidationError as error:

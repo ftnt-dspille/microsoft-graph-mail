@@ -9,6 +9,7 @@ Copyright end
 import base64
 import hashlib
 import json
+import re
 import requests
 import uuid
 from connectors.core.connector import get_logger, ConnectorError
@@ -374,6 +375,83 @@ def get_unread_emails(config, params, **kwargs):
         raise ConnectorError(err)
 
 
+ALL_FOLDERS = 'All Folders'
+FOLDER_PICK_PAGE = 100
+FOLDER_PICK_DEPTH = 3
+FOLDER_PICK_LIMIT = 300
+MAILBOX_PICK_PAGE = 999
+PICK_ID = re.compile(r'\[([^\[\]\s]+)\]\s*$')
+
+
+def pick_id(value):
+    """A dropdown value is 'Name [id]'; a bare id (what playbooks pass) is taken as it is."""
+    text = str(value or '').strip()
+    found = PICK_ID.search(text)
+    return found.group(1) if found else text
+
+
+def list_mailbox_users(config, params, **kwargs):
+    """Dropdown source for every mailbox field: the tenant's user principal names (one page)."""
+    try:
+        ms = MicrosoftGraphMail(config)
+        resp = ms.make_rest_call('/v1.0/users?$select=userPrincipalName&$top={0}'.format(MAILBOX_PICK_PAGE),
+                                 method='GET')
+        users = resp.get('value') if isinstance(resp, dict) else []
+        names = {u.get('userPrincipalName') for u in users or [] if u.get('userPrincipalName')}
+        return sorted(names, key=str.lower)
+    except Exception as err:
+        logger.error("{0}".format(err))
+        raise ConnectorError(err)
+
+
+def _folder_pick_paths(ms, user_id, parent_id=None, prefix='', depth=1, out=None):
+    """Depth-first 'Parent/Child' paths of the mailbox folders, bounded by depth and count."""
+    out = [] if out is None else out
+    if depth > FOLDER_PICK_DEPTH or len(out) >= FOLDER_PICK_LIMIT:
+        return out
+    if parent_id is None:
+        children = ms.get_root_folder_children(user_id, FOLDER_PICK_PAGE)
+    else:
+        children = ms.get_folder_children(user_id, parent_id, FOLDER_PICK_PAGE)
+    for folder in children or []:
+        name = folder.get('displayName') or ''
+        if not name or '/' in name or '\\' in name:
+            continue  # a name with a separator cannot be typed back as a path
+        out.append(prefix + name)
+        _folder_pick_paths(ms, user_id, folder.get('id'), prefix + name + '/', depth + 1, out)
+        if len(out) >= FOLDER_PICK_LIMIT:
+            break
+    return out
+
+
+def list_mail_folder_paths(config, params, **kwargs):
+    """Dropdown source for the Folder Path fields, cascaded from the mailbox the user picked."""
+    user_id = (params or {}).get('user_id')
+    if not user_id or not str(user_id).strip():
+        return []
+    try:
+        return _folder_pick_paths(MicrosoftGraphMail(config), str(user_id).strip())
+    except Exception as err:
+        logger.error("{0}".format(err))
+        raise ConnectorError(err)
+
+
+def list_inbox_rule_choices(config, params, **kwargs):
+    """Dropdown source for Delete Inbox Rule: 'Rule name [rule id]' for each inbox rule."""
+    user_id = (params or {}).get('user_id')
+    if not user_id or not str(user_id).strip():
+        return []
+    try:
+        ms = MicrosoftGraphMail(config)
+        resp = ms.make_rest_call(INBOX_RULES_PATH.format(str(user_id).strip()), method='GET')
+        rules = resp.get('value') if isinstance(resp, dict) else []
+        return ['{0} [{1}]'.format(rule.get('displayName') or 'Rule', rule['id'])
+                for rule in rules or [] if rule.get('id')]
+    except Exception as err:
+        logger.error("{0}".format(err))
+        raise ConnectorError(err)
+
+
 def search_emails(config, params, **kwargs):
     try:
         ms = MicrosoftGraphMail(config)
@@ -384,8 +462,12 @@ def search_emails(config, params, **kwargs):
         parse_inline = params.get('parse_inline')
         search = params.get('search')
         mark_as_read = params.get('mark_read')
-        mailbox_endpoint = ms.folder_endpoint(user_id, folder_path, params.get('source'))
-        message_endpoint = f'/v1.0/users/{user_id}{mailbox_endpoint}/messages'
+        if params.get('source') == ALL_FOLDERS:
+            # The mailbox-wide collection spans every folder (graph_dev searched this way).
+            message_endpoint = f'/v1.0/users/{user_id}/messages'
+        else:
+            mailbox_endpoint = ms.folder_endpoint(user_id, folder_path, params.get('source'))
+            message_endpoint = f'/v1.0/users/{user_id}{mailbox_endpoint}/messages'
         endpoint = message_endpoint
         query_string = f'{odata}&$top={limit}' if odata else f'$top={limit}'
         if search:
@@ -564,6 +646,49 @@ def delete_email(config, params, **kwargs):
     except Exception as e:
         logger.error('{0}'.format(e))
         raise ConnectorError('{0}'.format(e))
+
+
+BULK_DELETE_LIMIT = 200
+
+
+def _bulk_pairs(raw):
+    """user_list as a list of {user_id, message_id} dicts; a JSON string is accepted (FortiSOAR form)."""
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except ValueError:
+            raise ConnectorError('user_list must be a JSON list of {user_id, message_id} objects')
+    if not isinstance(raw, list) or not raw:
+        raise ConnectorError('user_list must be a non-empty list of {user_id, message_id} objects')
+    if len(raw) > BULK_DELETE_LIMIT:
+        raise ConnectorError('user_list holds more than {0} messages; split the purge into batches'.format(
+            BULK_DELETE_LIMIT))
+    return raw
+
+
+def delete_messages_bulk(config, params, **kwargs):
+    """Delete many messages, one Graph DELETE each. A failure on one message is reported in
+    Error_List and the rest still run; only a malformed request raises."""
+    pairs = _bulk_pairs(params.get('user_list'))
+    ms = MicrosoftGraphMail(config)
+    deleted, errors = [], []
+    users = set()
+    for item in pairs:
+        user_id = item.get('user_id') if isinstance(item, dict) else None
+        message_id = item.get('message_id') if isinstance(item, dict) else None
+        if not user_id or not message_id or any(ch in str(v) for v in (user_id, message_id)
+                                                 for ch in '/?#\\ '):
+            errors.append({'user_id': str(user_id or ''), 'message_id': '',
+                           'error_msg': 'Each item needs a user_id and a message_id without slashes or spaces'})
+            continue
+        users.add(user_id)
+        try:
+            ms.make_rest_call('/v1.0/users/{0}/messages/{1}'.format(user_id, message_id), method='DELETE')
+            deleted.append({'user_id': user_id, 'message_id': message_id, 'msg_deleted': 'Yes'})
+        except ConnectorError as err:
+            errors.append({'user_id': user_id, 'message_id': message_id, 'error_msg': str(err)[:300]})
+    return {'Message_Deleted_List': deleted, 'Error_List': errors,
+            'Total_Requested': len(pairs), 'Total_Users_Processed': len(users)}
 
 
 def build_list_recipient(recipients):
@@ -943,6 +1068,7 @@ def delete_inbox_rule(config, params, **kwargs):
     try:
         ms = MicrosoftGraphMail(config)
         rule_id = params.get('rule_id')
+        rule_id = pick_id(rule_id)
         ms.make_rest_call(INBOX_RULES_PATH.format(params.get('user_id')) + '/' + rule_id, method='DELETE')
         return {'status': 'success', 'message': 'Inbox rule deleted', 'rule_id': rule_id}
     except Exception as err:
@@ -958,6 +1084,7 @@ operations = {
     'move_email': move_email,
     'copy_email': copy_email,
     'delete_email': delete_email,
+    'delete_messages_bulk': delete_messages_bulk,
     'send_email': send_email,
     'forward_email': forward_email,
     'send_email_as_reply': send_email_as_reply,
@@ -972,4 +1099,7 @@ operations = {
     'get_attachment': get_attachment,
     'list_inbox_rules': list_inbox_rules,
     'delete_inbox_rule': delete_inbox_rule,
+    'list_mailbox_users': list_mailbox_users,
+    'list_mail_folder_paths': list_mail_folder_paths,
+    'list_inbox_rule_choices': list_inbox_rule_choices,
 }

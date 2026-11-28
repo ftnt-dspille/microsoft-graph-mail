@@ -1,11 +1,11 @@
 {
   "operation": "execute_api_request",
   "connector": "microsoft-graph-mail-v2",
-  "version": "1.6.0",
+  "version": "3.0.0",
   "params": {
     "endpoint": "/v1.0/users/user@example.test/no-such-resource",
     "method": "GET"
   },
   "ok": false,
-  "error": "Request_ResourceNotFound: Resource 'no-such-resource' does not exist or one of its queried reference-property objects are not present.  Connector :: microsoft-graph-mailV1.6.0"
+  "error": "Request_ResourceNotFound: Resource 'no-such-resource' does not exist or one of its queried reference-property objects are not present.  Connector :: microsoft-graph-mail-v2V3.0.0"
 }

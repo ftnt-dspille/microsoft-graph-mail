@@ -1,0 +1,16 @@
+{
+  "operation": "delete_messages_bulk",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.0",
+  "params": {
+    "user_list": [
+      {
+        "user_id": "user@example.test",
+        "message_id": "AAMk-no-such-message"
+      }
+    ]
+  },
+  "ok": false,
+  "reported_in": "Error_List",
+  "error": "ErrorItemNotFound: The specified object was not found in the store., The process failed to get the correct properties.  Connector :: microsoft-graph-mail-v2V3.0.0"
+}

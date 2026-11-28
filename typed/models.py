@@ -9,6 +9,7 @@ reference and the test asserts the captured error instead.
 """
 from __future__ import annotations
 
+import re
 from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator
@@ -137,6 +138,15 @@ class RuleDeleted(_Out):
     status: str
     message: str
     rule_id: str
+
+
+class BulkDeleteResult(_Out):
+    """delete_messages_bulk: one entry per requested message. A Graph error on one message is
+    an Error_List entry, not a failed run, so a partial purge is visible in the result."""
+    Message_Deleted_List: list[dict[str, Any]] = []
+    Error_List: list[dict[str, Any]] = []
+    Total_Requested: int
+    Total_Users_Processed: int
 
 
 class Ack(_Out):
@@ -291,13 +301,52 @@ class RuleIn(MailboxIn):
     pass
 
 
+_PICK_ID = re.compile(r"\[([^\[\]\s]+)\]\s*$")
+
+
 class DeleteRuleIn(MailboxIn):
+    """rule_id is a bare id, or the 'Name [id]' the rule dropdown shows."""
     rule_id: str
 
     @field_validator("rule_id")
     @classmethod
     def _r(cls, v):
-        return _nonempty(v, "rule_id")
+        found = _PICK_ID.search(v or "")
+        return _nonempty(found.group(1) if found else v, "rule_id")
+
+
+class PickerIn(_In):
+    """Dropdown sources. The FortiSOAR form passes every sibling field; only user_id is read."""
+    user_id: Any = None
+
+
+class MessageRef(_In):
+    user_id: str
+    message_id: str
+
+    @field_validator("user_id", "message_id")
+    @classmethod
+    def _ids(cls, v):
+        _nonempty(v, "id")
+        if any(ch in v for ch in "/?#\\ "):
+            raise ValueError("id must not contain a slash, query or space")
+        return v
+
+
+class DeleteMessagesBulkIn(_In):
+    """A list of {user_id, message_id} pairs, or the same list as a JSON string (FortiSOAR form)."""
+    user_list: list[MessageRef] = Field(..., min_length=1, max_length=200)
+
+    @field_validator("user_list", mode="before")
+    @classmethod
+    def _as_list(cls, v):
+        if isinstance(v, str):
+            import json
+            try:
+                v = json.loads(v)
+            except ValueError as err:
+                raise ValueError("user_list must be a JSON list") from err
+        return v
 
 
 class GraphRequestIn(_In):
@@ -327,6 +376,10 @@ OPERATION_MODELS: dict[str, tuple[type, Any]] = {
     "move_email": (MoveCopyIn, Message),
     "copy_email": (MoveCopyIn, Message),
     "delete_email": (DeleteEmailIn, Ack),
+    "delete_messages_bulk": (DeleteMessagesBulkIn, BulkDeleteResult),
+    "list_mailbox_users": (NoIn, list[str]),
+    "list_mail_folder_paths": (PickerIn, list[str]),
+    "list_inbox_rule_choices": (PickerIn, list[str]),
     "get_email_templates": (NoIn, list[str]),
     "send_email": (SendEmailIn, Ack),
     "forward_email": (ForwardIn, Ack),

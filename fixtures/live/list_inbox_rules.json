@@ -1,14 +1,14 @@
 {
   "operation": "list_inbox_rules",
   "connector": "microsoft-graph-mail-v2",
-  "version": "1.6.0",
+  "version": "3.0.0",
   "params": {
     "user_id": "user@example.test"
   },
   "ok": true,
   "data": [
     {
-      "id": "AQAAAAF7Xs4=",
+      "id": "AQAAAAKnVP4=",
       "displayName": "FS-GM-CAP <capture-tag> forward",
       "sequence": 1,
       "isEnabled": true,

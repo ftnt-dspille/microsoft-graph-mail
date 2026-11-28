@@ -22,7 +22,7 @@ FIXTURES = REPO / "fixtures" / "live"
 # -- coverage ------------------------------------------------------------------
 
 def test_every_operation_is_typed_and_implemented(ops):
-    assert len(OPERATION_MODELS) == 21
+    assert len(OPERATION_MODELS) == 25
     assert set(OPERATION_MODELS) == set(ops.operations)
 
 

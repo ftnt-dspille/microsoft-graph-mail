@@ -3,9 +3,9 @@
 
 Idempotent: upserts by name. Reads the tenant values from the local env file;
 never prints secrets. Does NOT install or replace the connector bundle (see the
-plan notes: replace=True on a different version removed the stock record on 159).
+plan notes: replace=True on a different version removed the stock record on the lab box).
 
-Usage: setup_box_config.py --env /path/to/.env.m365   (PYFSR_INSTANCE, default 159)
+Usage: setup_box_config.py --env /path/to/.env.m365   (PYFSR_INSTANCE, required)
 """
 import argparse
 import sys

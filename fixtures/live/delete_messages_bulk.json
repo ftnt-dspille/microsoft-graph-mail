@@ -1,0 +1,35 @@
+{
+  "operation": "delete_messages_bulk",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.0",
+  "params": {
+    "user_list": [
+      {
+        "user_id": "user@example.test",
+        "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1T3AAA="
+      },
+      {
+        "user_id": "user@example.test",
+        "message_id": "AAMkAGE4MzExMWQ2LTc1YTItNGY1MC04NTUwLWNmYmMwOTQwMDczZgBGAAAAAADveu9-2qBFTIqgj7cucIT-BwDo07cI9HF2S4MBSJCUsASbAAAAAAEMAADo07cI9HF2S4MBSJCUsASbAAACQxOkAAA="
+      }
+    ]
+  },
+  "ok": true,
+  "data": {
+    "Message_Deleted_List": [
+      {
+        "user_id": "user@example.test",
+        "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1T3AAA=",
+        "msg_deleted": "Yes"
+      },
+      {
+        "user_id": "user@example.test",
+        "message_id": "AAMkAGE4MzExMWQ2LTc1YTItNGY1MC04NTUwLWNmYmMwOTQwMDczZgBGAAAAAADveu9-2qBFTIqgj7cucIT-BwDo07cI9HF2S4MBSJCUsASbAAAAAAEMAADo07cI9HF2S4MBSJCUsASbAAACQxOkAAA=",
+        "msg_deleted": "Yes"
+      }
+    ],
+    "Error_List": [],
+    "Total_Requested": 2,
+    "Total_Users_Processed": 2
+  }
+}

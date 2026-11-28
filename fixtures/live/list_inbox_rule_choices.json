@@ -1,0 +1,12 @@
+{
+  "operation": "list_inbox_rule_choices",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "params": {
+    "user_id": "user@example.test"
+  },
+  "ok": true,
+  "data": [
+    "FS-GM-SEED forward invoices [AQAA-rule-capture]"
+  ]
+}

@@ -16,7 +16,7 @@ Usage:
 Env keys read from the --env file (never printed): M365_TEST_USER_UPN (the
 mailbox the connector reads), M365_GRAPH_MAIL_SENDER (the mailbox that sends the
 seeded messages), M365_TEST_USER_UPN_2 (optional second recipient). The box alias
-defaults to 159 (PYFSR_INSTANCE overrides). The connector configuration name is
+needs PYFSR_INSTANCE set to the box alias. The connector configuration name is
 CONFIG_NAME; create it on the box first (pyfsr connectors.upsert_configuration).
 """
 from __future__ import annotations
@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures" / "live"
 CONNECTOR = "microsoft-graph-mail-v2"
 CONFIG_NAME = "M365 Lab"
-VERSION = "1.6.0"
+VERSION = "3.0.1"
 TAG_PREFIX = "FS-GM-CAP"
 DEFAULT_FOLDER_SOURCE = "Folder Path"
 SANITISED_DOMAIN = "example.test"
@@ -50,16 +50,73 @@ def load_env(path: str) -> dict:
     return env
 
 
+def instance_alias() -> str:
+    """The pyfsr registry alias of the box to run against (set PYFSR_INSTANCE; no default)."""
+    alias = os.environ.get("PYFSR_INSTANCE", "").strip()
+    if not alias:
+        sys.exit("set PYFSR_INSTANCE to the pyfsr alias of the FortiSOAR box")
+    return alias
+
+
 def client():
     from pyfsr.instances import InstanceRegistry
-    return InstanceRegistry.load().client(os.environ.get("PYFSR_INSTANCE", "159"))
+    return InstanceRegistry.load().client(instance_alias())
+
+
+GUID_RE = re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b")
+ISO_DATE_RE = re.compile(r"(?<!\d)202[5-7]-\d{2}-\d{2}(?!\d)")
+COMPACT_DATE_RE = re.compile(r"(?<!\d)202[5-7](?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?!\d)")
+IPV4_RE = re.compile(r"(?<![\w.])\d{1,3}(?:\.\d{1,3}){3}(?![\w.])")
+B64_RE = re.compile(r"[A-Za-z0-9+/]{60,}={0,2}")
+SAMPLE_DAY = "2024-01-15"
+_GUIDS: dict = {}
+
+
+def _placeholder_guid(match) -> str:
+    """One placeholder per distinct GUID, all in the documentation range of all-zero GUIDs."""
+    raw = match.group(0)
+    if raw.startswith("00000000-0000-0000-0000-0000000000"):
+        return raw
+    if raw not in _GUIDS:
+        _GUIDS[raw] = "00000000-0000-0000-0000-0000000000%02x" % (len(_GUIDS) + 1)
+    return _GUIDS[raw]
+
+
+def _doc_ip(raw: str) -> bool:
+    import ipaddress
+    try:
+        ip = ipaddress.ip_address(raw)
+    except ValueError:
+        return True  # not an address: leave it alone
+    return any(ip in ipaddress.ip_network(n) for n in ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24"))
+
+
+def _sanitize_b64_mail(match) -> str:
+    """Base64 blobs that hold a message (fileContent of a threat submission) are decoded, sanitised
+    as text and re-encoded; any other base64 run is left as it is."""
+    import base64
+    token = match.group(0)
+    try:
+        decoded = base64.b64decode(token + "=" * (-len(token) % 4), validate=True).decode("utf-8")
+    except Exception:
+        return token
+    if not ("From:" in decoded or "Subject:" in decoded or "@" in decoded):
+        return token
+    clean = sanitize_text(decoded)
+    return base64.b64encode(clean.encode("utf-8")).decode("ascii")
 
 
 def sanitize_text(text: str) -> str:
     text = EMAIL_RE.sub("user@" + SANITISED_DOMAIN, text)
     text = TENANT_RE.sub(SANITISED_DOMAIN, text)
+    text = B64_RE.sub(_sanitize_b64_mail, text)
+    text = GUID_RE.sub(_placeholder_guid, text)
     # Capture tags carry the capture time (FS-GM-CAP 20261127-171629); keep the prefix only.
     text = re.sub(r"(FS-GM-(?:CAP|LIVE|PROBE)) \d{8}-\d{6}", r"\1 <capture-tag>", text)
+    # Dates in the 2025-2027 capture window are replaced by a fixed sample day outside it (the offline leak check rejects those years).
+    text = ISO_DATE_RE.sub(SAMPLE_DAY, text)
+    text = COMPACT_DATE_RE.sub("20240115", text)
+    text = IPV4_RE.sub(lambda m: m.group(0) if _doc_ip(m.group(0)) else "192.0.2.10", text)
     # Threading metadata is opaque base64 and carries no test value; mask it.
     text = re.sub(r'("conversationIndex": ")[^"]*(")', r"\g<1>AQHPLACEHOLDER==\g<2>", text)
     return text

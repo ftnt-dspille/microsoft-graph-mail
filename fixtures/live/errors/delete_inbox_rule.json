@@ -1,11 +1,11 @@
 {
   "operation": "delete_inbox_rule",
   "connector": "microsoft-graph-mail-v2",
-  "version": "1.6.0",
+  "version": "3.0.0",
   "params": {
     "user_id": "user@example.test",
     "rule_id": "AQAA-no-such-rule"
   },
   "ok": false,
-  "error": "ErrorMessageRuleNotFound: The specified object was not found in the store.  Connector :: microsoft-graph-mailV1.6.0"
+  "error": "ErrorMessageRuleNotFound: The specified object was not found in the store.  Connector :: microsoft-graph-mail-v2V3.0.0"
 }

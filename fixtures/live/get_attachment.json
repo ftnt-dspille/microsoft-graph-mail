@@ -1,22 +1,22 @@
 {
   "operation": "get_attachment",
   "connector": "microsoft-graph-mail-v2",
-  "version": "1.6.0",
+  "version": "3.0.0",
   "params": {
     "user_id": "user@example.test",
-    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17MAAA=",
-    "attachment_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17MAAABEgAQAAFZUqGO8JhGi4_gC9xdYUk="
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1T8AAA=",
+    "attachment_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1T8AAABEgAQAOAp40sotdNPgu1KYJ_CmhE="
   },
   "ok": true,
   "data": {
-    "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAABe17MAAABEgAQAAFZUqGO8JhGi4_gC9xdYUk=",
+    "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1T8AAABEgAQAOAp40sotdNPgu1KYJ_CmhE=",
     "name": "invoice-2026.txt",
     "contentType": "text/plain",
     "size": 26,
     "@odata.type": "#microsoft.graph.fileAttachment",
     "sourceUrl": null,
     "providerType": null,
-    "cyops_file_path": "148f30f28da842e4b505449c479b7f8b_invoice-2026.txt",
+    "cyops_file_path": "f126ad2eaca84a97825a8785c0cd4d3f_invoice-2026.txt",
     "sha256": "c48a9fad9cd727bc305cbc0172c53c55e96f09cba9878df907ac964d21f52535",
     "attachment_type": "file",
     "saved": true,

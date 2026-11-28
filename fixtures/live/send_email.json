@@ -1,7 +1,7 @@
 {
   "operation": "send_email",
   "connector": "microsoft-graph-mail-v2",
-  "version": "1.6.0",
+  "version": "3.0.0",
   "params": {
     "from": "user@example.test",
     "body_type": "Rich Text",

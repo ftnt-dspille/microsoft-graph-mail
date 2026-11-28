@@ -1,0 +1,19 @@
+{
+  "operation": "list_mail_folder_paths",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "params": {
+    "user_id": "user@example.test"
+  },
+  "ok": true,
+  "data": [
+    "Archive",
+    "Conversation History",
+    "Deleted Items",
+    "Drafts",
+    "Inbox",
+    "Junk Email",
+    "Outbox",
+    "Sent Items"
+  ]
+}

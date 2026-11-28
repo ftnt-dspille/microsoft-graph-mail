@@ -70,6 +70,14 @@ def test_error_mock_replays_through_the_connector(op, fake, config):
     rec = json.loads((ERRORS / (op + ".json")).read_text())
     if rec.get("no_graph_error"):
         pytest.skip(rec["no_graph_error"])
+    if rec.get("reported_in") == "Error_List":
+        # Per-item Graph errors are data: the call succeeds and the error sits in the result's Error_List.
+        STATE.force = _error_body(rec["error"])
+        ops = importlib.import_module("graph_mail.operations")
+        data = call(ops, config, op, rec["params"])
+        code = rec["error"].split(":", 1)[0]
+        assert any(code in e["error_msg"] for e in data["Error_List"]), data
+        return
     status, body = _error_body(rec["error"])
     STATE.force = (status, body)
     ops = importlib.import_module("graph_mail.operations")

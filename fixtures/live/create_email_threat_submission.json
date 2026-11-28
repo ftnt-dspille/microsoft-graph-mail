@@ -1,24 +1,24 @@
 {
   "operation": "create_email_threat_submission",
   "connector": "microsoft-graph-mail-v2",
-  "version": "1.6.0",
+  "version": "3.0.0",
   "params": {
     "input": "Email Content Threat Submission",
     "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
     "category": "Not Junk",
     "recipientEmailAddress": "user@example.test",
-    "fileContent": "X-MS-Exchange-Organization-Network-Message-Id: 00000000-0000-0000-0000-0000000000ff\nFrom: user@example.test\nTo: user@example.test\nSubject: FS-GM-CAP <capture-tag> A\n\nBenign capture message.\n"
+    "fileContent": "X-MS-Exchange-Organization-Network-Message-Id: 00000000-0000-0000-0000-000000000001\nFrom: user@example.test\nTo: user@example.test\nSubject: FS-GM-CAP <capture-tag> A\n\nBenign capture message.\n"
   },
   "ok": true,
   "data": {
     "@odata.context": "https://graph.microsoft.com/beta/$metadata#security/threatSubmission/emailThreats/$entity",
     "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
-    "id": "00000000-0000-0000-0000-0000000000fe",
+    "id": "00000000-0000-0000-0000-000000000002",
     "clientSource": "microsoft",
-    "createdDateTime": "2000-01-01T00:00:00Z",
+    "createdDateTime": "2024-01-15T17:06:46.6579753Z",
     "contentType": "email",
     "status": "notStarted",
-    "tenantId": "00000000-0000-0000-0000-0000000000fd",
+    "tenantId": "00000000-0000-0000-0000-000000000003",
     "category": "notJunk",
     "source": "administrator",
     "recipientEmailAddress": "user@example.test",
@@ -28,13 +28,13 @@
     "senderIP": null,
     "receivedDateTime": "0001-01-01T00:00:00Z",
     "originalCategory": "notJunk",
-    "fileContent": "WC1NUy1FeGNoYW5nZS1Pcmdhbml6YXRpb24tTmV0d29yay1NZXNzYWdlLUlkOiAwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwZmYKRnJvbTogdXNlcjFAZXhhbXBsZS50ZXN0ClRvOiB1c2VyMkBleGFtcGxlLnRlc3QKU3ViamVjdDogRlMtR00tQ0FQIDxjYXB0dXJlLXRhZz4gQQoKQmVuaWduIGNhcHR1cmUgbWVzc2FnZS4=",
+    "fileContent": "WC1NUy1FeGNoYW5nZS1Pcmdhbml6YXRpb24tTmV0d29yay1NZXNzYWdlLUlkOiAwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEKRnJvbTogdXNlckBleGFtcGxlLnRlc3QKVG86IHVzZXJAZXhhbXBsZS50ZXN0ClN1YmplY3Q6IEZTLUdNLUNBUCA8Y2FwdHVyZS10YWc+IEEKCkJlbmlnbiBjYXB0dXJlIG1lc3NhZ2Uu",
     "result": null,
     "adminReview": null,
     "attackSimulationInfo": null,
     "tenantAllowOrBlockListAction": null,
     "createdBy": {
-      "id": "00000000-0000-0000-0000-0000000000fc",
+      "id": "00000000-0000-0000-0000-000000000004",
       "displayName": null,
       "email": null
     }

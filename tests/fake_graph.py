@@ -83,6 +83,8 @@ class State:
              "exceptions": {}, "actions": {"delete": True}},
         ]
         self.rules_denied = False
+        self.users = [{"id": "AAMk-user-alicia", "userPrincipalName": USER, "displayName": "Alicia"},
+                      {"id": "AAMk-user-admin", "userPrincipalName": SENDER, "displayName": "Admin"}]
         self.force = None  # (status, body) returned by the next request, then cleared
         self.messages["m-4"] = _message("m-4", "Quarterly invoice attached", "<p>See attachments.</p>",
                                         WELL_KNOWN["inbox"])
@@ -174,6 +176,8 @@ class Handler(BaseHTTPRequestHandler):
             status, forced = STATE.force
             STATE.force = None
             return self._send(status, forced) if isinstance(forced, dict) else self._send(status, raw=forced, ctype="text/plain")
+        if path == "/v1.0/users" and method == "GET":
+            return self._send(200, {"value": copy.deepcopy(STATE.users)})
         m = re.match(r"^/v1\.0/users/([^/]+)(/.*)?$", path)
         if path.startswith("/beta/security/threatSubmission/emailThreats"):
             # Captured on the trial tenant: the connector app lacks ThreatSubmission permission.
@@ -188,6 +192,12 @@ class Handler(BaseHTTPRequestHandler):
     # -- routes ---------------------------------------------------------------
     def _user_route(self, method, user, rest, query, body):
         top = int((query.get("$top") or [DEFAULT_TOP])[0])
+        if rest == "/messages" and method == "GET":
+            items = list(STATE.messages.values())
+            search = (query.get("$search") or [""])[0].strip('"')
+            if search:
+                items = [x for x in items if search.lower() in (x["subject"] + " " + x["bodyPreview"]).lower()]
+            return self._send(200, {"value": copy.deepcopy(items[:top])})
         if rest == "/sendMail" and method == "POST":
             msg = (body or {}).get("message", {})
             STATE.sent.append(msg)
