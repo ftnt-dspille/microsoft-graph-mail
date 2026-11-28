@@ -128,6 +128,16 @@ def test_get_email_templates_lists_the_platform_templates(fake, config, ops, mon
     assert data == ["System: Send email to new user"]
 
 
+def test_get_email_templates_surfaces_a_platform_failure(fake, config, ops, monkeypatch):
+    """No Graph call here, so the error path is the FortiSOAR API: a failure must raise, not return an empty list."""
+    def failing_make_request(path, method, body=None, **kwargs):
+        raise RuntimeError("platform 503 on " + path)
+    monkeypatch.setattr(ops, "make_request", failing_make_request)
+    monkeypatch.setattr(ops, "expand", lambda env, value: value)
+    with pytest.raises(RuntimeError, match="platform 503"):
+        call(ops, config, "get_email_templates", {})
+
+
 def test_send_email_from_a_template_uses_the_template_subject(fake, config, ops, monkeypatch):
     _platform_templates(monkeypatch, ops)
     data = call(ops, config, "send_email", {"from": "admin@contoso.example.test", "body_type": "Email Template",
