@@ -106,12 +106,47 @@ def _sanitize_b64_mail(match) -> str:
     return base64.b64encode(clean.encode("utf-8")).decode("ascii")
 
 
+ANY_B64_RE = re.compile(r"[A-Za-z0-9+/_-]{24,}={0,2}")
+SCRUBBED_TOKEN = "c2FuaXRpc2VkLXRva2Vu"  # base64 of "sanitised-token"
+
+
+def _decoded_tenant_text(token: str) -> str:
+    """Decode a base64 or URL-safe base64 run (tracking links carry the tenant domain this way)."""
+    import base64
+    for alt in (None, b"-_"):
+        try:
+            raw = base64.b64decode(token + "=" * (-len(token) % 4), altchars=alt, validate=True)
+        except Exception:
+            continue
+        return raw.decode("utf-8", errors="ignore")
+    return ""
+
+
+def _encodes_tenant(token: str) -> int:
+    """Offset at which the run decodes to tenant text (a run can start with the alphanumerics of a
+    percent-escape, which shifts the base64 alignment), or -1."""
+    for offset in range(4):
+        decoded = _decoded_tenant_text(token[offset:])
+        if decoded and (TENANT_RE.search(decoded) or EMAIL_RE.search(decoded)):
+            return offset
+    return -1
+
+
+def _scrub_encoded_tenant(match) -> str:
+    token = match.group(0)
+    offset = _encodes_tenant(token)
+    if offset < 0:
+        return token
+    return token[:offset] + SCRUBBED_TOKEN
+
+
 def sanitize_text(text: str) -> str:
     text = EMAIL_RE.sub("user@" + SANITISED_DOMAIN, text)
     text = TENANT_RE.sub(SANITISED_DOMAIN, text)
     text = B64_RE.sub(_sanitize_b64_mail, text)
+    text = ANY_B64_RE.sub(_scrub_encoded_tenant, text)
     text = GUID_RE.sub(_placeholder_guid, text)
-    # Capture tags carry the capture time (FS-GM-CAP 20261127-171629); keep the prefix only.
+    # Capture tags carry the capture time (a FS-GM-CAP prefix plus a timestamp); keep the prefix only.
     text = re.sub(r"(FS-GM-(?:CAP|LIVE|PROBE)) \d{8}-\d{6}", r"\1 <capture-tag>", text)
     # Dates in the 2025-2027 capture window are replaced by a fixed sample day outside it (the offline leak check rejects those years).
     text = ISO_DATE_RE.sub(SAMPLE_DAY, text)
@@ -126,14 +161,46 @@ def sanitize(obj):
     return json.loads(sanitize_text(json.dumps(obj, indent=2, default=str)))
 
 
+RECORDS: list = []  # one {op, version, status, ref} per call; written to docs/live-record.json
+PHASE = ["call"]     # "call" for the capture matrix, "error" for the error probes
+
+
+def _status_of(text: str) -> str:
+    """Graph error code of a failed call (the token before the first colon), else the raw token."""
+    head = str(text).strip().split(":", 1)[0].strip()
+    return "error:" + (head[:60] or "unknown")
+
+
 def _execute(c, op: str, params: dict):
-    """Run one operation; return (ok, data_or_error). Data is the ExecuteResult.data."""
+    """Run one operation at VERSION; return (ok, data_or_error). Data is the ExecuteResult.data.
+    Every call is appended to RECORDS (status only: no params, no payloads)."""
     try:
-        res = c.connectors.execute(CONNECTOR, op, config=CONFIG_NAME, params=params)
-        data = getattr(res, "data", res)
-        return True, data
+        res = c.connectors.execute(CONNECTOR, op, version=VERSION, config=CONFIG_NAME, params=params)
     except Exception as exc:  # the captured error is the evidence
-        return False, str(exc)[:1000]
+        message = str(exc)[:1000]
+        RECORDS.append({"op": op, "version": VERSION, "status": _status_of(message),
+                        "ref": f"{PHASE[0]}-{len(RECORDS) + 1:03d}"})
+        return False, message
+    if not res.ok:
+        message = str(getattr(res, "message", None) or getattr(res, "status", "failed"))[:1000]
+        RECORDS.append({"op": op, "version": VERSION, "status": _status_of(message),
+                        "ref": f"{PHASE[0]}-{len(RECORDS) + 1:03d}"})
+        return False, message
+    RECORDS.append({"op": op, "version": VERSION, "status": "success",
+                    "ref": f"{PHASE[0]}-{len(RECORDS) + 1:03d}"})
+    return True, getattr(res, "data", res)
+
+
+def write_record(sanitised_path: Path, scratch_path: Path) -> None:
+    """docs/live-record.json holds op, version, status and ref only (no timestamps, no tenant
+    data). The timestamped copy stays in the gitignored scratch folder."""
+    rows = [{"op": r["op"], "version": r["version"], "status": r["status"], "ref": r["ref"]}
+            for r in RECORDS]
+    sanitised_path.parent.mkdir(parents=True, exist_ok=True)
+    sanitised_path.write_text(json.dumps(rows, indent=2) + "\n")
+    scratch_path.parent.mkdir(parents=True, exist_ok=True)
+    stamped = [dict(r, captured_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())) for r in rows]
+    scratch_path.write_text(json.dumps(stamped, indent=2) + "\n")
 
 
 def _save(op: str, params: dict, ok: bool, payload, sender_for_sanitise: str = "") -> None:
@@ -178,7 +245,8 @@ def capture(env_path: str) -> None:
     seeded = {}
     for key, body in (("A", "Capture message A (categories, copy)."),
                       ("B", "Capture message B (forward, reply)."),
-                      ("C", "Capture message C (move, delete).")):
+                      ("C", "Capture message C (move, delete)."),
+                      ("D", "Capture message D (bulk delete).")):
         subject = f"{tag} {key}"
         params = {"from": sender, "body_type": "Rich Text", "subject": subject, "body": f"<p>{body}</p>",
                   "to_recipients": mailbox, "cc_recipients": "", "bcc_recipients": "", "iri_list": "",
@@ -192,8 +260,8 @@ def capture(env_path: str) -> None:
 
     found = _wait_delivered(c, mailbox, list(seeded.values()), "Inbox")
     ids = {key: found[subject] for key, subject in seeded.items() if subject in found}
-    if len(ids) != 3:
-        sys.exit(f"seeded messages not delivered after wait: found {len(ids)} of 3")
+    if len(ids) != 4:
+        sys.exit(f"seeded messages not delivered after wait: found {len(ids)} of 4")
 
     # Graph needs the network message id of a message the tenant delivered. Read it from
     # seeded message A's headers and submit that delivered message (category Not Junk).
@@ -270,6 +338,8 @@ def capture(env_path: str) -> None:
     _save("get_email_templates", {}, ok, data)
 
     capture_v16(c, mailbox, sender, tag)
+    capture_v301(c, mailbox, sender, ids)
+    PHASE[0] = "error"
     capture_errors(c, mailbox, sender, ids)
 
 
@@ -370,9 +440,31 @@ def capture_v16(c, mailbox: str, sender: str, tag: str) -> None:
     ok, data = _execute(c, "list_inbox_rules", p)
     _save("list_inbox_rules", p, ok, data)
 
+    p = {"user_id": mailbox}
+    ok, data = _execute(c, "list_inbox_rule_choices", p)
+    _save("list_inbox_rule_choices", p, ok, data)
+
     p = {"user_id": mailbox, "rule_id": rule_id}
     ok, data = _execute(c, "delete_inbox_rule", p)
     _save("delete_inbox_rule", p, ok, data)
+
+
+def capture_v301(c, mailbox: str, sender: str, ids: dict) -> None:
+    """3.0.x operations: the mailbox and folder pickers, and bulk delete (the Purge playbook's op)."""
+    p = {}
+    ok, data = _execute(c, "list_mailbox_users", p)
+    _save("list_mailbox_users", p, ok, data)
+
+    p = {"user_id": mailbox}
+    ok, data = _execute(c, "list_mail_folder_paths", p)
+    _save("list_mail_folder_paths", p, ok, data)
+
+    # Bulk delete a probe copy this run seeded (D). The second entry names the same message again,
+    # so the Graph DELETE returns 404 inside Error_List and the rest of the call still runs.
+    target = {"user_id": mailbox, "message_id": ids["D"]}
+    p = {"user_list": [target, dict(target)]}
+    ok, data = _execute(c, "delete_messages_bulk", p)
+    _save("delete_messages_bulk", p, ok, data)
 
 
 def _save_named(name: str, op: str, params: dict, ok: bool, payload) -> None:
@@ -391,22 +483,25 @@ ERROR_CALLS = {
     "get_child_folders": lambda m, s, i: {"user_id": m, "source_folder": "Folder ID", "folder_id": "AAMk-no-such-folder", "limit": 5},
     "get_unread_emails": lambda m, s, i: {"user_id": "nobody.example.test@example.test", "source": "Folder Path", "folder_id": "Inbox", "limit": 5, "mark_as_read": False, "parse_inline": False, "save_email": False},
     "search_emails": lambda m, s, i: {"user_id": "nobody.example.test@example.test", "source": "Folder Path", "folder_id": "Inbox", "search": "x", "limit": 5, "mark_read": False, "parse_inline": False},
-    "get_message": lambda m, s, i: {"user_id": m, "message_id": "AAMk-no-such-message"},
-    "list_attachments": lambda m, s, i: {"user_id": m, "message_id": "AAMk-no-such-message"},
+    "get_message": lambda m, s, i: {"user_id": m, "message_id": i["D"]},
+    "list_attachments": lambda m, s, i: {"user_id": m, "message_id": i["D"]},
     "get_attachment": lambda m, s, i: {"user_id": m, "message_id": i["A"], "attachment_id": "AAMk-no-such-attachment"},
     "list_inbox_rules": lambda m, s, i: {"user_id": "nobody.example.test@example.test"},
     "delete_inbox_rule": lambda m, s, i: {"user_id": m, "rule_id": "AQAA-no-such-rule"},
-    "move_email": lambda m, s, i: {"user_id": m, "destination_folder": "Folder Path", "folder_id": "Archive", "message_id": "AAMk-no-such-message"},
-    "copy_email": lambda m, s, i: {"user_id": m, "destination_folder": "Folder Path", "folder_id": "Archive", "message_id": "AAMk-no-such-message"},
-    "delete_email": lambda m, s, i: {"user_id": m, "source": "Folder Path", "folder_id": "Inbox", "message_id": "AAMk-no-such-message"},
+    "move_email": lambda m, s, i: {"user_id": m, "destination_folder": "Folder Path", "folder_id": "Archive", "message_id": i["D"]},
+    "copy_email": lambda m, s, i: {"user_id": m, "destination_folder": "Folder Path", "folder_id": "Archive", "message_id": i["D"]},
+    "delete_email": lambda m, s, i: {"user_id": m, "source": "Folder Path", "folder_id": "Inbox", "message_id": i["D"]},
     "send_email": lambda m, s, i: {"from": s, "body_type": "Rich Text", "subject": "x", "body": "x", "to_recipients": "not-an-address", "cc_recipients": "", "bcc_recipients": "", "iri_list": "", "flag": "Not Flagged", "importance": "Normal"},
-    "forward_email": lambda m, s, i: {"from_recipients": m, "to_recipients": s, "message_id": "AAMk-no-such-message", "body": "x"},
-    "send_email_as_reply": lambda m, s, i: {"from_recipients": m, "message_id": "AAMk-no-such-message", "to": s, "body": "x"},
+    "forward_email": lambda m, s, i: {"from_recipients": m, "to_recipients": s, "message_id": i["D"], "body": "x"},
+    "send_email_as_reply": lambda m, s, i: {"from_recipients": m, "message_id": i["D"], "to": s, "body": "x"},
     "create_email_threat_submission": lambda m, s, i: {"input": "Email Content Threat Submission", "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission", "category": "Not Junk", "recipientEmailAddress": m, "fileContent": "x"},
-    "get_email_categories": lambda m, s, i: {"user_id": m, "message_id": "AAMk-no-such-message"},
-    "add_email_category": lambda m, s, i: {"user_id": m, "message_id": "AAMk-no-such-message", "category": "FS-GM-Capture"},
-    "remove_email_category": lambda m, s, i: {"user_id": m, "message_id": "AAMk-no-such-message", "category": "FS-GM-Capture"},
+    "get_email_categories": lambda m, s, i: {"user_id": m, "message_id": i["D"]},
+    "add_email_category": lambda m, s, i: {"user_id": m, "message_id": i["D"], "category": "FS-GM-Capture"},
+    "remove_email_category": lambda m, s, i: {"user_id": m, "message_id": i["D"], "category": "FS-GM-Capture"},
     "execute_api_request": lambda m, s, i: {"endpoint": f"/v1.0/users/{m}/no-such-resource", "method": "GET"},
+    "list_mail_folder_paths": lambda m, s, i: {"user_id": "nobody.example.test@example.test"},
+    "list_inbox_rule_choices": lambda m, s, i: {"user_id": "nobody.example.test@example.test"},
+    "delete_messages_bulk": lambda m, s, i: {"user_list": [{"user_id": m, "message_id": i["D"]}]},
 }
 # Operations with no Graph call on the failure path (they read the platform, not Graph).
 NO_GRAPH_ERROR = {"get_email_templates": "reads FortiSOAR email templates; no Graph call to fail"}
@@ -418,16 +513,56 @@ def capture_errors(c, mailbox: str, sender: str, ids: dict) -> None:
     for op, build in ERROR_CALLS.items():
         params = build(mailbox, sender, ids)
         ok, data = _execute(c, op, params)
+        if ok and op == "delete_messages_bulk" and data and data.get("Error_List"):
+            data = data["Error_List"][0].get("error_msg", "")  # the failure is reported in Error_List
+            ok = False
         if ok:
             print(f"  {op:28s} EXPECTED AN ERROR, got success; no error mock saved")
             continue
         record = {"operation": op, "connector": CONNECTOR, "version": VERSION, "params": params,
                   "ok": False, "error": data}
+        if op == "delete_messages_bulk":
+            record["reported_in"] = "Error_List"  # per-item failure: the call succeeds, the error is data
         (FIXTURES_ERR / f"{op}.json").write_text(json.dumps(sanitize(record), indent=2, default=str) + "\n")
         print(f"  {op:28s} ERR   {str(data)[:140]}")
+    # 403: the lab app holds no Calendars permission, so a calendar read is refused by Graph.
+    params = {"endpoint": f"/v1.0/users/{mailbox}/calendars", "method": "GET"}
+    ok, data = _execute(c, "execute_api_request", params)
+    if not ok:
+        record = {"operation": "execute_api_request", "connector": CONNECTOR, "version": VERSION,
+                  "params": params, "ok": False, "error": data, "error_class": "403"}
+        (FIXTURES_ERR / "execute_api_request--403.json").write_text(json.dumps(sanitize(record), indent=2, default=str) + "\n")
+        print(f"  {'execute_api_request 403':28s} ERR   {str(data)[:140]}")
     record = {"operation": "get_email_templates", "connector": CONNECTOR, "version": VERSION,
               "params": {}, "ok": False, "error": None, "no_graph_error": NO_GRAPH_ERROR["get_email_templates"]}
     (FIXTURES_ERR / "get_email_templates.json").write_text(json.dumps(record, indent=2) + "\n")
+
+
+# Error classes the lab tenant does not produce on demand. Each op gets a synthetic mock with the
+# Graph error code documented for that class, labelled "synthetic", and the same params as its live
+# error mock. A replay test checks that the connector maps the class (tests/test_contract.py).
+SYNTHETIC_CLASSES = {
+    "401": ("InvalidAuthenticationToken", "Access token is invalid.", "Graph documents this for an expired or invalid token; the lab app's token is valid, so it is not produced live."),
+    "429": ("ApplicationThrottled", "Too many requests. Retry after the Retry-After interval.", "Graph documents this for throttled application requests; not produced live on the lab tenant."),
+}
+
+
+def write_synthetic_classes() -> None:
+    FIXTURES_ERR = FIXTURES / "errors"
+    for op_file in sorted(FIXTURES_ERR.glob("*.json")):
+        if "--" in op_file.stem:
+            continue
+        live = json.loads(op_file.read_text())
+        if live.get("no_graph_error"):
+            continue  # no Graph call on the failure path, so no Graph error class applies
+        for klass, (code, message, basis) in SYNTHETIC_CLASSES.items():
+            record = {"operation": live["operation"], "connector": CONNECTOR, "version": VERSION,
+                      "params": live["params"], "ok": False, "error": f"{code}: {message}",
+                      "error_class": klass, "synthetic": True, "basis": basis}
+            if live.get("reported_in"):
+                record["reported_in"] = live["reported_in"]
+            (FIXTURES_ERR / f"{live['operation']}--{klass}.json").write_text(
+                json.dumps(record, indent=2) + "\n")
 
 
 def sanitize_check() -> int:
@@ -435,6 +570,10 @@ def sanitize_check() -> int:
     for path in sorted(FIXTURES.glob("**/*.json")):
         text = path.read_text()
         if EMAIL_RE.search(text.replace("user@" + SANITISED_DOMAIN, "")) or TENANT_RE.search(text):
+            bad.append(path.name)
+            continue
+        # encoded runs: a tenant or address inside base64 is a leak too
+        if any(_encodes_tenant(token) >= 0 for token in ANY_B64_RE.findall(text)):
             bad.append(path.name)
     if bad:
         print("sanitize-check FAILED:", ", ".join(bad))
@@ -451,6 +590,8 @@ def main(argv: list[str]) -> int:
     if cmd == "capture":
         env_path = argv[argv.index("--env") + 1]
         capture(env_path)
+        write_synthetic_classes()
+        write_record(ROOT / "docs" / "live-record.json", ROOT.parent.parent / "Miscellaneous" / "fortisoar" / "scratch" / "live-record-graph-mail.json")
         return sanitize_check()
     if cmd == "sanitize-check":
         return sanitize_check()

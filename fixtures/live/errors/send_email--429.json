@@ -1,0 +1,22 @@
+{
+  "operation": "send_email",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "params": {
+    "from": "user@example.test",
+    "body_type": "Rich Text",
+    "subject": "x",
+    "body": "x",
+    "to_recipients": "not-an-address",
+    "cc_recipients": "",
+    "bcc_recipients": "",
+    "iri_list": "",
+    "flag": "Not Flagged",
+    "importance": "Normal"
+  },
+  "ok": false,
+  "error": "ApplicationThrottled: Too many requests. Retry after the Retry-After interval.",
+  "error_class": "429",
+  "synthetic": true,
+  "basis": "Graph documents this for throttled application requests; not produced live on the lab tenant."
+}

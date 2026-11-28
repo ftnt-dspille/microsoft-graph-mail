@@ -5,11 +5,15 @@
   "params": {},
   "ok": true,
   "data": [
-    "user01@example.test",
-    "user02@example.test",
-    "user03@example.test",
-    "user04@example.test",
-    "user05@example.test",
-    "user06@example.test"
+    "user@example.test",
+    "user@example.test",
+    "user@example.test",
+    "user@example.test",
+    "user@example.test",
+    "user@example.test",
+    "user@example.test",
+    "user@example.test",
+    "user@example.test",
+    "user@example.test"
   ]
 }

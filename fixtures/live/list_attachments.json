@@ -1,18 +1,18 @@
 {
   "operation": "list_attachments",
   "connector": "microsoft-graph-mail-v2",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "params": {
     "user_id": "user@example.test",
-    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1T8AAA="
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UpAAA="
   },
   "ok": true,
   "data": [
     {
       "@odata.type": "#microsoft.graph.fileAttachment",
       "@odata.mediaContentType": "text/plain",
-      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1T8AAABEgAQAOAp40sotdNPgu1KYJ_CmhE=",
-      "lastModifiedDateTime": "2024-01-15T17:06:52Z",
+      "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UpAAABEgAQAE7HbwT-XZZFvQud0eZDuGI=",
+      "lastModifiedDateTime": "2024-01-15T19:24:00Z",
       "name": "invoice-2026.txt",
       "contentType": "text/plain",
       "size": 224,

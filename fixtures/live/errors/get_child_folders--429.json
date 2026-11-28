@@ -1,0 +1,16 @@
+{
+  "operation": "get_child_folders",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "params": {
+    "user_id": "user@example.test",
+    "source_folder": "Folder ID",
+    "folder_id": "AAMk-no-such-folder",
+    "limit": 5
+  },
+  "ok": false,
+  "error": "ApplicationThrottled: Too many requests. Retry after the Retry-After interval.",
+  "error_class": "429",
+  "synthetic": true,
+  "basis": "Graph documents this for throttled application requests; not produced live on the lab tenant."
+}

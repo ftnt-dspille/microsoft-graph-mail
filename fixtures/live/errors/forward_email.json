@@ -1,13 +1,13 @@
 {
   "operation": "forward_email",
   "connector": "microsoft-graph-mail-v2",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "params": {
     "from_recipients": "user@example.test",
     "to_recipients": "user@example.test",
-    "message_id": "AAMk-no-such-message",
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UoAAA=",
     "body": "x"
   },
   "ok": false,
-  "error": "ErrorInvalidIdMalformed: Id is malformed.  Connector :: microsoft-graph-mail-v2V3.0.0"
+  "error": "ErrorItemNotFound: The specified object was not found in the store., The process failed to get the correct properties.  Connector :: microsoft-graph-mail-v2V3.0.1"
 }

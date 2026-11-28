@@ -1,23 +1,23 @@
 {
   "operation": "get_attachment",
   "connector": "microsoft-graph-mail-v2",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "params": {
     "user_id": "user@example.test",
-    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1T9AAA=",
-    "attachment_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1T9AAABEgAQAI7SYqqko69Kii_kUflQOh4="
+    "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UqAAA=",
+    "attachment_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UqAAABEgAQAGA2W4PbnqtFocobECP_-AU="
   },
   "ok": true,
   "data": {
-    "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1T9AAABEgAQAI7SYqqko69Kii_kUflQOh4=",
+    "id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UqAAABEgAQAGA2W4PbnqtFocobECP_-AU=",
     "name": "Forwarded note.eml",
     "contentType": null,
     "size": 274,
     "@odata.type": "#microsoft.graph.itemAttachment",
     "sourceUrl": null,
     "providerType": null,
-    "cyops_file_path": "b224c89675ae44a1b3984fe0ce12696a_Forwarded note.eml",
-    "sha256": "b1c1fe513cd601977f6170b9b5f7311ba9d792a31d0212449fa1c69e3735dec3",
+    "cyops_file_path": "64950c34253a4d64964f02675e433072_Forwarded note.eml",
+    "sha256": "200df11ef2f5ed500e76eee8971d0eb2d90c0e36587ddca41bd76bfda139d06e",
     "attachment_type": "item",
     "saved": true,
     "note": "Attached item (message, event or contact) saved as an .eml file."

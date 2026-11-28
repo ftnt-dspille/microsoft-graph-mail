@@ -1,0 +1,19 @@
+{
+  "operation": "delete_messages_bulk",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "params": {
+    "user_list": [
+      {
+        "user_id": "user@example.test",
+        "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UoAAA="
+      }
+    ]
+  },
+  "ok": false,
+  "error": "InvalidAuthenticationToken: Access token is invalid.",
+  "error_class": "401",
+  "synthetic": true,
+  "basis": "Graph documents this for an expired or invalid token; the lab app's token is valid, so it is not produced live.",
+  "reported_in": "Error_List"
+}

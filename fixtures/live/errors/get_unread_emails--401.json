@@ -1,0 +1,19 @@
+{
+  "operation": "get_unread_emails",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "params": {
+    "user_id": "user@example.test",
+    "source": "Folder Path",
+    "folder_id": "Inbox",
+    "limit": 5,
+    "mark_as_read": false,
+    "parse_inline": false,
+    "save_email": false
+  },
+  "ok": false,
+  "error": "InvalidAuthenticationToken: Access token is invalid.",
+  "error_class": "401",
+  "synthetic": true,
+  "basis": "Graph documents this for an expired or invalid token; the lab app's token is valid, so it is not produced live."
+}

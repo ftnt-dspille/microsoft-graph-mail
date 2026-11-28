@@ -1,16 +1,16 @@
 {
   "operation": "delete_messages_bulk",
   "connector": "microsoft-graph-mail-v2",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "params": {
     "user_list": [
       {
         "user_id": "user@example.test",
-        "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1T3AAA="
+        "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UoAAA="
       },
       {
         "user_id": "user@example.test",
-        "message_id": "AAMkAGE4MzExMWQ2LTc1YTItNGY1MC04NTUwLWNmYmMwOTQwMDczZgBGAAAAAADveu9-2qBFTIqgj7cucIT-BwDo07cI9HF2S4MBSJCUsASbAAAAAAEMAADo07cI9HF2S4MBSJCUsASbAAACQxOkAAA="
+        "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UoAAA="
       }
     ]
   },
@@ -19,17 +19,18 @@
     "Message_Deleted_List": [
       {
         "user_id": "user@example.test",
-        "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1T3AAA=",
-        "msg_deleted": "Yes"
-      },
-      {
-        "user_id": "user@example.test",
-        "message_id": "AAMkAGE4MzExMWQ2LTc1YTItNGY1MC04NTUwLWNmYmMwOTQwMDczZgBGAAAAAADveu9-2qBFTIqgj7cucIT-BwDo07cI9HF2S4MBSJCUsASbAAAAAAEMAADo07cI9HF2S4MBSJCUsASbAAACQxOkAAA=",
+        "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UoAAA=",
         "msg_deleted": "Yes"
       }
     ],
-    "Error_List": [],
+    "Error_List": [
+      {
+        "user_id": "user@example.test",
+        "message_id": "AAMkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgBGAAAAAABndO6jy8pvSaBDvdVYoXFXBwAsFsVLc9KCTLu1eafuoabOAAAAAAEMAAAsFsVLc9KCTLu1eafuoabOAAACp1UoAAA=",
+        "error_msg": "ErrorItemNotFound: The specified object was not found in the store., The process failed to get the correct properties."
+      }
+    ],
     "Total_Requested": 2,
-    "Total_Users_Processed": 2
+    "Total_Users_Processed": 1
   }
 }

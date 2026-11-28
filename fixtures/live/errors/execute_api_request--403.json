@@ -1,0 +1,12 @@
+{
+  "operation": "execute_api_request",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "params": {
+    "endpoint": "/v1.0/users/user@example.test/calendars",
+    "method": "GET"
+  },
+  "ok": false,
+  "error": "ErrorAccessDenied: Access is denied. Check credentials and try again.  Connector :: microsoft-graph-mail-v2V3.0.1",
+  "error_class": "403"
+}

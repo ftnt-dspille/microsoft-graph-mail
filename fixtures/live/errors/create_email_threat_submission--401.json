@@ -1,0 +1,17 @@
+{
+  "operation": "create_email_threat_submission",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "params": {
+    "input": "Email Content Threat Submission",
+    "@odata.type": "#microsoft.graph.security.emailContentThreatSubmission",
+    "category": "Not Junk",
+    "recipientEmailAddress": "user@example.test",
+    "fileContent": "x"
+  },
+  "ok": false,
+  "error": "InvalidAuthenticationToken: Access token is invalid.",
+  "error_class": "401",
+  "synthetic": true,
+  "basis": "Graph documents this for an expired or invalid token; the lab app's token is valid, so it is not produced live."
+}

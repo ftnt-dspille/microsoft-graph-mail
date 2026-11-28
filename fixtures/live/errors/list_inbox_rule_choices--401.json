@@ -1,0 +1,13 @@
+{
+  "operation": "list_inbox_rule_choices",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "params": {
+    "user_id": "user@example.test"
+  },
+  "ok": false,
+  "error": "InvalidAuthenticationToken: Access token is invalid.",
+  "error_class": "401",
+  "synthetic": true,
+  "basis": "Graph documents this for an expired or invalid token; the lab app's token is valid, so it is not produced live."
+}

@@ -58,7 +58,7 @@ def _error_body(text):
     code, _, message = text.partition(": ")
     status = {"ErrorItemNotFound": 404, "ResourceNotFound": 404, "Request_ResourceNotFound": 404,
               "ErrorInvalidUser": 404, "ErrorMessageRuleNotFound": 404, "ErrorAccessDenied": 403,
-              "InvalidAuthenticationToken": 401, "Unauthorized": 401}.get(code, 400)
+              "InvalidAuthenticationToken": 401, "Unauthorized": 401, "ApplicationThrottled": 429}.get(code, 400)
     return status, {"error": {"code": code, "message": message}}
 
 
@@ -72,6 +72,35 @@ def test_error_mock_replays_through_the_connector(op, fake, config):
         pytest.skip(rec["no_graph_error"])
     if rec.get("reported_in") == "Error_List":
         # Per-item Graph errors are data: the call succeeds and the error sits in the result's Error_List.
+        STATE.force = _error_body(rec["error"])
+        ops = importlib.import_module("graph_mail.operations")
+        data = call(ops, config, op, rec["params"])
+        code = rec["error"].split(":", 1)[0]
+        assert any(code in e["error_msg"] for e in data["Error_List"]), data
+        return
+    status, body = _error_body(rec["error"])
+    STATE.force = (status, body)
+    ops = importlib.import_module("graph_mail.operations")
+    with pytest.raises(ConnectorError) as exc:
+        call(ops, config, op, rec["params"])
+    assert body["error"]["code"] in str(exc.value), str(exc.value)
+
+
+CLASS_MOCKS = sorted(p.name for p in ERRORS.glob("*--*.json"))
+
+
+@pytest.mark.parametrize("name", CLASS_MOCKS)
+def test_error_class_mock_replays_through_the_connector(name, fake, config):
+    """Error-class mocks (<op>--401, --403, --429) replay like the per-op error mocks: the Graph
+    error comes back as a ConnectorError, or in Error_List for per-item operations. A mock is
+    labelled 'synthetic' when the tenant does not produce that class; its replay still proves the
+    connector maps the class."""
+    import importlib
+    from connectors.core.connector import ConnectorError
+    rec = json.loads((ERRORS / name).read_text())
+    op = rec["operation"]
+    assert op in INFO_OPS and rec["ok"] is False, name
+    if rec.get("reported_in") == "Error_List":
         STATE.force = _error_body(rec["error"])
         ops = importlib.import_module("graph_mail.operations")
         data = call(ops, config, op, rec["params"])

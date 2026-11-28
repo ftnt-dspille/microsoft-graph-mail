@@ -1,0 +1,19 @@
+{
+  "operation": "get_unread_emails",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "params": {
+    "user_id": "user@example.test",
+    "source": "Folder Path",
+    "folder_id": "Inbox",
+    "limit": 5,
+    "mark_as_read": false,
+    "parse_inline": false,
+    "save_email": false
+  },
+  "ok": false,
+  "error": "ApplicationThrottled: Too many requests. Retry after the Retry-After interval.",
+  "error_class": "429",
+  "synthetic": true,
+  "basis": "Graph documents this for throttled application requests; not produced live on the lab tenant."
+}

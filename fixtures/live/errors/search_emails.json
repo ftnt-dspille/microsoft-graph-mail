@@ -1,7 +1,7 @@
 {
   "operation": "search_emails",
   "connector": "microsoft-graph-mail-v2",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "params": {
     "user_id": "user@example.test",
     "source": "Folder Path",
@@ -12,5 +12,5 @@
     "parse_inline": false
   },
   "ok": false,
-  "error": "ErrorInvalidUser: The requested user 'user@example.test' is invalid.  Connector :: microsoft-graph-mail-v2V3.0.0"
+  "error": "ErrorInvalidUser: The requested user 'user@example.test' is invalid.  Connector :: microsoft-graph-mail-v2V3.0.1"
 }

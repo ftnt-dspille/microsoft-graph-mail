@@ -71,5 +71,6 @@ def test_every_operation_is_called_by_an_offline_test():
 
 
 def test_every_error_mock_is_for_a_known_operation():
-    stray = sorted(p.stem for p in ERRORS.glob("*.json") if p.stem not in OPS)
+    # A file named <op>--<class> is an extra error class of that operation (e.g. execute_api_request--403).
+    stray = sorted(p.stem for p in ERRORS.glob("*.json") if p.stem.split("--")[0] not in OPS)
     assert not stray, "error mocks for unknown operations: " + ", ".join(stray)

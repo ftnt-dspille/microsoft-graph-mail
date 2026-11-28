@@ -1,0 +1,14 @@
+{
+  "operation": "delete_inbox_rule",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.1",
+  "params": {
+    "user_id": "user@example.test",
+    "rule_id": "AQAA-no-such-rule"
+  },
+  "ok": false,
+  "error": "ApplicationThrottled: Too many requests. Retry after the Retry-After interval.",
+  "error_class": "429",
+  "synthetic": true,
+  "basis": "Graph documents this for throttled application requests; not produced live on the lab tenant."
+}
