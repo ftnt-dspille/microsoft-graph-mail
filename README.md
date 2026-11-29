@@ -37,3 +37,15 @@ supported.
 9. Known limits. Sixteen operations ran live on version 1.5.0. Operations added in 3.0.x, such as bulk message
    deletion, have no live run on record. The purge branch that removes reported phishing mail needs the
    microsoft-graph-api-security connector, and its live run is not recorded.
+
+## Make targets
+
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 75). No tenant call.
+- `make seed INSTANCE=<alias> LIVE_ENV=<envrun file>`: writes `scratch/seed.json` (gitignored): the probe messages
+  (categories and copy, forward and reply, move, delete, bulk delete, the two triage messages), two attachment
+  probes, a forwarding rule and one alert. It refuses a mailbox on the protected list (`GRAPH_MAIL_PROTECTED_PREFIXES`,
+  default `bob`). Run it before every live run: the ops and branches consume the probes.
+- `make live INSTANCE=<alias> LIVE_ENV=<envrun file>`: runs `live.yaml` (reads, writes on the probes, expected
+  refusals and the playbook branches) through `pyfsr.connector_live`.
+- `make purge-partial INSTANCE=<alias> LIVE_ENV=<envrun file>`: the purge partial close-out, which deletes one probe
+  copy while the purge waits at its approval gate. The harness cannot express that step.

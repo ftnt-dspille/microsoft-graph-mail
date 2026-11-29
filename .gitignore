@@ -6,3 +6,4 @@ tests/.env
 .pytest_cache/
 .venv/
 .cache/
+scratch/

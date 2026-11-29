@@ -1,0 +1,202 @@
+# Live test for microsoft-graph-mail-v2, run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`). Mailboxes come from the envrun file
+# (M365_TEST_USER_UPN, M365_GRAPH_MAIL_SENDER); message, attachment, rule and alert ids
+# come from scratch/seed.json, written by `make seed`. Run `make seed` before every
+# `make live`: the ops and branches consume the probe messages.
+connector: microsoft-graph-mail-v2
+config: "M365 Lab"
+playbooks:
+  source: playbooks/playbooks.yaml
+  fsrpb_db: .cache/fsr_reference.db
+ops:
+  # Reads
+  - op: get_folders
+    params: {user_id: "${M365_TEST_USER_UPN}", limit: 20}
+  - op: get_child_folders
+    params: {user_id: "${M365_TEST_USER_UPN}", source_folder: "Folder Path", folder_id: Inbox, limit: 10}
+  - op: get_unread_emails
+    params: {user_id: "${M365_TEST_USER_UPN}", source: "Folder Path", folder_id: Inbox, limit: 10,
+             mark_as_read: false, parse_inline: false, save_email: false}
+  - op: search_emails
+    params: {user_id: "${M365_TEST_USER_UPN}", source: "Folder Path", folder_id: Inbox, search: "${seed:tag}",
+             limit: 10, mark_read: false, parse_inline: false}
+    retry_seconds: 120
+    note: "search index lags delivery"
+  - op: get_email_categories
+    params: {user_id: "${M365_TEST_USER_UPN}", message_id: "${seed:probe_a_id}"}
+  - op: get_email_templates
+    params: {}
+  - op: get_message
+    params: {user_id: "${M365_TEST_USER_UPN}", message_id: "${seed:file_message_id}"}
+  - op: list_attachments
+    params: {user_id: "${M365_TEST_USER_UPN}", message_id: "${seed:file_message_id}"}
+  - op: get_attachment
+    id: get_attachment_file
+    params: {user_id: "${M365_TEST_USER_UPN}", message_id: "${seed:file_message_id}", attachment_id: "${seed:file_attachment_id}"}
+  - op: list_attachments
+    id: list_attachments_item
+    params: {user_id: "${M365_TEST_USER_UPN}", message_id: "${seed:item_message_id}"}
+  - op: get_attachment
+    id: get_attachment_item
+    params: {user_id: "${M365_TEST_USER_UPN}", message_id: "${seed:item_message_id}", attachment_id: "${seed:item_attachment_id}"}
+  - op: list_inbox_rules
+    params: {user_id: "${M365_TEST_USER_UPN}"}
+  - op: list_inbox_rule_choices
+    params: {user_id: "${M365_TEST_USER_UPN}"}
+  - op: list_mailbox_users
+    params: {}
+  - op: list_mail_folder_paths
+    params: {user_id: "${M365_TEST_USER_UPN}"}
+  - op: execute_api_request
+    id: execute_api_request_message_rules
+    params: {endpoint: "/v1.0/users/${M365_TEST_USER_UPN}/mailFolders/inbox/messageRules", method: GET}
+  # Writes on the probe messages only (seeded by make seed)
+  - op: add_email_category
+    params: {user_id: "${M365_TEST_USER_UPN}", message_id: "${seed:probe_a_id}", category: "FS-GM-Live"}
+  - op: remove_email_category
+    params: {user_id: "${M365_TEST_USER_UPN}", message_id: "${seed:probe_a_id}", category: "FS-GM-Live"}
+  - op: copy_email
+    params: {user_id: "${M365_TEST_USER_UPN}", destination_folder: "Folder Path", folder_id: Archive, message_id: "${seed:probe_a_id}"}
+  - op: move_email
+    params: {user_id: "${M365_TEST_USER_UPN}", destination_folder: "Folder Path", folder_id: Archive, message_id: "${seed:probe_c_id}"}
+  - op: delete_email
+    params: {user_id: "${M365_TEST_USER_UPN}", source: "Folder Path", folder_id: Inbox, message_id: "${seed:probe_d_id}"}
+  - op: delete_messages_bulk
+    params:
+      user_list:
+        - {user_id: "${M365_TEST_USER_UPN}", message_id: "${seed:probe_g_id}"}
+        - {user_id: "${M365_TEST_USER_UPN}", message_id: "${seed:probe_g_id}"}
+    note: "the second entry names the same message, so its 404 lands in Error_List"
+  - op: forward_email
+    params: {from_recipients: "${M365_TEST_USER_UPN}", to_recipients: "${M365_GRAPH_MAIL_SENDER}", message_id: "${seed:probe_b_id}", body: "Forwarded for review (live)."}
+  - op: send_email_as_reply
+    params: {from_recipients: "${M365_TEST_USER_UPN}", message_id: "${seed:probe_b_id}", to: "${M365_GRAPH_MAIL_SENDER}", body: "Reply from the live test."}
+  - op: send_email
+    params: {from: "${M365_GRAPH_MAIL_SENDER}", body_type: "Rich Text", subject: "${seed:tag} send", body: "<p>Send probe.</p>",
+             to_recipients: "${M365_TEST_USER_UPN}", cc_recipients: "", bcc_recipients: "", iri_list: "", flag: "Not Flagged", importance: "Normal"}
+  - op: delete_inbox_rule
+    params: {user_id: "${M365_TEST_USER_UPN}", rule_id: "${seed:rule_id}"}
+    note: "the seeded forwarding rule; the forensics branches create their own"
+  # Expected refusals
+  - op: get_folders
+    id: get_folders_invalid_user
+    params: {user_id: "nobody.example.test@example.test", limit: 20}
+    expect: error
+    note: "404 or ErrorInvalidUser is an expected refusal"
+  - op: get_message
+    id: get_message_missing
+    params: {user_id: "${M365_TEST_USER_UPN}", message_id: "AAMkAGI2notARealMessageId="}
+    expect: error
+    note: "ErrorItemNotFound is an expected refusal"
+  - op: send_email
+    id: send_email_bad_recipient
+    params: {from: "${M365_GRAPH_MAIL_SENDER}", body_type: "Rich Text", subject: "${seed:tag} bad recipient", body: "<p>x</p>",
+             to_recipients: "not-an-address", cc_recipients: "", bcc_recipients: "", iri_list: "", flag: "Not Flagged", importance: "Normal"}
+    expect: error
+    note: "ErrorInvalidRecipients is an expected refusal"
+  - op: list_inbox_rules
+    id: list_inbox_rules_invalid_user
+    params: {user_id: "nobody.example.test@example.test"}
+    expect: error
+  - op: delete_inbox_rule
+    id: delete_inbox_rule_missing
+    params: {user_id: "${M365_TEST_USER_UPN}", rule_id: "AAMkAGI2notARule="}
+    expect: error
+    note: "ErrorMessageRuleNotFound is an expected refusal"
+  - op: execute_api_request
+    id: execute_api_request_not_found
+    params: {endpoint: "/v1.0/users/${M365_TEST_USER_UPN}/nonexistentResource", method: GET}
+    expect: error
+    note: "Request_ResourceNotFound is an expected refusal"
+branches:
+  - name: phish_suspicious
+    playbook: "Graph Mail - Phishing report triage"
+    collection: "SOC Use Cases - Microsoft Graph Mail v2"
+    env: {mailbox: "${M365_TEST_USER_UPN}", message_id: "${seed:suspicious_id}", reporter: "${M365_GRAPH_MAIL_SENDER}"}
+    expect_step: "Quarantine Message"
+    expect_outcome: quarantined
+    timeout: 300
+  - name: phish_clean
+    playbook: "Graph Mail - Phishing report triage"
+    collection: "SOC Use Cases - Microsoft Graph Mail v2"
+    env: {mailbox: "${M365_TEST_USER_UPN}", message_id: "${seed:clean_id}", reporter: "${M365_GRAPH_MAIL_SENDER}"}
+    expect_step: "Clear Message"
+    expect_outcome: cleared
+    timeout: 300
+  - name: notify
+    playbook: "Graph Mail - Notify owner (helper)"
+    collection: "SOC Use Cases - Microsoft Graph Mail v2"
+    env: {from_mailbox: "${M365_TEST_USER_UPN}", to_address: "${M365_GRAPH_MAIL_SENDER}", subject: "${seed:tag} notify", body: "<p>Notify-owner helper run.</p>"}
+    expect_step: "Send Notification"
+    expect_outcome: notified
+    timeout: 300
+  - name: forensics_present
+    playbook: "Graph Mail - Mailbox rule forensics"
+    collection: "SOC Use Cases - Microsoft Graph Mail v2"
+    before:
+      - {op: execute_api_request, id: forensics_present_seed_rule, params: {endpoint: "/v1.0/users/${M365_TEST_USER_UPN}/mailFolders/inbox/messageRules", method: POST, payload: {displayName: "${seed:tag} forensics forward", sequence: 91, isEnabled: true, conditions: {subjectContains: ["${seed:tag} forensics"]}, actions: {forwardTo: [{emailAddress: {address: "${M365_GRAPH_MAIL_SENDER}"}}]}}}}
+    env: {mailbox: "${M365_TEST_USER_UPN}", notify: "${M365_GRAPH_MAIL_SENDER}"}
+    expect_step: "Remove Forwarding Rules"
+    expect_outcome: rules_removed
+    timeout: 300
+  - name: forensics_clean
+    playbook: "Graph Mail - Mailbox rule forensics"
+    collection: "SOC Use Cases - Microsoft Graph Mail v2"
+    env: {mailbox: "${M365_TEST_USER_UPN}", notify: "${M365_GRAPH_MAIL_SENDER}"}
+    expect_step: "Log Clean Mailbox"
+    expect_outcome: clean
+    timeout: 300
+  - name: sweep
+    playbook: "Graph Mail - Suspicious sender sweep"
+    collection: "SOC Use Cases - Microsoft Graph Mail v2"
+    env: {sender: "${M365_GRAPH_MAIL_SENDER}", mailboxes: "${M365_TEST_USER_UPN}", notify: "${M365_GRAPH_MAIL_SENDER}"}
+    expect_step: "Notify Caller"
+    expect_outcome: swept
+    timeout: 300
+  - name: sender_one
+    playbook: "Graph Mail - Sender sweep (one mailbox)"
+    collection: "SOC Use Cases - Microsoft Graph Mail v2"
+    env: {mailbox: "${M365_TEST_USER_UPN}", sender: "${M365_GRAPH_MAIL_SENDER}"}
+    expect_step: "Export Count"
+    expect_outcome: counted
+    timeout: 300
+  - name: purge_approve
+    playbook: "Purge Reported Phishing Mail"
+    collection: "SOC Use Cases - Microsoft Graph Mail v2"
+    before:
+      - {op: send_email, id: purge_approve_copy_1, params: &approve_copy {from: "${M365_GRAPH_MAIL_SENDER}", body_type: "Rich Text", subject: "${seed:tag} approve", body: "<p>Purge probe.</p>", to_recipients: "${M365_TEST_USER_UPN}", cc_recipients: "", bcc_recipients: "", iri_list: "", flag: "Not Flagged", importance: "Normal"}}
+      - {op: send_email, id: purge_approve_copy_2, params: *approve_copy}
+      - {op: get_folders, id: purge_approve_settle, params: {user_id: "${M365_TEST_USER_UPN}", limit: 1}, delay_seconds: 90}
+    env: {approver: "${M365_GRAPH_MAIL_SENDER}", phishing_subject: "${seed:tag} approve", user_list: "${M365_TEST_USER_UPN}, nobody.example.test@example.test", alert_id: "${seed:alert_id}"}
+    answers: {"Approve purge of '${seed:tag} approve' mail?": approve}
+    expect_step: "Close Out Purged"
+    expect_outcome: purged
+    timeout: 420
+    note: "the second mailbox does not exist, so the per-mailbox search error path runs in the same purge"
+  - name: purge_reject
+    playbook: "Purge Reported Phishing Mail"
+    collection: "SOC Use Cases - Microsoft Graph Mail v2"
+    before:
+      - {op: send_email, id: purge_reject_copy, params: {from: "${M365_GRAPH_MAIL_SENDER}", body_type: "Rich Text", subject: "${seed:tag} reject", body: "<p>Purge probe.</p>", to_recipients: "${M365_TEST_USER_UPN}", cc_recipients: "", bcc_recipients: "", iri_list: "", flag: "Not Flagged", importance: "Normal"}}
+      - {op: get_folders, id: purge_reject_settle, params: {user_id: "${M365_TEST_USER_UPN}", limit: 1}, delay_seconds: 90}
+    env: {approver: "${M365_GRAPH_MAIL_SENDER}", phishing_subject: "${seed:tag} reject", user_list: "${M365_TEST_USER_UPN}", alert_id: "${seed:alert_id}"}
+    answers: {"Approve purge of '${seed:tag} reject' mail?": reject}
+    expect_step: "Reject Comment"
+    expect_outcome: rejected
+    timeout: 420
+  - name: purge_no_match
+    playbook: "Purge Reported Phishing Mail"
+    collection: "SOC Use Cases - Microsoft Graph Mail v2"
+    env: {approver: "${M365_GRAPH_MAIL_SENDER}", phishing_subject: "${seed:tag} nothing-matches", user_list: "${M365_TEST_USER_UPN}", alert_id: "${seed:alert_id}"}
+    expect_step: "No Mail Found"
+    expect_outcome: no_match
+    timeout: 420
+not_live_testable:
+  - item: "purge partial close-out (approval gate paused while one probe copy is deleted, then approved)"
+    reason: "a mid-run delete between the gate and the approval is not expressible in live.yaml; run make purge-partial (tools/live_purge_partial.py)"
+  - item: "create_email_threat_submission"
+    reason: "files a real threat report with Microsoft for the probe message; tools/capture_graph_mail.py ran it once by hand and the record keeps that call"
+  - item: "get_attachment with a reference attachment"
+    reason: "Graph refuses reference attachments on the lab tenant (UnableToDeserializePostBody); tests/test_new_ops.py covers the offline path"
+  - item: "401 and 403 from a token without the scope, under a second configuration"
+    reason: "needs a configuration with a wrong client secret or without MailboxSettings; not part of the lab configuration on this box"
