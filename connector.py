@@ -1,11 +1,3 @@
-"""
-Copyright start
-Copyright (C) 2008 - 2025 FortinetInc.
-All rights reserved.
-FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
-Copyright end
-"""
-
 from connectors.core.connector import Connector, get_logger, ConnectorError
 from pydantic import ValidationError
 from .microsoft_api_auth import _check_health

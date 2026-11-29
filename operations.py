@@ -1,11 +1,3 @@
-"""
-Copyright start
-Copyright (C) 2008 - 2025 FortinetInc.
-All rights reserved.
-FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
-Copyright end
-"""
-
 import base64
 import hashlib
 import json

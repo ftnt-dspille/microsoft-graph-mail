@@ -1,11 +1,3 @@
-"""
-Copyright start
-Copyright (C) 2008 - 2025 FortinetInc.
-All rights reserved.
-FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
-Copyright end
-"""
-
 # Graph's well-known mail folders, by mailFolder.wellKnownName (the form the Graph URL accepts).
 # A folder path may start with one of these names or with the Outlook display name of the same
 # folder; both are matched case-insensitively. The well-known name is checked first, so a

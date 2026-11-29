@@ -1,11 +1,3 @@
-"""
-Copyright start
-Copyright (C) 2008 - 2025 FortinetInc.
-All rights reserved.
-FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
-Copyright end
-"""
-
 from base64 import b64encode, b64decode
 from configparser import RawConfigParser
 from datetime import datetime
