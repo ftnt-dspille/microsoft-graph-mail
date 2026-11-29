@@ -1,4 +1,4 @@
-# Microsoft Graph Mail use-case playbooks (lab).
+# Microsoft Graph Mail use-case playbooks.
 #
 # Build with `python3 playbooks/build.py`; do not hand-edit playbooks.json.
 #
@@ -8,13 +8,13 @@
 # operation's real output shape (tests/test_playbooks.py validates each against
 # typed/models.py).
 #
-# Runs against the connector configuration "M365 Lab". The branches here use only
-# the operation paths that work on the stock 1.4.0 connector (explicit Folder Path
-# values, explicit subject and body). See release_notes.md for the 1.5.0 fixes.
+# Runs against the connector configuration "M365 Lab". Pinned to microsoft-graph-mail-v2
+# 3.0.1 and microsoft-graph-api-security-v2 4.0.1 (the compiler stamps the version from
+# the warmed catalog). See release_notes.md for the connector changes.
 #
 # connectors: microsoft-graph-mail-v2
 
-collection: SOC Use Cases - Microsoft Graph Mail v2 (lab)
+collection: SOC Use Cases - Microsoft Graph Mail v2
 description: >-
   Use-case playbooks for the Microsoft Graph Mail connector on a Microsoft 365
   tenant: triage of a user-reported phishing message (quarantine and tag, or clear
