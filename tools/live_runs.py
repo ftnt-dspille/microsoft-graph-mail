@@ -31,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_NAME = "M365 Lab"
-VERSION = "3.0.2"
+VERSION = json.loads((ROOT / "info.json").read_text())["version"]  # the connector's own version, not a copy
 ALERT_CONNECTOR = "microsoft-graph-api-security-v2"
 ALERT_VERSION = "4.0.1"
 CONNECTOR = "microsoft-graph-mail-v2"

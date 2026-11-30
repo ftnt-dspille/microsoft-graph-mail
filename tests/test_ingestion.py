@@ -4,6 +4,7 @@ FortiSOAR provides (picklist, toJSON, arrow) are small fakes."""
 import ast
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 
 import jinja2
@@ -22,6 +23,7 @@ LABEL = "Microsoft Graph Mail v2"
 INIT = f">> {LABEL} > Init Macros"
 FETCH = f"> {LABEL} > Fetch"
 INGEST = f"{LABEL} > Ingest"
+ATTACH = f"{LABEL} > Attach EML"
 
 
 def _param_names(params):
@@ -48,6 +50,10 @@ class _FakeArrow:
 
     def format(self, _fmt):
         return "BACKFILL"
+
+    def get(self, value):
+        """arrow.get(iso): the create-branch check compares two ISO timestamps."""
+        return datetime.fromisoformat(value)
 
 
 def _env():
@@ -111,6 +117,35 @@ def _ctx_item(item):
     return {"vars": {"item": item}}
 
 
+def _reachable_without_edge(pb, start="Start", removed=frozenset()):
+    """Step names reachable from ``start`` when the (from, to) edges in ``removed`` do not exist."""
+    by_name = {s["name"]: s for s in pb["steps"]}
+    seen, todo = set(), [start]
+    while todo:
+        name = todo.pop()
+        if name in seen or name not in by_name:
+            continue
+        seen.add(name)
+        step = by_name[name]
+        targets = [step.get("next")] + [c.get("next") for c in step.get("conditions", []) or []]
+        for target in targets:
+            if target and (name, target) not in removed:
+                todo.append(target)
+    return seen
+
+
+def _predecessors(pb, target):
+    """Every (step, branch) that points at ``target``."""
+    found = []
+    for step in pb["steps"]:
+        if step.get("next") == target:
+            found.append((step["name"], "next"))
+        for cond in step.get("conditions", []) or []:
+            if cond.get("next") == target:
+                found.append((step["name"], cond.get("display")))
+    return found
+
+
 def _reachable(pb, skip=None):
     """Step names reachable from Start, following next, condition next and target-less branches."""
     by_name = {s["name"]: s for s in pb["steps"]}
@@ -135,8 +170,8 @@ def test_collection_name_derives_from_info_version(doc):
     assert doc["collection"] == f"Sample - {LABEL} Ingestion - {VERSION}"
 
 
-def test_three_playbooks_in_chain_order(doc):
-    assert [p["name"] for p in doc["playbooks"]] == [INIT, FETCH, INGEST]
+def test_playbooks_in_chain_order_with_the_attach_child_last(doc):
+    assert [p["name"] for p in doc["playbooks"]] == [INIT, FETCH, INGEST, ATTACH]
 
 
 def test_discovery_tags(doc):
@@ -314,11 +349,13 @@ def test_create_only_state_and_status_are_set(doc):
     assert "AlertStatus" in fields["status"] and "Open" in fields["status"]
 
 
-def test_watermark_moves_only_after_create_record(doc):
+def test_watermark_moves_only_after_create_record_and_attach(doc):
     ingest = _pb(doc, INGEST)
-    assert _step(ingest, "Create Record")["next"] == "Update Last Pull Time"
+    assert _step(ingest, "Create Record")["next"] == "Attach EML"
+    assert _step(ingest, "Attach EML")["next"] == "Update Last Pull Time"
     assert _step(ingest, "Update Last Pull Time")["operation"] == "updatemacro"
     assert "Update Last Pull Time" not in _reachable(ingest, skip="Create Record")
+    assert "Update Last Pull Time" not in _reachable(ingest, skip="Attach EML")
 
 
 def test_name_is_the_subject_truncated_with_a_default(doc):
@@ -386,3 +423,126 @@ def test_sample_record_renders_and_validates(doc):
 def test_watermark_is_scoped_to_this_fetch_playbook(doc):
     conf = _step(_pb(doc, FETCH), "Configuration")["vars"]
     assert conf["MicrosoftGraphMailv2MacroName"].startswith("MicrosoftGraphMailv2LastPullTime_")
+
+
+# --- Attach EML: create only, after Create Record ----------------------------------------------
+
+def _attach_pb(doc):
+    return _pb(doc, ATTACH)
+
+
+def _attach_step(doc):
+    return _step(_pb(doc, INGEST), "Attach EML")
+
+
+def test_attach_is_a_child_run_per_item_after_create_record(doc):
+    step = _attach_step(doc)
+    assert step["type"] == "workflow_reference" and step["target"] == ATTACH
+    assert step["for_each"]["item"] == "{{ vars.incident_source_data }}"
+    assert _predecessors(_pb(doc, INGEST), "Attach EML") == [("Create Record", "next")]
+
+
+def test_attach_passes_the_keys_the_child_declares(doc):
+    step = _attach_step(doc)
+    passed = {"source_id", "message_id", "mailbox", "run_started"}
+    assert passed <= set(step) and set(_attach_pb(doc)["parameters"]) == passed
+    assert step["source_id"] == _source_id_expr(doc)
+    assert step["message_id"] == "{{ vars.item.id }}"
+    assert step["mailbox"] == "{{ vars.mailbox }}" and step["run_started"] == "{{ vars.run_started }}"
+
+
+def test_run_started_is_captured_before_the_upsert_and_is_one_second_early(doc):
+    conf = _step(_pb(doc, INGEST), "Configuration")["vars"]
+    assert conf["run_started"] == "{{ arrow.utcnow().shift(seconds=-1).isoformat() }}"
+    names = [s["name"] for s in _pb(doc, INGEST)["steps"]]
+    assert names.index("Configuration") < names.index("Create Record")
+
+
+def test_ingest_itself_never_attaches_or_reads_the_eml(doc):
+    # Only the child touches the .eml and the link; Ingest's own steps carry no attachment write.
+    for step in _pb(doc, INGEST)["steps"]:
+        assert step.get("operation") != "get_message_eml", step["name"]
+        assert step["type"] != "update_record", step["name"]
+        assert "link" not in step and "attachments" not in step.get("fields", {}), step["name"]
+    assert _fields(doc)["__fieldsToUpdate"] == _step(_pb(doc, INGEST), "Create Record")["fields"]["__fieldsToUpdate"]
+
+
+def test_get_eml_is_reachable_only_through_the_new_alert_branch(doc):
+    child = _attach_pb(doc)
+    new_edge = ("Is New Alert", "Get EML")
+    assert {"Get EML", "EML Ready", "Link EML"} <= _reachable_without_edge(child)
+    assert {"Get EML", "EML Ready", "Link EML"} & _reachable_without_edge(child, removed={new_edge}) == set()
+    assert _predecessors(child, "Get EML") == [("Is New Alert", "New Alert")]
+
+
+def test_link_is_reachable_only_after_an_eml_was_fetched(doc):
+    child = _attach_pb(doc)
+    assert _predecessors(child, "Link EML") == [("EML Ready", "Attach")]
+    assert _predecessors(child, "EML Ready") == [("Get EML", "next")]
+
+
+def test_the_update_branch_reaches_only_the_terminal_step(doc):
+    child = _attach_pb(doc)
+    decision = _step(child, "Is New Alert")
+    default = next(c for c in decision["conditions"] if c.get("default"))
+    assert default["display"] == "Update or missing" and default["next"] == "Attach Done"
+    assert _step(child, "Attach Done").get("next") is None
+    assert not _step(child, "Attach Done").get("conditions")
+    # Nothing loops back into the attach branch from the update path.
+    assert _predecessors(child, "Get EML") == [("Is New Alert", "New Alert")]
+
+
+def test_attach_is_fail_soft_and_reads_the_item_inputs(doc):
+    steps = {s["name"]: s for s in _attach_pb(doc)["steps"]}
+    assert steps["Find Alert"]["ignore_errors"] is True
+    assert steps["Get EML"]["ignore_errors"] is True
+    assert steps["Link EML"]["ignore_errors"] is True
+    assert steps["Get EML"]["operation"] == "get_message_eml"
+    assert steps["Get EML"]["params"] == {"user_id": "{{ vars.input.params.mailbox }}",
+                                          "message_id": "{{ vars.input.params.message_id }}"}
+    assert steps["Find Alert"]["filters"][0]["field"] == "sourceId"
+    assert steps["Find Alert"]["filters"][0]["value"] == "{{ vars.input.params.source_id }}"
+
+
+def test_link_appends_the_attachment_to_the_found_alert(doc):
+    link = _step(_attach_pb(doc), "Link EML")
+    assert link["type"] == "update_record" and link["module"] == "alerts"
+    assert link["record"] == "{{ vars.steps.Find_Alert[0]['@id'] }}"
+    assert set(link["link"]) == {"attachments"}
+    assert "fields" not in link and "resource" not in link
+
+
+def test_created_decision_compares_createdate_with_the_run_start(doc):
+    expr = next(c for c in _step(_attach_pb(doc), "Is New Alert")["conditions"]
+                if c["display"] == "New Alert")["when"]
+    started = "2026-11-30T10:00:00+00:00"
+
+    def decide(found, createdate=None):
+        records = [{"createDate": createdate}] if found else []
+        return _render(expr, vars={"input": {"params": {"run_started": started}},
+                                   "steps": {"Find_Alert": records}})
+
+    assert decide(True, "2026-11-30T10:00:05+00:00") == "True"    # created by this run
+    assert decide(True, started) == "True"                          # at the boundary
+    assert decide(True, "2026-11-29T23:00:00+00:00") == "False"     # created earlier: an update
+    assert decide(False) == "False"                                  # no alert found
+    assert _render(expr, vars={"input": {"params": {"run_started": started}}, "steps": {}}) == "False"
+
+
+def test_eml_ready_and_link_id_read_the_fetched_attachment(doc):
+    eml_ready = next(c for c in _step(_attach_pb(doc), "EML Ready")["conditions"] if c["display"] == "Attach")
+    ctx = {"steps": {"Get_EML": {"data": {"@id": "/api/3/attachments/abc123"}}}}
+    assert _render(eml_ready["when"], vars=ctx) == "True"
+    assert _render(eml_ready["when"], vars={"steps": {"Get_EML": {"data": {}}}}) == "False"
+    attachment = _step(_attach_pb(doc), "Link EML")["link"]["attachments"][0]
+    assert _render(attachment, vars=ctx) == "abc123"
+
+
+def test_attach_child_is_discoverable_and_pinned(doc, compiled):
+    child = _attach_pb(doc)
+    assert CONNECTOR in child["tags"] and "dataingestion" in child["tags"]
+    coll = next(c for c in compiled["data"] if c["name"] == doc["collection"])
+    assert ATTACH in [wf["name"] for wf in coll["workflows"]]
+    eml = [st for wf in coll["workflows"] for st in wf["steps"]
+           if (st.get("arguments") or {}).get("operation") == "get_message_eml"]
+    assert eml and all(st["arguments"]["version"] == VERSION for st in eml)

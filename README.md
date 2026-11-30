@@ -50,8 +50,7 @@ reported-phishing mailbox folder becomes FortiSOAR alerts, one per message:
 - each message is upserted as an alert keyed on `sourceId`: `<mailbox>:<internetMessageId>`, with the mailbox
   lower-cased, so one message forwarded to two mailboxes keeps two alerts. When `internetMessageId` is empty the key is
   `<mailbox>:<Graph message id>` (the Jinja in Create Record does the fallback). Re-reading a message updates its alert
-  in place. Alerts written by 3.0.3 carry the bare key and are not matched: the first pull after the upgrade creates
-  one more alert per message, and the older alerts should be closed or deleted by hand;
+  in place (see Migration below);
 - the name is the subject (`Untitled message` when empty, at most 250 characters); severity is Medium; state and
   status are set on create only, so triage is kept;
 - the description lists the sender, the received time, `isRead`, the attachment count and names, and a body preview,
@@ -60,17 +59,23 @@ reported-phishing mailbox folder becomes FortiSOAR alerts, one per message:
   run reads 7 days back; the lag is 60 seconds; the schedule is created disabled.
 
 Known gaps (see `release_notes.md`): the `lastModifiedDateTime` window is not yet live-verified (check C3 of
-`make ingestion` is its proof). Attachments are not written to the alert: Fetch runs with `download_attachments` off,
-so no attachment bytes reach the connector's temp folder. The message's `.eml` is available from the connector
-(`get_message_eml`), but the collection does not attach it.
+`make ingestion` is its proof). The `.eml` attach below is not yet live-verified either. Fetch runs with
+`download_attachments` off, so no attachment bytes reach the connector's temp folder.
 
-Attach step (documented, not in the collection). The framework's ingestion template has no attachment step. To attach
-the `.eml` to each alert, add a for_each after Create Record over `vars.incident_source_data`: run `get_message_eml`
-(user_id `vars.mailbox`, message_id the item's `id`), which returns the attachment IRI as `@id`, then an `update_record`
-on alerts with `link: {attachments: [<last segment of @id>]}`, the same primitive the FortiEDR v2 use cases use (`link`
-appends; a plain write would replace the attachments). Two points are open: the alert's record id comes from the upsert
-result, which the collection does not read yet, and a re-read would attach the `.eml` again, so the step needs a guard
-(for example, attach only on the alert's first create). Neither is live-verified.
+Attach EML (create only; NOT YET LIVE-VERIFIED on a box). After Create Record, the Attach EML step runs the child
+playbook `Microsoft Graph Mail v2 > Attach EML` once per message. The child finds the alert by `sourceId` and compares
+its `createDate` with `run_started` (captured in Configuration before the upsert, one second early). Only an alert this
+run created gets `get_message_eml`, and the stored `.eml` is linked to the alert with `update_record` `link:
+{attachments: [...]}`, which appends. An updated alert is never re-attached, and the update branch stops at the
+child's terminal step. Both connector steps are fail-soft, so an attach error does not stop the upsert or the watermark.
+Not yet verified on a box: the `createDate` comparison, the find_record list the child reads, and the link. The live
+check still to add is: a new alert gets one `.eml`, and a re-pull of the same message adds none. `tools/live_ingestion.py`
+has no attach check yet.
+
+Migration from 3.0.3. Alerts created by 3.0.3 carry the bare `internetMessageId` as `sourceId`. 3.0.4 keys on
+`<mailbox>:<internetMessageId>`, so the first pull after the upgrade does not match them and creates one more alert per
+message. That new alert is a create, so it gets the `.eml`. Close or delete the older 3.0.3 alerts by hand; the
+collection does not do it.
 
 The collection is generated: `playbooks/ingestion_spec.py` builds it from `fsr_playbooks.ingestion_template` in the
 framework repo, replacing the template's REST stand-in with Search Emails. Regenerate with the framework's interpreter,

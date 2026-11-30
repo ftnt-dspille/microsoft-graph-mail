@@ -30,7 +30,7 @@
             "reporter"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796060648,
+          "lastModifyDate": 1796061710,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/89cd4a2b-e1b2-5ab4-a576-3eb1e842c08c",
@@ -510,7 +510,7 @@
             "body"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796060648,
+          "lastModifyDate": 1796061710,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/21b995ba-a6fa-5c2c-b65f-ec2ba1da1f70",
@@ -674,7 +674,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796060648,
+          "lastModifyDate": 1796061710,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/1c1002b1-5156-56ee-adda-edeca4ed6505",
@@ -1034,7 +1034,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796060648,
+          "lastModifyDate": 1796061710,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/ca8701be-a99c-5111-b20c-a5baaee49c02",
@@ -1252,7 +1252,7 @@
             "sender"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796060648,
+          "lastModifyDate": 1796061710,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/e778d09a-d984-5fac-a3a4-827b71646a71",
@@ -1448,7 +1448,7 @@
             "alert_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796060648,
+          "lastModifyDate": 1796061710,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/54431862-900f-5e89-aec4-a4d6248f93ce",
@@ -2170,7 +2170,7 @@
             "phishing_subject"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796060648,
+          "lastModifyDate": 1796061710,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/b7ccabc6-a834-5b41-b0b6-58de774110d8",
@@ -2391,7 +2391,7 @@
             "overrideIfNoMatch"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796060649,
+          "lastModifyDate": 1796061711,
           "collection": "/api/3/workflow_collections/367695ab-98a9-5443-8e6c-e790343ec991",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/e0b296fd-6b71-53af-bcf0-ba3fd532b41a",
@@ -2612,7 +2612,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796060649,
+          "lastModifyDate": 1796061711,
           "collection": "/api/3/workflow_collections/367695ab-98a9-5443-8e6c-e790343ec991",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/8383924b-56b4-5d3c-b2d5-0920b3564220",
@@ -2998,7 +2998,7 @@
             {
               "@type": "WorkflowGroup",
               "name": "Note: Fetch",
-              "description": "Search Emails on the configured mailbox (vars.mailbox) and folder (vars.folder, Inbox by default), lastModifiedDateTime at or after the watermark, up to Maximum Records Per Run. mark_read and parse_inline are off, so the message stays unread and no inline images are parsed. download_attachments is off: each message's attachments come back as metadata only, and nothing is written to the connector's temp folder. The connector returns the messages as a plain list (Graph's value array, unwrapped). Create Record upserts on sourceId, '<mailbox>:<internetMessageId>' (the Graph id after the mailbox when internetMessageId is empty); status and state are create-only, so triage in FortiSOAR is never reset. NOT YET LIVE-VERIFIED: the lastModifiedDateTime window (a read-state change should move a message into the window and refresh its alert). The live run (make ingestion, check C3) will prove it. The .eml attachment is not wired in this collection; see the attach step in ingestion_spec.py and release_notes.md.",
+              "description": "Search Emails on the configured mailbox (vars.mailbox) and folder (vars.folder, Inbox by default), lastModifiedDateTime at or after the watermark, up to Maximum Records Per Run. mark_read and parse_inline are off, so the message stays unread and no inline images are parsed. download_attachments is off: each message's attachments come back as metadata only, and nothing is written to the connector's temp folder. The connector returns the messages as a plain list (Graph's value array, unwrapped). Create Record upserts on sourceId, '<mailbox>:<internetMessageId>' (the Graph id after the mailbox when internetMessageId is empty); status and state are create-only, so triage in FortiSOAR is never reset. NOT YET LIVE-VERIFIED: the lastModifiedDateTime window (a read-state change should move a message into the window and refresh its alert). The live run (make ingestion, check C3) will prove it. The Attach EML step attaches the .eml to a NEW alert only (create only, NOT YET LIVE-VERIFIED); see ingestion_spec.py and the README.",
               "type": "note",
               "isCollapsed": false,
               "hasTriggerStep": false,
@@ -3072,7 +3072,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796060649,
+          "lastModifyDate": 1796061711,
           "collection": "/api/3/workflow_collections/367695ab-98a9-5443-8e6c-e790343ec991",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/b13c3569-cb61-590c-9669-fbc00bc10ad9",
@@ -3185,7 +3185,8 @@
               "arguments": {
                 "incident_source_data": "{{ vars.steps.Fetch_Records.data }}",
                 "MicrosoftGraphMailv2MacroName": "{{ vars.steps.Fetch_Records.MicrosoftGraphMailv2MacroName }}",
-                "mailbox": "{{ vars.steps.Fetch_Records.mailbox }}"
+                "mailbox": "{{ vars.steps.Fetch_Records.mailbox }}",
+                "run_started": "{{ arrow.utcnow().shift(seconds=-1).isoformat() }}"
               },
               "status": null,
               "top": "510",
@@ -3228,6 +3229,34 @@
             },
             {
               "@type": "WorkflowStep",
+              "name": "Attach EML",
+              "description": null,
+              "arguments": {
+                "apply_async": false,
+                "pass_parent_env": false,
+                "pass_input_record": false,
+                "arguments": {
+                  "source_id": "{{ ((vars.mailbox | default('', true) | string | trim | lower) ~ ':' ~ (vars.item.internetMessageId | default('', true) | string | trim or vars.item.id | string)) }}",
+                  "message_id": "{{ vars.item.id }}",
+                  "mailbox": "{{ vars.mailbox }}",
+                  "run_started": "{{ vars.run_started }}"
+                },
+                "workflowReference": "/api/3/workflows/75216709-73d2-5ea0-834e-ae8247036b8f",
+                "for_each": {
+                  "item": "{{ vars.incident_source_data }}",
+                  "parallel": false,
+                  "condition": ""
+                }
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
+              "group": null,
+              "uuid": "ed379244-fbe7-5d53-b60e-f941bdcd4bb4"
+            },
+            {
+              "@type": "WorkflowStep",
               "name": "Update Last Pull Time",
               "description": null,
               "arguments": {
@@ -3245,7 +3274,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "770",
+              "top": "900",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -3305,13 +3334,23 @@
             },
             {
               "@type": "WorkflowRoute",
-              "name": "Create Record -> Update Last Pull Time",
-              "targetStep": "/api/3/workflow_steps/492d20f6-4e90-52f2-9e8c-f32dc6761d44",
+              "name": "Create Record -> Attach EML",
+              "targetStep": "/api/3/workflow_steps/ed379244-fbe7-5d53-b60e-f941bdcd4bb4",
               "sourceStep": "/api/3/workflow_steps/d3abe451-4e19-55bb-b350-bb168acfdb4e",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "2a7a3981-5e4b-5a46-9737-81a3b30276f8"
+              "uuid": "7237d335-6057-5535-8d4a-c21a6ecdd8cd"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Attach EML -> Update Last Pull Time",
+              "targetStep": "/api/3/workflow_steps/492d20f6-4e90-52f2-9e8c-f32dc6761d44",
+              "sourceStep": "/api/3/workflow_steps/ed379244-fbe7-5d53-b60e-f941bdcd4bb4",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c43ff903-5bd1-513b-94f5-845349a588ca"
             }
           ],
           "groups": [
@@ -3368,6 +3407,23 @@
             },
             {
               "@type": "WorkflowGroup",
+              "name": "Note: Attach EML",
+              "description": "Once per message, after Create Record. The child attaches the .eml only when this run created the alert (see ATTACH_DESCRIPTION in ingestion_spec.py). Fail-soft inside the child.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "876",
+              "left": "880",
+              "height": "138",
+              "width": "440",
+              "uuid": "d8c54027-5b61-5662-ab55-9f1b1368ca84",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
               "name": "Note: Update Last Pull Time",
               "description": "Advance the watermark LAST, only after the records are written.",
               "type": "note",
@@ -3376,7 +3432,7 @@
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "876",
+              "top": "1034",
               "left": "880",
               "height": "94",
               "width": "440",
@@ -3388,6 +3444,400 @@
           "playbookOrigin": null,
           "isEditable": true,
           "uuid": "55a5be53-ac88-5288-8654-c507acb85ad9",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Microsoft Graph Mail v2 > Attach EML",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [
+            "microsoft-graph-mail-v2",
+            "dataingestion",
+            "attach"
+          ],
+          "description": "Child of the ingestion Ingest playbook, run once per message after Create Record. Attaches the message's .eml to its alert only when this run created the alert (createDate at or after run_started). An updated alert is left alone.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "source_id",
+            "message_id",
+            "mailbox",
+            "run_started"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796061711,
+          "collection": "/api/3/workflow_collections/367695ab-98a9-5443-8e6c-e790343ec991",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/aa3d7da4-d491-504c-a4f9-42b7ec3e1fdf",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "title": "Microsoft Graph Mail v2 > Attach EML",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "e8faa7f7-585c-5fc5-99da-4c5f124d3089",
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "aa3d7da4-d491-504c-a4f9-42b7ec3e1fdf"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Find Alert",
+              "description": null,
+              "arguments": {
+                "module": "alerts?$limit=1",
+                "ignore_errors": true,
+                "query": {
+                  "sort": [],
+                  "limit": 1,
+                  "logic": "AND",
+                  "filters": [
+                    {
+                      "type": "primitive",
+                      "field": "sourceId",
+                      "value": "{{ vars.input.params.source_id }}",
+                      "operator": "eq",
+                      "_operator": "eq"
+                    }
+                  ]
+                },
+                "checkboxFields": false
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/b593663d-7d13-40ce-a3a3-96dece928770",
+              "group": null,
+              "uuid": "5703b641-0643-5c23-ba77-6a1be19e2343"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is New Alert",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "New Alert",
+                    "condition": "{{ (vars.steps.Find_Alert | default([], true) | length) > 0 and (arrow.get(vars.steps.Find_Alert[0].createDate) >= arrow.get(vars.input.params.run_started)) }}",
+                    "step_iri": "/api/3/workflow_steps/5dad4d3a-6c05-5986-beb4-4cb3f6d72a91",
+                    "step_name": "Get EML"
+                  },
+                  {
+                    "option": "Update or missing",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/77db7cd5-63ea-5f01-a20b-cbe874dc8a77",
+                    "step_name": "Attach Done"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "314fc0d6-9f9c-5b28-b77f-2df678f8698e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get EML",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-mail-v2",
+                "operation": "get_message_eml",
+                "config": "",
+                "ignore_errors": true,
+                "params": {
+                  "user_id": "{{ vars.input.params.mailbox }}",
+                  "message_id": "{{ vars.input.params.message_id }}"
+                },
+                "version": "3.0.4",
+                "name": "Microsoft Graph Mail v2",
+                "operationTitle": "Get Message as EML",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "5dad4d3a-6c05-5986-beb4-4cb3f6d72a91"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "EML Ready",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Attach",
+                    "condition": "{{ (vars.steps.Get_EML.data['@id'] | default('', true) | string) | length > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/56a601ea-e583-51ba-90de-88df08173eab",
+                    "step_name": "Link EML"
+                  },
+                  {
+                    "option": "No EML",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/77db7cd5-63ea-5f01-a20b-cbe874dc8a77",
+                    "step_name": "Attach Done"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "5e25087e-60f9-5be7-b435-6b79067c5371"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Link EML",
+              "description": null,
+              "arguments": {
+                "ignore_errors": true,
+                "resource": {
+                  "__link": {
+                    "attachments": [
+                      "{{ vars.steps.Get_EML.data['@id'].split('/') | last }}"
+                    ]
+                  }
+                },
+                "collectionType": "/api/3/alerts",
+                "collection": "{{ vars.steps.Find_Alert[0]['@id'] }}"
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/b593663d-7d13-40ce-a3a3-96dece928722",
+              "group": null,
+              "uuid": "56a601ea-e583-51ba-90de-88df08173eab"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Attach Done",
+              "description": null,
+              "arguments": {
+                "attach_state": "finished"
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "77db7cd5-63ea-5f01-a20b-cbe874dc8a77"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Find Alert",
+              "targetStep": "/api/3/workflow_steps/5703b641-0643-5c23-ba77-6a1be19e2343",
+              "sourceStep": "/api/3/workflow_steps/aa3d7da4-d491-504c-a4f9-42b7ec3e1fdf",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3844e6ec-b8f7-52b7-89b8-998d0df4b779"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Find Alert -> Is New Alert",
+              "targetStep": "/api/3/workflow_steps/314fc0d6-9f9c-5b28-b77f-2df678f8698e",
+              "sourceStep": "/api/3/workflow_steps/5703b641-0643-5c23-ba77-6a1be19e2343",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6aa442bb-3e94-5b36-b647-4ebab253bdb8"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Is New Alert -> Get EML",
+              "targetStep": "/api/3/workflow_steps/5dad4d3a-6c05-5986-beb4-4cb3f6d72a91",
+              "sourceStep": "/api/3/workflow_steps/314fc0d6-9f9c-5b28-b77f-2df678f8698e",
+              "label": "New Alert",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d019bf5d-92a8-5ab5-996f-053470a2fa40"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Is New Alert -> Attach Done",
+              "targetStep": "/api/3/workflow_steps/77db7cd5-63ea-5f01-a20b-cbe874dc8a77",
+              "sourceStep": "/api/3/workflow_steps/314fc0d6-9f9c-5b28-b77f-2df678f8698e",
+              "label": "Update or missing",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "df10e2c1-fac4-5a6c-bb76-4363a9a45646"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get EML -> EML Ready",
+              "targetStep": "/api/3/workflow_steps/5e25087e-60f9-5be7-b435-6b79067c5371",
+              "sourceStep": "/api/3/workflow_steps/5dad4d3a-6c05-5986-beb4-4cb3f6d72a91",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c13b8ccd-cbd3-5757-a1fc-74fcd570c507"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "EML Ready -> Link EML",
+              "targetStep": "/api/3/workflow_steps/56a601ea-e583-51ba-90de-88df08173eab",
+              "sourceStep": "/api/3/workflow_steps/5e25087e-60f9-5be7-b435-6b79067c5371",
+              "label": "Attach",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "78f355ad-e551-556a-aaa4-ee477593bbe6"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "EML Ready -> Attach Done",
+              "targetStep": "/api/3/workflow_steps/77db7cd5-63ea-5f01-a20b-cbe874dc8a77",
+              "sourceStep": "/api/3/workflow_steps/5e25087e-60f9-5be7-b435-6b79067c5371",
+              "label": "No EML",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "351b1890-e69d-55d6-83cb-2930ccfc5108"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Link EML -> Attach Done",
+              "targetStep": "/api/3/workflow_steps/77db7cd5-63ea-5f01-a20b-cbe874dc8a77",
+              "sourceStep": "/api/3/workflow_steps/56a601ea-e583-51ba-90de-88df08173eab",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "974a6a18-5f37-5135-a9b5-ce6718565c8c"
+            }
+          ],
+          "groups": [
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Find Alert",
+              "description": "The alert this message was upserted to, by sourceId. The list is empty if the upsert did not land; that stops the attach and nothing else.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "250",
+              "left": "540",
+              "height": "116",
+              "width": "440",
+              "uuid": "2af5a9c6-68c9-54a1-9b64-e355176663cc",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Is New Alert",
+              "description": "Created by this run, not updated: createDate at or after run_started. The only branch that attaches.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "386",
+              "left": "540",
+              "height": "94",
+              "width": "440",
+              "uuid": "1daa66c5-61d8-5901-a841-754472c317a7",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Get EML",
+              "description": "The message as an .eml, stored in the FortiSOAR file store (create branch only).",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "510",
+              "left": "540",
+              "height": "94",
+              "width": "440",
+              "uuid": "0b7a4e42-6ac0-566b-89a9-b9d4d63f7ea8",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Link EML",
+              "description": "`link:` APPENDS the attachment (the FortiEDR v2 evidence pattern); a plain fields write would replace the attachments the record already carries.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "770",
+              "left": "880",
+              "height": "116",
+              "width": "440",
+              "uuid": "f70a6674-e79d-50d2-8186-e55c265f2229",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Attach Done",
+              "description": "Terminal step both branches converge on. Reads no step output: Link EML runs on one branch only, so a read here would be branch-dependent.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "906",
+              "left": "880",
+              "height": "116",
+              "width": "440",
+              "uuid": "5e91e0db-17fe-56c0-af3e-93446b726b48",
+              "recordTags": []
+            }
+          ],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "75216709-73d2-5ea0-834e-ae8247036b8f",
           "owners": [],
           "isPrivate": false
         }
