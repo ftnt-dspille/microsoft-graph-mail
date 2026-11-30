@@ -86,6 +86,7 @@ class State:
         self.users = [{"id": "AAMk-user-alicia", "userPrincipalName": USER, "displayName": "Alicia"},
                       {"id": "AAMk-user-admin", "userPrincipalName": SENDER, "displayName": "Admin"}]
         self.force = None  # (status, body) returned by the next request, then cleared
+        self.tokens = [TOKEN]  # bearer tokens the fake accepts (a refresh mints another)
         self.messages["m-4"] = _message("m-4", "Quarterly invoice attached", "<p>See attachments.</p>",
                                         WELL_KNOWN["inbox"])
         self.messages["m-4"]["hasAttachments"] = True
@@ -159,7 +160,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(status, {"error": {"code": code, "message": message}})
 
     def _auth_ok(self):
-        return self.headers.get("Authorization") == "Bearer " + TOKEN
+        return self.headers.get("Authorization") in {"Bearer " + t for t in STATE.tokens}
 
     def _body(self):
         n = int(self.headers.get("Content-Length") or 0)

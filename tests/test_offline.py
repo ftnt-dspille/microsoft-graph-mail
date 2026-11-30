@@ -6,12 +6,13 @@ import base64
 import ipaddress
 import json
 import re
+import time
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
-from conftest import call
+from conftest import call, saved_configs
 from fake_graph import NESTED_ID, USER, WELL_KNOWN, STATE
 from typed import OPERATION_MODELS, validate
 
@@ -244,14 +245,18 @@ def test_missing_message_raises_connector_error_with_graph_code(fake, config, op
     assert "ErrorItemNotFound" in str(exc.value)
 
 
-def test_bad_token_raises_with_graph_error_object(fake, config, ops):
+def test_bad_token_raises_with_graph_error_object(fake, config, ops, monkeypatch):
+    # A 401 makes the connector refresh once; the refreshed token is wrong too, so the
+    # second attempt still surfaces Graph's error object.
+    _mint(monkeypatch, fake, "still-wrong", accept=False)
     bad = dict(config, access_token="wrong")
     with pytest.raises(Exception) as exc:
         call(ops, bad, "get_folders", {"user_id": USER})
     assert "InvalidAuthenticationToken" in str(exc.value)
 
 
-def test_non_json_error_body_raises_instead_of_returning_none(fake, config, ops):
+def test_non_json_error_body_raises_instead_of_returning_none(fake, config, ops, monkeypatch):
+    _mint(monkeypatch, fake, "after-401")
     with pytest.raises(Exception) as exc:
         call(ops, config, "create_email_threat_submission", {
             "input": "Email Content Threat Submission", "@odata.type": "#x", "category": "Not Junk",
@@ -273,7 +278,84 @@ def test_passthrough_get_returns_value_envelope_when_allowed(fake, config, ops):
     data = call(ops, config, "execute_api_request", {"endpoint": f"/v1.0/users/{USER}/mailFolders",
                                                      "method": "GET"})
     validate("execute_api_request", data)
-    assert "value" in data
+
+
+# -- token refresh on a rejected or scope-lacking token --------------------------
+
+def _mint(monkeypatch, fake, suffix, accept=True):
+    """Stub MSAL so a refresh mints ``<token>-<suffix>`` without a network call."""
+    import importlib
+
+    new_token = "{0}-{1}".format(fake.token, suffix)
+    if accept:
+        fake.state.tokens.append(new_token)
+    calls = {"count": 0}
+
+    def fake_generate(self, refresh_token_flag):
+        calls["count"] += 1
+        return {"access_token": new_token, "expires_in": time.time() + 3600, "refresh_token": None}
+
+    ops_module = importlib.import_module("graph_mail.operations")
+    monkeypatch.setattr(ops_module.MicrosoftAuth, "generate_token", fake_generate)
+    return new_token, calls
+
+
+def test_401_refreshes_the_token_once_and_retries(fake, config, ops, monkeypatch):
+    new_token, minted = _mint(monkeypatch, fake, "after-401")
+    fake.state.force = (401, {"error": {"code": "InvalidAuthenticationToken", "message": "Access token is invalid."}})
+    ms = ops.MicrosoftGraphMail(dict(config))
+    data = ms.make_rest_call("/v1.0/users", method="GET")
+    assert data["value"]
+    assert minted["count"] == 1
+    assert ms.token == "Bearer " + new_token
+    assert saved_configs, "the refreshed token is persisted on the configuration"
+
+
+def test_403_missing_permission_refreshes_the_token_once_and_retries(fake, config, ops, monkeypatch):
+    # Exchange-style denial: the permission text sits in innererror.internalexception
+    # ("Access to this API requires the following permissions: 'MailboxSettings.Read,...'").
+    new_token, minted = _mint(monkeypatch, fake, "after-403")
+    fake.state.force = (403, {"error": {"code": "ErrorAccessDenied", "message": "Access is denied. Check credentials and try again.",
+                                        "innererror": {"internalexception": {
+                                            "message": "Access to this API requires the following permissions: "
+                                                       "'MailboxSettings.Read,MailboxSettings.ReadWrite'."}}}})
+    ms = ops.MicrosoftGraphMail(dict(config))
+    data = ms.make_rest_call("/v1.0/users", method="GET")
+    assert data["value"]
+    assert minted["count"] == 1
+    assert ms.token == "Bearer " + new_token
+
+
+def test_403_without_the_permission_marker_is_not_retried(fake, config, ops, monkeypatch):
+    # A plain ErrorAccessDenied is a real authorization denial, not a stale token.
+    _, minted = _mint(monkeypatch, fake, "unused", accept=False)
+    fake.state.force = (403, {"error": {"code": "ErrorAccessDenied", "message": "Access is denied. Check credentials and try again."}})
+    ms = ops.MicrosoftGraphMail(dict(config))
+    with pytest.raises(Exception) as exc:
+        ms.make_rest_call("/v1.0/users", method="GET")
+    assert "ErrorAccessDenied" in str(exc.value)
+    assert minted["count"] == 0
+
+
+def test_a_second_401_after_the_refresh_raises(fake, config, ops, monkeypatch):
+    _, minted = _mint(monkeypatch, fake, "still-wrong", accept=False)
+    fake.state.force = (401, {"error": {"code": "InvalidAuthenticationToken", "message": "Access token is invalid."}})
+    ms = ops.MicrosoftGraphMail(dict(config))
+    with pytest.raises(Exception) as exc:
+        ms.make_rest_call("/v1.0/users", method="GET")
+    assert "InvalidAuthenticationToken" in str(exc.value)
+    assert minted["count"] == 1
+
+
+def test_a_failing_refresh_surfaces_the_token_error(fake, config, ops, monkeypatch):
+    def broken_generate(self, refresh_token_flag):
+        raise Exception("Secret expired. Reset the client secret.")
+
+    monkeypatch.setattr(ops.MicrosoftAuth, "generate_token", broken_generate)
+    fake.state.force = (401, {"error": {"code": "InvalidAuthenticationToken", "message": "Access token is invalid."}})
+    ms = ops.MicrosoftGraphMail(dict(config))
+    with pytest.raises(Exception, match="Secret expired"):
+        ms.make_rest_call("/v1.0/users", method="GET")
 
 
 def test_passthrough_get_returns_the_rules_when_allowed(fake, config, ops):

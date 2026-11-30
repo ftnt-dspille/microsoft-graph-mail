@@ -69,6 +69,26 @@ sys.modules["graph_mail"] = pkg
 from fake_graph import FakeGraph  # noqa: E402  (import after the stubs)
 
 
+@pytest.fixture(autouse=True)
+def offline_refresh_never_mints_a_real_token(request, monkeypatch, fake):
+    """The 401 / missing-permission 403 retry must never reach MSAL in offline tests: a
+    refresh mints a token the fake rejects, so a genuinely rejected token still surfaces
+    Graph's error on the second attempt. A test that wants the refreshed token accepted
+    re-stubs ``MicrosoftAuth.generate_token`` itself (see ``_mint`` in test_offline.py).
+    test_microsoft_api_auth tests the real generate_token and is left alone."""
+    if request.function.__module__ == "test_microsoft_api_auth":
+        yield
+        return
+    import graph_mail.microsoft_api_auth as auth_module
+
+    def _offline_generate(self, refresh_token_flag):
+        return {"access_token": fake.token + "-offline-refresh", "expires_in": time.time() + 3600,
+                "refresh_token": None}
+
+    monkeypatch.setattr(auth_module.MicrosoftAuth, "generate_token", _offline_generate)
+    yield
+
+
 @pytest.fixture
 def fake():
     with FakeGraph() as server:

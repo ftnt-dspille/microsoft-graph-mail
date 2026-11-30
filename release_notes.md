@@ -1,3 +1,7 @@
+## 3.0.5
+
+- A 401, or a 403 whose body says the token lacks a permission ("Access to this API requires the following permissions: '...'"), refreshes the access token once and retries once - a token minted before a consent change lacks the new permission until it expires. A 403 without that marker (a real authorization denial) is not retried.
+
 ## 3.0.4
 
 - Search Emails has a Download Attachments parameter, on by default, so existing playbooks behave as before. Off returns each message's attachments as metadata (id, name, contentType, size and Graph's other attachment fields, without the bytes) and writes nothing to the temp folder. Inline images are still embedded in the body when Parse Inline Images is on. The ingestion Fetch runs with it off.

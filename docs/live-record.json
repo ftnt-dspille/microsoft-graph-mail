@@ -1,67 +1,67 @@
 {
   "connector": "microsoft-graph-mail-v2",
-  "version": "3.0.2",
-  "ops_total": 38,
+  "version": "3.0.5",
+  "ops_total": 39,
   "ops": [
     {
       "op": "get_folders",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:1"
     },
     {
       "op": "get_child_folders",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:2"
     },
     {
       "op": "get_unread_emails",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:3"
     },
     {
       "op": "search_emails",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": "search index lags delivery",
       "ref": "op:4"
     },
     {
       "op": "get_email_categories",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:5"
     },
     {
       "op": "get_email_templates",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:6"
     },
     {
       "op": "get_message",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:7"
     },
     {
       "op": "list_attachments",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:8"
     },
     {
       "op": "get_attachment",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:9",
@@ -69,7 +69,7 @@
     },
     {
       "op": "list_attachments",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:10",
@@ -77,7 +77,7 @@
     },
     {
       "op": "get_attachment",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:11",
@@ -85,35 +85,35 @@
     },
     {
       "op": "list_inbox_rules",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:12"
     },
     {
       "op": "list_inbox_rule_choices",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:13"
     },
     {
       "op": "list_mailbox_users",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:14"
     },
     {
       "op": "list_mail_folder_paths",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:15"
     },
     {
       "op": "execute_api_request",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:16",
@@ -121,175 +121,197 @@
     },
     {
       "op": "add_email_category",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:17"
     },
     {
       "op": "remove_email_category",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:18"
     },
     {
       "op": "copy_email",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:19"
     },
     {
       "op": "move_email",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
-      "ref": "op:20"
+      "ref": "op:1"
     },
     {
       "op": "delete_email",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
-      "ref": "op:21"
+      "ref": "op:2"
     },
     {
       "op": "delete_messages_bulk",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": "the second entry names the same message, so its 404 lands in Error_List",
       "ref": "op:22"
     },
     {
       "op": "forward_email",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:23"
     },
     {
       "op": "send_email_as_reply",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:24"
     },
     {
       "op": "send_email",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
       "ref": "op:25"
     },
     {
       "op": "delete_inbox_rule",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": "the seeded forwarding rule; the forensics branches create their own",
-      "ref": "op:26"
+      "ref": "op:3"
     },
     {
       "op": "get_folders",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "expected-error",
       "note": "404 or ErrorInvalidUser is an expected refusal",
-      "ref": "op:27",
-      "id": "get_folders_invalid_user"
+      "ref": "op:4",
+      "id": "get_folders_invalid_user",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: ErrorInvalidUser: The requested user '<name>' is invalid. Connector :: microsoft-graph-mail-v2V3.0.5"
     },
     {
       "op": "get_message",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "expected-error",
-      "note": "ErrorItemNotFound is an expected refusal",
-      "ref": "op:28",
-      "id": "get_message_missing"
+      "note": "a malformed id is refused with ErrorInvalidIdMalformed",
+      "ref": "op:5",
+      "id": "get_message_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: ErrorInvalidIdMalformed: Id is malformed. Connector :: microsoft-graph-mail-v2V3.0.5"
     },
     {
       "op": "send_email",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "expected-error",
       "note": "ErrorInvalidRecipients is an expected refusal",
-      "ref": "op:29",
-      "id": "send_email_bad_recipient"
+      "ref": "op:6",
+      "id": "send_email_bad_recipient",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: ErrorInvalidRecipients: At least one recipient is not valid., Recipient 'not-an-address' is not resolved. All recipients must be resolved before a message can be submitted. Connector :: micr..."
     },
     {
       "op": "list_inbox_rules",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "expected-error",
       "note": null,
-      "ref": "op:30",
-      "id": "list_inbox_rules_invalid_user"
+      "ref": "op:7",
+      "id": "list_inbox_rules_invalid_user",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: ErrorInvalidUser: The requested user '<name>' is invalid. Connector :: microsoft-graph-mail-v2V3.0.5"
     },
     {
       "op": "delete_inbox_rule",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "expected-error",
       "note": "ErrorMessageRuleNotFound is an expected refusal",
-      "ref": "op:31",
-      "id": "delete_inbox_rule_missing"
+      "ref": "op:8",
+      "id": "delete_inbox_rule_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: ErrorMessageRuleNotFound: The specified object was not found in the store. Connector :: microsoft-graph-mail-v2V3.0.5"
     },
     {
       "op": "execute_api_request",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "expected-error",
       "note": "Request_ResourceNotFound is an expected refusal",
-      "ref": "op:32",
-      "id": "execute_api_request_not_found"
+      "ref": "op:9",
+      "id": "execute_api_request_not_found",
+      "error_match": "typed",
+      "error": "HTTP 400 Request_ResourceNotFound APIError: : Resource 'nonexistentResource' does not exist or one of its queried reference-property objects are not present. Connector :: microsoft-graph-mail-v2V3.0.5"
+    },
+    {
+      "op": "get_folders",
+      "version": "3.0.5",
+      "status": "expected-error",
+      "note": "non-default configuration with a wrong client secret: the token request is refused before any Graph call",
+      "ref": "op:33",
+      "id": "get_folders_bad_secret",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: {'error': 'invalid_client', 'error_description': \"AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret..."
     },
     {
       "op": "execute_api_request",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
-      "ref": "op:33",
+      "ref": "op:34",
       "id": "forensics_present_seed_rule"
     },
     {
       "op": "send_email",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
-      "ref": "op:34",
+      "ref": "op:35",
       "id": "purge_approve_copy_1"
     },
     {
       "op": "send_email",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
-      "ref": "op:35",
+      "ref": "op:36",
       "id": "purge_approve_copy_2"
     },
     {
       "op": "get_folders",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
-      "ref": "op:36",
+      "ref": "op:37",
       "id": "purge_approve_settle"
     },
     {
       "op": "send_email",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
-      "ref": "op:37",
+      "ref": "op:38",
       "id": "purge_reject_copy"
     },
     {
       "op": "get_folders",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "ok",
       "note": null,
-      "ref": "op:38",
+      "ref": "op:39",
       "id": "purge_reject_settle"
     }
   ],
   "branches": [
     {
       "branch": "phish_suspicious",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "finished",
       "expected_outcome": "quarantined",
       "result": "live",
@@ -297,7 +319,7 @@
     },
     {
       "branch": "phish_clean",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "finished",
       "expected_outcome": "cleared",
       "result": "live",
@@ -305,7 +327,7 @@
     },
     {
       "branch": "notify",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "finished",
       "expected_outcome": "notified",
       "result": "live",
@@ -313,7 +335,7 @@
     },
     {
       "branch": "forensics_present",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "finished",
       "expected_outcome": "rules_removed",
       "result": "live",
@@ -321,7 +343,7 @@
     },
     {
       "branch": "forensics_clean",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "finished",
       "expected_outcome": "clean",
       "result": "live",
@@ -329,7 +351,7 @@
     },
     {
       "branch": "sweep",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "finished",
       "expected_outcome": "swept",
       "result": "live",
@@ -337,7 +359,7 @@
     },
     {
       "branch": "sender_one",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "finished",
       "expected_outcome": "counted",
       "result": "live",
@@ -345,23 +367,29 @@
     },
     {
       "branch": "purge_approve",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "finished",
       "expected_outcome": "purged",
       "result": "live",
-      "ref": "run:8"
+      "ref": "run:8",
+      "answered": [
+        "Approve purge of 'FS-GM-LIVE 20261130-210314 approve' mail?"
+      ]
     },
     {
       "branch": "purge_reject",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "finished",
       "expected_outcome": "rejected",
       "result": "live",
-      "ref": "run:9"
+      "ref": "run:9",
+      "answered": [
+        "Approve purge of 'FS-GM-LIVE 20261130-210314 reject' mail?"
+      ]
     },
     {
       "branch": "purge_no_match",
-      "version": "3.0.2",
+      "version": "3.0.5",
       "status": "finished",
       "expected_outcome": "no_match",
       "result": "live",
@@ -382,8 +410,8 @@
       "reason": "Graph refuses reference attachments on the lab tenant (UnableToDeserializePostBody); tests/test_new_ops.py covers the offline path"
     },
     {
-      "item": "401 and 403 from a token without the scope, under a second configuration",
-      "reason": "needs a configuration with a wrong client secret or without MailboxSettings; not part of the lab configuration on this box"
+      "item": "403 from a token without the scope, under a second configuration",
+      "reason": "the retry on a 401 or a missing-permission 403 is proven offline (tests/test_offline.py: the refreshed token is accepted and the call succeeds; a markerless 403 is not retried). A live 403 needs a cached token minted before a consent change, which cannot be produced on demand; the bad-secret configuration covers the live 401"
     }
   ]
 }

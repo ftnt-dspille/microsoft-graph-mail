@@ -17,6 +17,27 @@ from connectors.environment import expand
 
 logger = get_logger('microsoft-graph-mail-v2')
 
+# Marker strings a 403 body carries when the cached token predates a consent change: the app
+# holds the permission but the token was minted without it. Exchange names the role directly;
+# Exchange-style denials hide it in innererror.internalexception ("Access to this API requires
+# the following permissions: 'MailboxSettings.Read,...'"). A 403 without any marker is a real
+# authorization denial and is not retried.
+_MISSING_SCOPE_MARKERS = (
+    'required scopes are missing',
+    'does not contain valid permissions',
+    'required roles are missing',
+    'missing application roles',
+    'requires the following permissions',
+)
+
+
+def _names_missing_scopes(response):
+    """True for a 403 whose body says the token lacks a permission the call needs."""
+    if response.status_code != 403:
+        return False
+    text = (response.text or '').lower()
+    return any(marker in text for marker in _MISSING_SCOPE_MARKERS)
+
 
 class MicrosoftGraphMail(object):
     def __init__(self, config):
@@ -26,56 +47,69 @@ class MicrosoftGraphMail(object):
         self.verify_ssl = config.get('verify_ssl')
         self.ms_auth = MicrosoftAuth(config)
         self.connector_info = config.pop('connector_info', '')
+        self.config = config
         self.token = self.ms_auth.validate_token(config, self.connector_info)
 
-    def make_rest_call(self, endpoint, params=None, json=None, payload=None, method='POST'):
-        headers = {'Authorization': self.token, 'Content-Type': 'application/json'}
-        service_url = f'{self.server_url}{endpoint}'
-        logger.debug('Request URL {}'.format(service_url))
-        try:
-            from connectors.debug_utils.curl_script import make_curl
-            make_curl(method, endpoint, headers=headers, params=params, data=payload, verify_ssl=self.verify_ssl)
-        except Exception as err:
-            logger.error(f"Error in curl utils: {str(err)}")
+    def _refresh_token(self):
+        """Mint a fresh access token and persist it on the configuration."""
+        self.config['expires_in'] = 0
+        self.token = self.ms_auth.validate_token(self.config, self.connector_info)
 
-        try:
-            response = requests.request(method, service_url, data=payload, headers=headers, json=json, params=params,
-                                        verify=self.verify_ssl)
+    def make_rest_call(self, endpoint, params=None, json=None, payload=None, method='POST'):
+        for attempt in (1, 2):
+            headers = {'Authorization': self.token, 'Content-Type': 'application/json'}
+            service_url = f'{self.server_url}{endpoint}'
+            logger.debug('Request URL {}'.format(service_url))
+            try:
+                from connectors.debug_utils.curl_script import make_curl
+                make_curl(method, endpoint, headers=headers, params=params, data=payload, verify_ssl=self.verify_ssl)
+            except Exception as err:
+                logger.error(f"Error in curl utils: {str(err)}")
+
+            try:
+                response = requests.request(method, service_url, data=payload, headers=headers, json=json, params=params,
+                                            verify=self.verify_ssl)
+            except requests.exceptions.SSLError:
+                logger.error('An SSL error occurred')
+                raise ConnectorError('An SSL error occurred')
+            except requests.exceptions.ConnectionError:
+                logger.error('A connection error occurred')
+                raise ConnectorError('A connection error occurred')
+            except requests.exceptions.Timeout:
+                logger.error('The request timed out')
+                raise ConnectorError('The request timed out')
+            except requests.exceptions.RequestException:
+                logger.error('There was an error while handling the request')
+                raise ConnectorError('There was an error while handling the request')
+
             if response.ok:
                 content_type = response.headers.get('Content-Type') or ''
                 if response.text != "" and 'application/json' in content_type:
-                    return response.json()
+                    try:
+                        return response.json()
+                    except ValueError as err:
+                        logger.error('{0}'.format(err))
+                        raise ConnectorError('{0}'.format(err))
                 else:
                     return response.content
+            if attempt == 1 and (response.status_code == 401 or _names_missing_scopes(response)):
+                logger.info('Graph answered %s; refreshing the access token once', response.status_code)
+                self._refresh_token()
+                continue
+            # Every failure raises. A non-JSON body (a gateway page, a bare 401) or a
+            # JSON body without an 'error' object used to fall through and return None
+            # or raise a JSON decode error, which hid the Graph status from the playbook.
+            try:
+                err_resp = response.json() if response.text else {}
+            except ValueError:
+                err_resp = {}
+            error = err_resp.get('error') if isinstance(err_resp, dict) else None
+            if isinstance(error, dict):
+                error_msg = "{}: {}".format(error.get('code'), error.get('message'))
             else:
-                # Every failure raises. A non-JSON body (a gateway page, a bare 401) or a
-                # JSON body without an 'error' object used to fall through and return None
-                # or raise a JSON decode error, which hid the Graph status from the playbook.
-                try:
-                    err_resp = response.json() if response.text else {}
-                except ValueError:
-                    err_resp = {}
-                error = err_resp.get('error') if isinstance(err_resp, dict) else None
-                if isinstance(error, dict):
-                    error_msg = "{}: {}".format(error.get('code'), error.get('message'))
-                else:
-                    error_msg = '{0}: {1}'.format(response.status_code, response.reason or response.text[:300])
-                raise ConnectorError(error_msg)
-        except requests.exceptions.SSLError:
-            logger.error('An SSL error occurred')
-            raise ConnectorError('An SSL error occurred')
-        except requests.exceptions.ConnectionError:
-            logger.error('A connection error occurred')
-            raise ConnectorError('A connection error occurred')
-        except requests.exceptions.Timeout:
-            logger.error('The request timed out')
-            raise ConnectorError('The request timed out')
-        except requests.exceptions.RequestException:
-            logger.error('There was an error while handling the request')
-            raise ConnectorError('There was an error while handling the request')
-        except Exception as e:
-            logger.error('{0}'.format(e))
-            raise ConnectorError('{0}'.format(e))
+                error_msg = '{0}: {1}'.format(response.status_code, response.reason or response.text[:300])
+            raise ConnectorError(error_msg)
+        raise ConnectorError('There was an error while handling the request')
 
     def get_folder_details(self, user_id, folder_id):
         try:

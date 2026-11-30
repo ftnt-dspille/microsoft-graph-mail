@@ -82,32 +82,45 @@ ops:
     id: get_folders_invalid_user
     params: {user_id: "nobody.example.test@example.test", limit: 20}
     expect: error
+    expect_error: {status: 400, contains: "ErrorInvalidUser"}
     note: "404 or ErrorInvalidUser is an expected refusal"
   - op: get_message
     id: get_message_missing
     params: {user_id: "${M365_TEST_USER_UPN}", message_id: "AAMkAGI2notARealMessageId="}
     expect: error
-    note: "ErrorItemNotFound is an expected refusal"
+    expect_error: {status: 400, contains: "ErrorInvalidIdMalformed"}
+    note: "a malformed id is refused with ErrorInvalidIdMalformed"
   - op: send_email
     id: send_email_bad_recipient
     params: {from: "${M365_GRAPH_MAIL_SENDER}", body_type: "Rich Text", subject: "${seed:tag} bad recipient", body: "<p>x</p>",
              to_recipients: "not-an-address", cc_recipients: "", bcc_recipients: "", iri_list: "", flag: "Not Flagged", importance: "Normal"}
     expect: error
+    expect_error: {status: 400, contains: "ErrorInvalidRecipients"}
     note: "ErrorInvalidRecipients is an expected refusal"
   - op: list_inbox_rules
     id: list_inbox_rules_invalid_user
     params: {user_id: "nobody.example.test@example.test"}
     expect: error
+    expect_error: {status: 400, contains: "ErrorInvalidUser"}
   - op: delete_inbox_rule
     id: delete_inbox_rule_missing
     params: {user_id: "${M365_TEST_USER_UPN}", rule_id: "AAMkAGI2notARule="}
     expect: error
+    expect_error: {status: 400, contains: "ErrorMessageRuleNotFound"}
     note: "ErrorMessageRuleNotFound is an expected refusal"
   - op: execute_api_request
     id: execute_api_request_not_found
     params: {endpoint: "/v1.0/users/${M365_TEST_USER_UPN}/nonexistentResource", method: GET}
     expect: error
+    expect_error: {status: 400, contains: "Request_ResourceNotFound"}
     note: "Request_ResourceNotFound is an expected refusal"
+  - op: get_folders
+    id: get_folders_bad_secret
+    config: "Microsoft Graph Mail v2 Bad Secret (lab)"
+    params: {user_id: "${M365_TEST_USER_UPN}", limit: 1}
+    expect: error
+    expect_error: {status: 400, contains: "AADSTS7000215"}
+    note: "non-default configuration with a wrong client secret: the token request is refused before any Graph call"
 branches:
   - name: phish_suspicious
     playbook: "Graph Mail - Phishing report triage"
@@ -198,5 +211,5 @@ not_live_testable:
     reason: "files a real threat report with Microsoft for the probe message; tools/capture_graph_mail.py ran it once by hand and the record keeps that call"
   - item: "get_attachment with a reference attachment"
     reason: "Graph refuses reference attachments on the lab tenant (UnableToDeserializePostBody); tests/test_new_ops.py covers the offline path"
-  - item: "401 and 403 from a token without the scope, under a second configuration"
-    reason: "needs a configuration with a wrong client secret or without MailboxSettings; not part of the lab configuration on this box"
+  - item: "403 from a token without the scope, under a second configuration"
+    reason: "the retry on a 401 or a missing-permission 403 is proven offline (tests/test_offline.py: the refreshed token is accepted and the call succeeds; a markerless 403 is not retried). A live 403 needs a cached token minted before a consent change, which cannot be produced on demand; the bad-secret configuration covers the live 401"
