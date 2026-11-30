@@ -1,67 +1,67 @@
 {
   "connector": "microsoft-graph-mail-v2",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "ops_total": 38,
   "ops": [
     {
       "op": "get_folders",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:1"
     },
     {
       "op": "get_child_folders",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:2"
     },
     {
       "op": "get_unread_emails",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:3"
     },
     {
       "op": "search_emails",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": "search index lags delivery",
       "ref": "op:4"
     },
     {
       "op": "get_email_categories",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:5"
     },
     {
       "op": "get_email_templates",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:6"
     },
     {
       "op": "get_message",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:7"
     },
     {
       "op": "list_attachments",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:8"
     },
     {
       "op": "get_attachment",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:9",
@@ -69,7 +69,7 @@
     },
     {
       "op": "list_attachments",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:10",
@@ -77,7 +77,7 @@
     },
     {
       "op": "get_attachment",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:11",
@@ -85,35 +85,35 @@
     },
     {
       "op": "list_inbox_rules",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:12"
     },
     {
       "op": "list_inbox_rule_choices",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:13"
     },
     {
       "op": "list_mailbox_users",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:14"
     },
     {
       "op": "list_mail_folder_paths",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:15"
     },
     {
       "op": "execute_api_request",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:16",
@@ -121,77 +121,77 @@
     },
     {
       "op": "add_email_category",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:17"
     },
     {
       "op": "remove_email_category",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:18"
     },
     {
       "op": "copy_email",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:19"
     },
     {
       "op": "move_email",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:20"
     },
     {
       "op": "delete_email",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:21"
     },
     {
       "op": "delete_messages_bulk",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": "the second entry names the same message, so its 404 lands in Error_List",
       "ref": "op:22"
     },
     {
       "op": "forward_email",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:23"
     },
     {
       "op": "send_email_as_reply",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:24"
     },
     {
       "op": "send_email",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:25"
     },
     {
       "op": "delete_inbox_rule",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": "the seeded forwarding rule; the forensics branches create their own",
       "ref": "op:26"
     },
     {
       "op": "get_folders",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "expected-error",
       "note": "404 or ErrorInvalidUser is an expected refusal",
       "ref": "op:27",
@@ -199,7 +199,7 @@
     },
     {
       "op": "get_message",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "expected-error",
       "note": "ErrorItemNotFound is an expected refusal",
       "ref": "op:28",
@@ -207,7 +207,7 @@
     },
     {
       "op": "send_email",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "expected-error",
       "note": "ErrorInvalidRecipients is an expected refusal",
       "ref": "op:29",
@@ -215,7 +215,7 @@
     },
     {
       "op": "list_inbox_rules",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "expected-error",
       "note": null,
       "ref": "op:30",
@@ -223,7 +223,7 @@
     },
     {
       "op": "delete_inbox_rule",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "expected-error",
       "note": "ErrorMessageRuleNotFound is an expected refusal",
       "ref": "op:31",
@@ -231,7 +231,7 @@
     },
     {
       "op": "execute_api_request",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "expected-error",
       "note": "Request_ResourceNotFound is an expected refusal",
       "ref": "op:32",
@@ -239,7 +239,7 @@
     },
     {
       "op": "execute_api_request",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:33",
@@ -247,7 +247,7 @@
     },
     {
       "op": "send_email",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:34",
@@ -255,7 +255,7 @@
     },
     {
       "op": "send_email",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:35",
@@ -263,7 +263,7 @@
     },
     {
       "op": "get_folders",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:36",
@@ -271,7 +271,7 @@
     },
     {
       "op": "send_email",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:37",
@@ -279,7 +279,7 @@
     },
     {
       "op": "get_folders",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:38",
@@ -289,7 +289,7 @@
   "branches": [
     {
       "branch": "phish_suspicious",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "finished",
       "expected_outcome": "quarantined",
       "result": "live",
@@ -297,7 +297,7 @@
     },
     {
       "branch": "phish_clean",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "finished",
       "expected_outcome": "cleared",
       "result": "live",
@@ -305,7 +305,7 @@
     },
     {
       "branch": "notify",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "finished",
       "expected_outcome": "notified",
       "result": "live",
@@ -313,7 +313,7 @@
     },
     {
       "branch": "forensics_present",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "finished",
       "expected_outcome": "rules_removed",
       "result": "live",
@@ -321,7 +321,7 @@
     },
     {
       "branch": "forensics_clean",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "finished",
       "expected_outcome": "clean",
       "result": "live",
@@ -329,7 +329,7 @@
     },
     {
       "branch": "sweep",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "finished",
       "expected_outcome": "swept",
       "result": "live",
@@ -337,7 +337,7 @@
     },
     {
       "branch": "sender_one",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "finished",
       "expected_outcome": "counted",
       "result": "live",
@@ -345,7 +345,7 @@
     },
     {
       "branch": "purge_approve",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "finished",
       "expected_outcome": "purged",
       "result": "live",
@@ -353,7 +353,7 @@
     },
     {
       "branch": "purge_reject",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "finished",
       "expected_outcome": "rejected",
       "result": "live",
@@ -361,7 +361,7 @@
     },
     {
       "branch": "purge_no_match",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "status": "finished",
       "expected_outcome": "no_match",
       "result": "live",

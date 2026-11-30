@@ -1,3 +1,8 @@
+## 3.0.2
+
+- Configuration loading no longer calls config.read on the connector configuration, which opened files named after its section names from the working directory.
+- Offline auth tests with the token endpoint faked; coverage gate back to 80.
+
 ## 3.0.1
 
 - Dropdowns from the tenant: every mailbox field (User ID) lists the tenant's users; Folder Path fields list the mailbox folders, nested as Parent/Child; Delete Inbox Rule lists the mailbox's rules as Name [rule id]. The dropdowns are fed by the hidden operations List Mailbox Users, List Mail Folder Paths and List Inbox Rule Choices. A bare rule ID still works.
