@@ -3,6 +3,8 @@
 #   make seed INSTANCE=<alias>                 idempotent-in-spirit: writes scratch/seed.json (probe mail, ids)
 #   make live INSTANCE=<alias>                 live run on one box (instance is required)
 #   make purge-partial INSTANCE=<alias>        the purge partial close-out (one mid-run delete), after make seed
+#   make ingestion-setup INSTANCE=<alias>      set up the Data Ingestion Wizard (schedule left DISABLED)
+#   make ingestion INSTANCE=<alias>            live proof of the ingestion playbooks (C1 to C4)
 # Mailboxes and credentials load from an envrun file (never printed):
 #   make live INSTANCE=<alias> LIVE_ENV=~/path/to/.env.m365
 # Setup: see README "Setting up a test environment".
@@ -20,13 +22,13 @@ GRAPH_MAIL_PROTECTED_PREFIXES ?= bob
 
 ENVRUN := $(if $(LIVE_ENV),envrun $(LIVE_ENV) --,)
 
-.PHONY: setup test seed live purge-partial
+.PHONY: setup test seed live purge-partial ingestion-setup ingestion
 
 setup: $(VENV)/.installed
 
 $(VENV)/.installed: requirements.txt
 	$(PY) -m venv $(VENV)
-	$(VENV)/bin/pip install -q -r requirements.txt pytest pytest-cov $(PYFSR)
+	$(VENV)/bin/pip install -q -r requirements.txt pytest pytest-cov jinja2 $(PYFSR)
 	@touch $@
 
 test: setup
@@ -44,3 +46,11 @@ live: setup
 purge-partial: setup
 	@test -n "$(INSTANCE)" || { echo "usage: make purge-partial INSTANCE=<pyfsr-alias>" >&2; exit 2; }
 	$(ENVRUN) env $(PYTHON) tools/live_purge_partial.py --instance $(INSTANCE)
+
+ingestion-setup: setup
+	@test -n "$(INSTANCE)" || { echo "usage: make ingestion-setup INSTANCE=<pyfsr-alias>" >&2; exit 2; }
+	$(ENVRUN) env PYFSR_INSTANCE=$(INSTANCE) $(PYTHON) tools/ingestion_setup.py
+
+ingestion: setup
+	@test -n "$(INSTANCE)" || { echo "usage: make ingestion INSTANCE=<pyfsr-alias>" >&2; exit 2; }
+	$(ENVRUN) env PYFSR_INSTANCE=$(INSTANCE) $(PYTHON) tools/live_ingestion.py

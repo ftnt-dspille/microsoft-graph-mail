@@ -1,11 +1,4 @@
 {
-  "type": "workflow_collections",
-  "macros": [],
-  "exported_tags": [
-    "Microsoft",
-    "microsoft-graph-mail-v2",
-    "use-case"
-  ],
   "data": [
     {
       "@type": "WorkflowCollection",
@@ -37,7 +30,7 @@
             "reporter"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796041404,
+          "lastModifyDate": 1796059550,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/89cd4a2b-e1b2-5ab4-a576-3eb1e842c08c",
@@ -112,7 +105,7 @@
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-1\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"bodyPreview\": \"Wire the funds today.\",\n    \"from\": {\n      \"emailAddress\": {\n        \"address\": \"admin@example.com.test\"\n      }\n    },\n    \"replyTo\": [],\n    \"receivedDateTime\": \"2026-11-26T19:00:00Z\",\n    \"hasAttachments\": false,\n    \"internetMessageHeaders\": [\n      {\n        \"name\": \"Authentication-Results\",\n        \"value\": \"spf=pass; dkim=pass; dmarc=fail action=none\"\n      }\n    ],\n    \"attachments\": [],\n    \"categories\": [],\n    \"parentFolderId\": \"AAMkFAKE-inbox\"\n  }\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Get Message",
                 "step_variables": [],
@@ -185,7 +178,7 @@
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-quarantined\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [],\n    \"isRead\": false\n  }\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Move Email",
                 "step_variables": [],
@@ -212,7 +205,7 @@
                   "category": "FS-Phish-Quarantined"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-quarantined\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [\n      \"FS-Phish-Quarantined\"\n    ],\n    \"isRead\": false\n  }\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Add Email Category",
                 "step_variables": [],
@@ -259,7 +252,7 @@
                   "body": "<p>Thanks for reporting. The message was moved to Junk and tagged for review. Do not click links or open attachments from it.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -286,7 +279,7 @@
                   "category": "FS-Reviewed-Clean"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-1\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-inbox\",\n    \"categories\": [\n      \"FS-Reviewed-Clean\"\n    ],\n    \"isRead\": false\n  }\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Add Email Category",
                 "step_variables": [],
@@ -333,7 +326,7 @@
                   "body": "<p>Thanks for reporting. We reviewed the message and found no phishing indicators. It stays in your mailbox.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -517,7 +510,7 @@
             "body"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796041404,
+          "lastModifyDate": 1796059550,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/21b995ba-a6fa-5c2c-b65f-ec2ba1da1f70",
@@ -599,7 +592,7 @@
                   "body": "{{ vars.input.params.body }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -681,7 +674,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796041404,
+          "lastModifyDate": 1796059550,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/1c1002b1-5156-56ee-adda-edeca4ed6505",
@@ -751,7 +744,7 @@
                   "user_id": "{{ vars.input.params.mailbox }}"
                 },
                 "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AQAAAFAKE-rule-1\",\n      \"displayName\": \"FS-GM-SEED forward invoices\",\n      \"sequence\": 2,\n      \"isEnabled\": true,\n      \"conditions\": {\n        \"subjectContains\": [\n          \"invoice\"\n        ]\n      },\n      \"actions\": {\n        \"forwardTo\": [\n          {\n            \"emailAddress\": {\n              \"address\": \"user@example.test\"\n            }\n          }\n        ],\n        \"stopProcessingRules\": true\n      },\n      \"forwardsOrRedirects\": true,\n      \"deletesMail\": false\n    }\n  ]\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "List Inbox Rules",
                 "step_variables": [],
@@ -818,7 +811,7 @@
                   "rule_id": "{{ vars.item.id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Inbox rule deleted\",\n    \"rule_id\": \"AQAAAFAKE-rule-1\"\n  }\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Delete Inbox Rule",
                 "step_variables": [],
@@ -870,7 +863,7 @@
                   "body": "<p>Inbox rules that forwarded mail were removed from {{ vars.input.params.mailbox }}. Review the account; sign-in sessions should be revoked and the password reset.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -1041,7 +1034,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796041404,
+          "lastModifyDate": 1796059550,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/ca8701be-a99c-5111-b20c-a5baaee49c02",
@@ -1157,7 +1150,7 @@
                   "body": "<p>Sender sweep for {{ vars.input.params.sender }} finished. Moved messages per mailbox: {{ vars.steps.Sweep_Each_Mailbox | map(attribute='moved_count') | list | tojson }}.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -1259,7 +1252,7 @@
             "sender"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796041404,
+          "lastModifyDate": 1796059550,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/e778d09a-d984-5fac-a3a4-827b71646a71",
@@ -1335,7 +1328,7 @@
                   "parse_inline": false
                 },
                 "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AAMkFAKE-sweep-1\",\n      \"subject\": \"Invoice overdue\",\n      \"isRead\": false,\n      \"categories\": [],\n      \"attachments\": []\n    }\n  ]\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Search Emails",
                 "step_variables": [],
@@ -1363,7 +1356,7 @@
                   "message_id": "{{ vars.item.id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-sweep-1-moved\",\n    \"subject\": \"Invoice overdue\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [],\n    \"isRead\": false\n  }\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Move Email",
                 "step_variables": [],
@@ -1455,7 +1448,7 @@
             "alert_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796041404,
+          "lastModifyDate": 1796059550,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/54431862-900f-5e89-aec4-a4d6248f93ce",
@@ -1683,7 +1676,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"Message_Deleted_List\": [\n      {\n        \"user_id\": \"user1@example.com\",\n        \"message_id\": \"AAMkSYNTH0001AAA=\",\n        \"msg_deleted\": \"Yes\"\n      }\n    ],\n    \"Error_List\": [],\n    \"Total_Requested\": 1,\n    \"Total_Users_Processed\": 1\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"delete_messages_bulk\"\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Delete Messages (Bulk)",
                 "step_variables": [],
@@ -2177,7 +2170,7 @@
             "phishing_subject"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796041404,
+          "lastModifyDate": 1796059550,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/b7ccabc6-a834-5b41-b0b6-58de774110d8",
@@ -2254,7 +2247,7 @@
                   "parse_inline": false
                 },
                 "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AAMkSYNTH0001AAA=\",\n      \"subject\": \"Action required: payroll update\",\n      \"isRead\": false,\n      \"categories\": [],\n      \"attachments\": []\n    }\n  ]\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Search Emails",
                 "step_variables": [],
@@ -2361,6 +2354,1037 @@
           "playbookOrigin": null,
           "isEditable": true,
           "uuid": "1fa54b48-e4e2-5cc4-84e5-25b0b0dee067",
+          "owners": [],
+          "isPrivate": false
+        }
+      ]
+    },
+    {
+      "@type": "WorkflowCollection",
+      "name": "Sample - Microsoft Graph Mail v2 Ingestion - 3.0.3",
+      "description": "Data ingestion playbooks for Microsoft Graph Mail v2. Generated by fsr_playbooks.ingestion_template; clone before customising.",
+      "visible": true,
+      "image": null,
+      "uuid": "5c876d3d-cd0c-5500-a1c8-0fa4ab0aea04",
+      "recordTags": [
+        "microsoft-graph-mail-v2",
+        "dataingestion"
+      ],
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "name": ">> Microsoft Graph Mail v2 > Init Macros",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [
+            "microsoft-graph-mail-v2",
+            "dataingestion"
+          ],
+          "description": "Creates the Microsoft Graph Mail v2 last-pull-time macro if it does not already exist. Called by Fetch during the wizard's environment-setup pass, and by Fetch whenever the macro is missing.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "MicrosoftGraphMailv2MacroName",
+            "MicrosoftGraphMailv2MacroValue",
+            "overrideIfNoMatch"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796059550,
+          "collection": "/api/3/workflow_collections/5c876d3d-cd0c-5500-a1c8-0fa4ab0aea04",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/d4719fc1-5296-5ee6-9c65-002d6a43afba",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62",
+              "group": null,
+              "uuid": "d4719fc1-5296-5ee6-9c65-002d6a43afba"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Macros",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "make_cyops_request",
+                "config": "",
+                "params": {
+                  "iri": "/api/wf/api/dynamic-variable/?format=json&name={{vars.input.params.MicrosoftGraphMailv2MacroName}}",
+                  "body": "",
+                  "method": "GET"
+                },
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "FSR: Make FortiSOAR API Call",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "83eded3f-ac3c-5004-8b20-3bca6c90a999"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Macro Exists",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Not Exist",
+                    "condition": "{{ vars.steps.Get_Macros.data['hydra:totalItems'] == 0 }}",
+                    "step_iri": "/api/3/workflow_steps/8876cba4-c4cd-5462-b8ea-20c9e7e8b21c",
+                    "step_name": "Create Macro"
+                  },
+                  {
+                    "option": "Exist",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/895f5d20-07f8-5cf1-8e76-ea558eb6a31e",
+                    "step_name": "Fetch Macro Current Value"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "ca01cc37-3a85-56e4-8648-b6d4ee798398"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Macro",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "make_cyops_request",
+                "config": "",
+                "params": {
+                  "iri": "/api/wf/api/dynamic-variable/?format=json",
+                  "body": "{ 'name': '{{vars.input.params.MicrosoftGraphMailv2MacroName}}', 'value': '{{vars.input.params.MicrosoftGraphMailv2MacroValue}}' }",
+                  "method": "POST"
+                },
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "FSR: Make FortiSOAR API Call",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "8876cba4-c4cd-5462-b8ea-20c9e7e8b21c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Fetch Macro Current Value",
+              "description": null,
+              "arguments": {
+                "macroExistingRecord": "{{vars.steps.Get_Macros.data['hydra:member'][0]}}"
+              },
+              "status": null,
+              "top": "510",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "895f5d20-07f8-5cf1-8e76-ea558eb6a31e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Update Macro If Required",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "make_cyops_request",
+                "config": "",
+                "when": "{{ (vars.input.params.overrideIfNoMatch == true) and (vars.macroExistingRecord.value != vars.input.params.MicrosoftGraphMailv2MacroValue) }}",
+                "params": {
+                  "iri": "/api/wf/api/dynamic-variable/{{ vars.macroExistingRecord.id }}/",
+                  "body": "{ 'name': '{{vars.input.params.MicrosoftGraphMailv2MacroName}}', 'value': '{{vars.input.params.MicrosoftGraphMailv2MacroValue}}' }",
+                  "method": "PUT"
+                },
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "FSR: Make FortiSOAR API Call",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3d8d8560-3633-5274-983a-e8f9c467598f"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Macros",
+              "targetStep": "/api/3/workflow_steps/83eded3f-ac3c-5004-8b20-3bca6c90a999",
+              "sourceStep": "/api/3/workflow_steps/d4719fc1-5296-5ee6-9c65-002d6a43afba",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9caf2e30-ccc3-5a0b-8816-93843cd248b2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Macros -> Macro Exists",
+              "targetStep": "/api/3/workflow_steps/ca01cc37-3a85-56e4-8648-b6d4ee798398",
+              "sourceStep": "/api/3/workflow_steps/83eded3f-ac3c-5004-8b20-3bca6c90a999",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "991b89d3-c210-5d08-b1bf-399de79d4051"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Macro Exists -> Create Macro",
+              "targetStep": "/api/3/workflow_steps/8876cba4-c4cd-5462-b8ea-20c9e7e8b21c",
+              "sourceStep": "/api/3/workflow_steps/ca01cc37-3a85-56e4-8648-b6d4ee798398",
+              "label": "Not Exist",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e3f7ccff-5901-5b18-ba80-da4d110345b0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Macro Exists -> Fetch Macro Current Value",
+              "targetStep": "/api/3/workflow_steps/895f5d20-07f8-5cf1-8e76-ea558eb6a31e",
+              "sourceStep": "/api/3/workflow_steps/ca01cc37-3a85-56e4-8648-b6d4ee798398",
+              "label": "Exist",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c0456bf8-b19a-5199-8ef7-349da66f14fc"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Fetch Macro Current Value -> Update Macro If Required",
+              "targetStep": "/api/3/workflow_steps/3d8d8560-3633-5274-983a-e8f9c467598f",
+              "sourceStep": "/api/3/workflow_steps/895f5d20-07f8-5cf1-8e76-ea558eb6a31e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e6e077d7-2b85-56fc-9f74-b7b26e5e6170"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "03528501-d54b-576e-9120-a0e1543334e9",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "> Microsoft Graph Mail v2 > Fetch",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [
+            "microsoft-graph-mail-v2",
+            "fetch",
+            "dataingestion"
+          ],
+          "description": "Reads the last-pull-time watermark and fetches the messages received since then from the mailbox and folder the wizard's configuration names (Search Emails). The Fetch step is the connector's search_emails operation; the rest of the chain is the framework's ingestion pattern.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1796059550,
+          "collection": "/api/3/workflow_collections/5c876d3d-cd0c-5500-a1c8-0fa4ab0aea04",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/c97a5b38-ebc6-5cbb-a19d-09e2e61a556f",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  },
+                  "_configuration_schema": "[{\"title\": \"Initial Backfill (Days)\", \"required\": true, \"editable\": true, \"visible\": true, \"type\": \"text\", \"name\": \"backfill_days\", \"value\": \"7\", \"tooltip\": \"How many days back the first run reads, before a last-pull-time watermark exists. Later runs read from the watermark.\"}, {\"title\": \"Maximum Records Per Run\", \"required\": false, \"editable\": true, \"visible\": true, \"type\": \"text\", \"name\": \"max_items\", \"value\": \"500\", \"tooltip\": \"Safety cap. A window that reaches it FAILS the run instead of silently skipping records; raise it or shorten the schedule rather than let it bind.\"}, {\"title\": \"Mailbox (UPN)\", \"required\": true, \"editable\": true, \"visible\": true, \"type\": \"text\", \"name\": \"mailbox\", \"value\": \"\", \"tooltip\": \"The mailbox to read, as its user principal name (its sign-in address). Required.\"}, {\"title\": \"Folder\", \"required\": false, \"editable\": true, \"visible\": true, \"type\": \"text\", \"name\": \"folder\", \"value\": \"Inbox\", \"tooltip\": \"Folder to read: Inbox by default, or a nested folder as Parent/Child (for example Inbox/Phishing). Empty reads the Inbox.\"}]"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62",
+              "group": null,
+              "uuid": "c97a5b38-ebc6-5cbb-a19d-09e2e61a556f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Configuration",
+              "description": null,
+              "arguments": {
+                "backfill_days": "7",
+                "max_items": "500",
+                "MicrosoftGraphMailv2MacroName": "MicrosoftGraphMailv2LastPullTime_{{vars['audit_info']['cyops_playbook_iri'].split('/')[-1].replace('-','_')}}",
+                "mailbox": "",
+                "folder": "Inbox"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "cc480e86-1b56-50f5-aab7-818d5b477e53"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Macro Value",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "make_cyops_request",
+                "config": "",
+                "params": {
+                  "iri": "/api/wf/api/dynamic-variable/?format=json&name={{vars.MicrosoftGraphMailv2MacroName}}",
+                  "body": "",
+                  "method": "GET"
+                },
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "FSR: Make FortiSOAR API Call",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "2e50844f-e33b-50f3-af25-6ec668adfc28"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Environment Setup",
+              "description": null,
+              "arguments": {
+                "when": "{{ vars.request.env_setup or not vars.steps.Get_Macro_Value.data[\"hydra:member\"] }}",
+                "apply_async": false,
+                "pass_parent_env": false,
+                "pass_input_record": false,
+                "arguments": {
+                  "MicrosoftGraphMailv2MacroName": "{{vars.MicrosoftGraphMailv2MacroName}}",
+                  "MicrosoftGraphMailv2MacroValue": "0",
+                  "overrideIfNoMatch": "false"
+                },
+                "workflowReference": "/api/3/workflows/03528501-d54b-576e-9120-a0e1543334e9"
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
+              "group": null,
+              "uuid": "96183a97-1910-553b-a8c9-7f2d6675e002"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Time Configuration",
+              "description": null,
+              "arguments": {
+                "curr_timestamp": "{{ arrow.utcnow().shift(seconds=-60).format('YYYY-MM-DDTHH:mm:ss[Z]') }}",
+                "last_pull_time": "{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data['hydra:member'] or vars.steps.Get_Macro_Value.data['hydra:member'][0].value == '0' %}{% else %}{{ vars.steps.Get_Macro_Value.data['hydra:member'][0].value }}{% endif %}"
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "4ecc4697-5c56-5a6a-b0e4-3f1de86c7e73"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Window",
+              "description": null,
+              "arguments": {
+                "window_from": "{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data['hydra:member'] or vars.steps.Get_Macro_Value.data['hydra:member'][0].value == '0' %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format('YYYY-MM-DDTHH:mm:ss[Z]') }}{% else %}{{ vars.steps.Get_Macro_Value.data['hydra:member'][0].value }}{% endif %}"
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "9d9690c2-059f-502e-b9b0-a950875940c5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Fetch",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-mail-v2",
+                "operation": "search_emails",
+                "config": "",
+                "params": {
+                  "user_id": "{{ vars.mailbox }}",
+                  "source": "Folder Path",
+                  "folder_id": "{{ vars.folder | default('Inbox', true) }}",
+                  "odata_query": "$filter=receivedDateTime ge {{ vars.window_from }}",
+                  "limit": "{{ vars.max_items }}",
+                  "mark_read": false,
+                  "parse_inline": false
+                },
+                "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AAMkSAMPLE-0001\",\n      \"internetMessageId\": \"<sample-0001@sample.invalid>\",\n      \"subject\": \"Sample reported message (preview)\",\n      \"bodyPreview\": \"Representative message for the Data Mapping preview.\",\n      \"from\": {\n        \"emailAddress\": {\n          \"name\": \"Sample Reporter\",\n          \"address\": \"reporter@sample.invalid\"\n        }\n      },\n      \"sender\": {\n        \"emailAddress\": {\n          \"name\": \"Sample Reporter\",\n          \"address\": \"reporter@sample.invalid\"\n        }\n      },\n      \"receivedDateTime\": \"2026-01-01T00:00:00Z\",\n      \"isRead\": false,\n      \"isDraft\": false,\n      \"hasAttachments\": true,\n      \"importance\": \"normal\",\n      \"attachments\": [\n        {\n          \"id\": \"AAMkSAMPLE-ATT-0001\",\n          \"name\": \"sample-invoice.pdf\",\n          \"contentType\": \"application/pdf\",\n          \"size\": 1024,\n          \"isInline\": false,\n          \"@odata.type\": \"#microsoft.graph.fileAttachment\"\n        }\n      ]\n    }\n  ]\n}\n",
+                "version": "3.0.3",
+                "name": "Microsoft Graph Mail v2",
+                "operationTitle": "Search Emails",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3d9ac7f1-5daf-5e55-9d6b-616b13bd3557"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Within Cap",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Over Cap",
+                    "condition": "{{ (vars.steps.Fetch.data | default([]) | length) >= (vars.max_items | int) }}",
+                    "step_iri": "/api/3/workflow_steps/0843f838-ee83-59e7-8219-bd96a32e4128",
+                    "step_name": "Window Over Cap"
+                  },
+                  {
+                    "option": "Within Cap",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/8a55f9cc-4f2f-5702-a17b-8c0d952b906b",
+                    "step_name": "Save Result"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "1030",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "9ed08154-6d04-5a40-bc9c-ec3539aefae2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Window Over Cap",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "raise_exception",
+                "config": "",
+                "mock_result": "{\"error\": \"window over Maximum Records Per Run\"}\n",
+                "params": {
+                  "msg": "{{ (vars.steps.Fetch.data | default([]) | length) }} Microsoft Graph Mail v2 records in the window from {{vars.window_from}} reach Maximum Records Per Run ({{vars.max_items}}); the watermark was not advanced. Raise the cap or shorten the schedule."
+                },
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: Raise Exception",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1160",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0843f838-ee83-59e7-8219-bd96a32e4128"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Save Result",
+              "description": null,
+              "arguments": {
+                "data": "{{ vars.steps.Fetch.data | default([]) }}",
+                "current_time": "{{vars.curr_timestamp}}",
+                "MicrosoftGraphMailv2MacroName": "{{vars.MicrosoftGraphMailv2MacroName}}"
+              },
+              "status": null,
+              "top": "1160",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "8a55f9cc-4f2f-5702-a17b-8c0d952b906b"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Configuration",
+              "targetStep": "/api/3/workflow_steps/cc480e86-1b56-50f5-aab7-818d5b477e53",
+              "sourceStep": "/api/3/workflow_steps/c97a5b38-ebc6-5cbb-a19d-09e2e61a556f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3a4068b0-2904-55fa-8219-1fdb3a1f7e01"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Configuration -> Get Macro Value",
+              "targetStep": "/api/3/workflow_steps/2e50844f-e33b-50f3-af25-6ec668adfc28",
+              "sourceStep": "/api/3/workflow_steps/cc480e86-1b56-50f5-aab7-818d5b477e53",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1327d2df-33a7-5f90-85b5-3d8097cc523c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Macro Value -> Environment Setup",
+              "targetStep": "/api/3/workflow_steps/96183a97-1910-553b-a8c9-7f2d6675e002",
+              "sourceStep": "/api/3/workflow_steps/2e50844f-e33b-50f3-af25-6ec668adfc28",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7cf5c988-8547-50c9-9f6c-608f58d724c0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Environment Setup -> Set Time Configuration",
+              "targetStep": "/api/3/workflow_steps/4ecc4697-5c56-5a6a-b0e4-3f1de86c7e73",
+              "sourceStep": "/api/3/workflow_steps/96183a97-1910-553b-a8c9-7f2d6675e002",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1bf0d3b1-9494-5194-959f-b81d0403f84b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Time Configuration -> Set Window",
+              "targetStep": "/api/3/workflow_steps/9d9690c2-059f-502e-b9b0-a950875940c5",
+              "sourceStep": "/api/3/workflow_steps/4ecc4697-5c56-5a6a-b0e4-3f1de86c7e73",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6bfbeb80-1268-51eb-aa02-f89d6109f5d5"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Window -> Fetch",
+              "targetStep": "/api/3/workflow_steps/3d9ac7f1-5daf-5e55-9d6b-616b13bd3557",
+              "sourceStep": "/api/3/workflow_steps/9d9690c2-059f-502e-b9b0-a950875940c5",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0bb926e0-8a5f-5d04-b45f-cf5a5a316a68"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Fetch -> Within Cap",
+              "targetStep": "/api/3/workflow_steps/9ed08154-6d04-5a40-bc9c-ec3539aefae2",
+              "sourceStep": "/api/3/workflow_steps/3d9ac7f1-5daf-5e55-9d6b-616b13bd3557",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4dafa7d6-f183-588a-a607-377c13c5388d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Within Cap -> Window Over Cap",
+              "targetStep": "/api/3/workflow_steps/0843f838-ee83-59e7-8219-bd96a32e4128",
+              "sourceStep": "/api/3/workflow_steps/9ed08154-6d04-5a40-bc9c-ec3539aefae2",
+              "label": "Over Cap",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "207ef753-3f99-5cc3-9328-e8624060a591"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Within Cap -> Save Result",
+              "targetStep": "/api/3/workflow_steps/8a55f9cc-4f2f-5702-a17b-8c0d952b906b",
+              "sourceStep": "/api/3/workflow_steps/9ed08154-6d04-5a40-bc9c-ec3539aefae2",
+              "label": "Within Cap",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9e92e0a6-09c8-5484-85f0-bfafcfd31db7"
+            }
+          ],
+          "groups": [
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Configuration",
+              "description": "Wizard-editable defaults; the schema field names map 1:1 onto these keys (the wizard writes the analyst's values here). The macro name is scoped to this playbook's UUID so two ingestion configurations never share a watermark.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "250",
+              "left": "540",
+              "height": "138",
+              "width": "440",
+              "uuid": "d3bf82f8-487a-5ed8-abaf-45ca5a29b029",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Environment Setup",
+              "description": "Runs on the wizard's env_setup pass AND whenever the macro is missing: Update Last Pull Time does not create it, so a missing macro would re-read the backfill forever. Primed to '0', read as a cold start.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "510",
+              "left": "540",
+              "height": "138",
+              "width": "440",
+              "uuid": "134c37e2-78e1-5e9c-9250-88917e8aae7a",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Set Time Configuration",
+              "description": "The window end is 60s behind the clock and written back only after Create Record succeeds. A cold start (macro missing or '0') reads now minus the backfill instead of the watermark.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "668",
+              "left": "540",
+              "height": "138",
+              "width": "440",
+              "uuid": "a4648b68-76ac-5adb-9aa8-a56d184ecde3",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Set Window",
+              "description": "window_from: the watermark when one exists, else now minus the backfill. A separate step so it can read last_pull_time set by Set Time Configuration.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "826",
+              "left": "540",
+              "height": "116",
+              "width": "440",
+              "uuid": "aeba99b1-43d0-5d5c-aa4d-8759518339c2",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Fetch",
+              "description": "Search Emails on the configured mailbox (vars.mailbox) and folder (vars.folder, Inbox by default), receivedDateTime at or after the watermark, up to Maximum Records Per Run. mark_read and parse_inline are off, so the message stays unread and no inline images are parsed. The connector returns the messages as a plain list (Graph's value array, unwrapped). Create Record upserts on sourceId; status and state are create-only, so triage in FortiSOAR is never reset. KNOWN GAPS: receivedDateTime does not change when a message is read, so a read-state change is refreshed only while the message is still inside the window; and search_emails downloads the bytes of file attachments into the connector's temp folder even with parse_inline off (see release_notes.md).",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "962",
+              "left": "880",
+              "height": "358",
+              "width": "440",
+              "uuid": "2a4384f0-69a7-5f09-80f8-77d41bed867d",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Within Cap",
+              "description": "A window over Maximum Records Per Run fails the run rather than advance the watermark past records it never read (FortiEDR v2's count-verified window). Without paging, reaching the cap means the API's limit may have cut the window short, so reaching it fails too.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "1340",
+              "left": "540",
+              "height": "160",
+              "width": "440",
+              "uuid": "7749e039-2241-5459-9bda-9c68f4852aa0",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Save Result",
+              "description": "The Fetch -> Ingest contract; Ingest reads these off its workflow_reference step.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "1520",
+              "left": "880",
+              "height": "94",
+              "width": "440",
+              "uuid": "2e56302a-5d8f-50fa-9ad1-57d600ec0c2a",
+              "recordTags": []
+            }
+          ],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "388fdcca-7f12-5d25-b25e-74b5bc8e2fe3",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Microsoft Graph Mail v2 > Ingest",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [
+            "microsoft-graph-mail-v2",
+            "ingest",
+            "dataingestion",
+            "create"
+          ],
+          "description": "Orchestrator: calls Fetch, then either returns a sample record for the wizard's Data Mapping preview (env_setup) or upserts one alerts record per item and advances the last-pull-time watermark.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1796059550,
+          "collection": "/api/3/workflow_collections/5c876d3d-cd0c-5500-a1c8-0fa4ab0aea04",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/2f52cea1-6216-54a1-8ac8-14daa8c1b904",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "title": "Microsoft Graph Mail v2 > Ingest",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "4be5fcfb-40d3-56f1-ab8c-384ac73faac1",
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "2f52cea1-6216-54a1-8ac8-14daa8c1b904"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Fetch Records",
+              "description": null,
+              "arguments": {
+                "apply_async": false,
+                "pass_parent_env": false,
+                "pass_input_record": false,
+                "workflowReference": "/api/3/workflows/388fdcca-7f12-5d25-b25e-74b5bc8e2fe3"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
+              "group": null,
+              "uuid": "64c027d7-9e05-554d-b255-c9e74c3baef3"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mapping Preview",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Mapping Preview",
+                    "condition": "{{ vars.request.env_setup | default(false) | bool }}",
+                    "step_iri": "/api/3/workflow_steps/77fd232b-7ed0-51a8-96c6-a4e07eeb3310",
+                    "step_name": "Return Sample"
+                  },
+                  {
+                    "option": "Ingest",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/5e1c122e-150f-5681-9c8b-6c27caac5f31",
+                    "step_name": "Configuration"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "ca1e9c4e-1725-5c63-be5b-26e88f5b0bb4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Return Sample",
+              "description": null,
+              "arguments": {
+                "sample": "{% if vars.steps.Fetch_Records.data | default([]) | length > 0 %}{{ vars.steps.Fetch_Records.data[0] }}{% else %}{{ {\"id\": \"AAMkSAMPLE-0001\", \"internetMessageId\": \"<sample-0001@sample.invalid>\", \"subject\": \"Sample reported message (preview)\", \"bodyPreview\": \"Representative message for the Data Mapping preview.\", \"from\": {\"emailAddress\": {\"name\": \"Sample Reporter\", \"address\": \"reporter@sample.invalid\"}}, \"sender\": {\"emailAddress\": {\"name\": \"Sample Reporter\", \"address\": \"reporter@sample.invalid\"}}, \"receivedDateTime\": \"2026-01-01T00:00:00Z\", \"isRead\": false, \"isDraft\": false, \"hasAttachments\": true, \"importance\": \"normal\", \"attachments\": [{\"id\": \"AAMkSAMPLE-ATT-0001\", \"name\": \"sample-invoice.pdf\", \"contentType\": \"application/pdf\", \"size\": 1024, \"isInline\": false, \"@odata.type\": \"#microsoft.graph.fileAttachment\"}]} }}{% endif %}"
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "77fd232b-7ed0-51a8-96c6-a4e07eeb3310"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Configuration",
+              "description": null,
+              "arguments": {
+                "incident_source_data": "{{ vars.steps.Fetch_Records.data }}",
+                "MicrosoftGraphMailv2MacroName": "{{ vars.steps.Fetch_Records.MicrosoftGraphMailv2MacroName }}"
+              },
+              "status": null,
+              "top": "510",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "5e1c122e-150f-5681-9c8b-6c27caac5f31"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Record",
+              "description": null,
+              "arguments": {
+                "operation": "Overwrite",
+                "resource": {
+                  "name": "{{ vars.item.subject | default('Untitled message', true) | truncate(250) }}",
+                  "source": "Microsoft Graph Mail v2",
+                  "sourceId": "{{ vars.item.internetMessageId | default('', true) | string | trim or vars.item.id | string }}",
+                  "severity": "{{ 'Severity' | picklist('Medium') }}",
+                  "description": "{% set frm = (vars.item['from'] or {}).emailAddress or {} %}{% set atts = vars.item.attachments or [] %}Reported message from {{ frm.address | default('unknown sender', true) | e }}. Received {{ vars.item.receivedDateTime | default('unknown time', true) | e }}. isRead: {{ vars.item.isRead | default(false, true) | lower }}. Attachments ({{ atts | length }}): {% for a in atts %}{{ a.name | default('untitled', true) | e }}{% if not loop.last %}, {% endif %}{% else %}none{% endfor %}. Preview: {{ vars.item.bodyPreview | default('', true) | truncate(300) | e }}",
+                  "sourcedata": "{{ vars.item | toJSON }}",
+                  "state": "{{ \"AlertState\" | picklist(\"New\") }}",
+                  "status": "{{ \"AlertStatus\" | picklist(\"Open\") }}",
+                  "__replace": "true",
+                  "__fieldsToUpdate": "{{ ['name', 'source', 'sourceId', 'severity', 'description', 'sourcedata'] }}"
+                },
+                "collection": "/api/3/upsert/alerts",
+                "for_each": {
+                  "item": "{{ vars.incident_source_data }}",
+                  "parallel": false,
+                  "condition": ""
+                }
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "4ccd4dac-f61c-5426-a300-81f15d642931"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Update Last Pull Time",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "updatemacro",
+                "config": "",
+                "operationTitle": "FSR: Update Global Variables",
+                "params": {
+                  "macro": "{{vars.MicrosoftGraphMailv2MacroName}}",
+                  "value": "{{vars.steps.Fetch_Records.current_time}}"
+                },
+                "version": "3.7.3",
+                "name": "Utilities",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "54b0f52c-8836-51a4-a024-3c523d6be466"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Fetch Records",
+              "targetStep": "/api/3/workflow_steps/64c027d7-9e05-554d-b255-c9e74c3baef3",
+              "sourceStep": "/api/3/workflow_steps/2f52cea1-6216-54a1-8ac8-14daa8c1b904",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "59e90ac1-aac5-59ae-8b2d-b40cd652273f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Fetch Records -> Mapping Preview",
+              "targetStep": "/api/3/workflow_steps/ca1e9c4e-1725-5c63-be5b-26e88f5b0bb4",
+              "sourceStep": "/api/3/workflow_steps/64c027d7-9e05-554d-b255-c9e74c3baef3",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "43ba4e16-abc1-5f71-b4dc-0c1aaabae770"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mapping Preview -> Return Sample",
+              "targetStep": "/api/3/workflow_steps/77fd232b-7ed0-51a8-96c6-a4e07eeb3310",
+              "sourceStep": "/api/3/workflow_steps/ca1e9c4e-1725-5c63-be5b-26e88f5b0bb4",
+              "label": "Mapping Preview",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4a3aa5d7-0c94-5fe4-a7e1-6bfb9e73111b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mapping Preview -> Configuration",
+              "targetStep": "/api/3/workflow_steps/5e1c122e-150f-5681-9c8b-6c27caac5f31",
+              "sourceStep": "/api/3/workflow_steps/ca1e9c4e-1725-5c63-be5b-26e88f5b0bb4",
+              "label": "Ingest",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0b3e1da4-0f2a-5a8e-883d-01d015d798d4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Configuration -> Create Record",
+              "targetStep": "/api/3/workflow_steps/4ccd4dac-f61c-5426-a300-81f15d642931",
+              "sourceStep": "/api/3/workflow_steps/5e1c122e-150f-5681-9c8b-6c27caac5f31",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "168f2f4c-78a8-5b51-a730-72bfc1eafac2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Create Record -> Update Last Pull Time",
+              "targetStep": "/api/3/workflow_steps/54b0f52c-8836-51a4-a024-3c523d6be466",
+              "sourceStep": "/api/3/workflow_steps/4ccd4dac-f61c-5426-a300-81f15d642931",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9a2051ce-101c-534b-926a-74c5fb7704f0"
+            }
+          ],
+          "groups": [
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Mapping Preview",
+              "description": "The wizard runs Ingest with vars.request.env_setup == true while the analyst maps fields; return a sample and write nothing.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "380",
+              "left": "880",
+              "height": "116",
+              "width": "440",
+              "uuid": "d899da71-e93a-5b0e-88ba-e8713553bb9e",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Configuration",
+              "description": "The window's records, the macro holding its watermark, and the vendor -> picklist mappings Create Record reads with resolveRange (the shipped M365 Defender / Elasticsearch shape). Edit the mappings here.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "516",
+              "left": "880",
+              "height": "138",
+              "width": "440",
+              "uuid": "dbf5870f-272c-5cd9-94eb-3aa38b91fb73",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Create Record",
+              "description": "Named exactly 'Create Record': the wizard shows the Data Mapping page only for a step of that name. Upsert keyed on sourceId so a re-read window updates rather than duplicates. __fieldsToUpdate leaves the create-only fields (state/status) alone on an update, so a re-read never resets triage.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "674",
+              "left": "880",
+              "height": "182",
+              "width": "440",
+              "uuid": "88ed391f-de99-5ddf-adc3-6476766bc7d2",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Update Last Pull Time",
+              "description": "Advance the watermark LAST, only after the records are written.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "876",
+              "left": "880",
+              "height": "94",
+              "width": "440",
+              "uuid": "65c7f105-f353-5250-a9df-e53f7c5ddab6",
+              "recordTags": []
+            }
+          ],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "aa57d155-478e-5b8e-a873-6e6c191d069a",
           "owners": [],
           "isPrivate": false
         }

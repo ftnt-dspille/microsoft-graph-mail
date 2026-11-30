@@ -1,3 +1,8 @@
+## 3.0.3
+
+- Data Ingestion Wizard collection "Sample - Microsoft Graph Mail v2 Ingestion - 3.0.3" (playbooks/ingestion.yaml): a reported-phishing mailbox folder becomes FortiSOAR alerts, one per message. Fetch runs Search Emails on the mailbox and folder the wizard's Start form names (Mailbox (UPN) required, Folder defaults to Inbox) for messages received since the watermark, up to 500 per run (a window that reaches the cap fails the run). Each message is upserted as an alert keyed on sourceId: its internetMessageId, or the Graph message id when internetMessageId is empty. Name is the subject (Untitled message when empty); severity is Medium; state and status are create-only. The description carries the sender, the received time, isRead, the attachment count and names, and a body preview, all escaped. The schedule is created disabled. Backfill 7 days, lag 60 seconds.
+- Known gaps in this release: receivedDateTime does not change when a message is read, so a read-state change reaches its alert only while the message is still inside the window; and Search Emails downloads the bytes of file attachments into the connector's temp folder for messages with attachments, even with Parse Inline Images off. Ingestion does not write those bytes to FortiSOAR records.
+
 ## 3.0.2
 
 - Configuration loading no longer calls config.read on the connector configuration, which opened files named after its section names from the working directory.

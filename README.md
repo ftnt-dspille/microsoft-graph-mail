@@ -38,6 +38,37 @@ supported.
    deletion, have no live run on record. The purge branch that removes reported phishing mail needs the
    microsoft-graph-api-security connector, and its live run is not recorded.
 
+## Data ingestion (Data Ingestion Wizard)
+
+`playbooks/ingestion.yaml` is the wizard collection "Sample - Microsoft Graph Mail v2 Ingestion - 3.0.3". A
+reported-phishing mailbox folder becomes FortiSOAR alerts, one per message:
+
+- the wizard's Start form takes the mailbox (`Mailbox (UPN)`, required) and the folder (`Folder`, Inbox by default);
+  nothing is hard-coded. Fetch is the connector's Search Emails operation, with `receivedDateTime` at or after the
+  watermark, `mark_read` and `parse_inline` off, and the cap as the limit;
+- each message is upserted as an alert keyed on `sourceId`: the message's `internetMessageId`, or the Graph message
+  id when `internetMessageId` is empty (the Jinja in Create Record does the fallback). Re-reading a message updates its
+  alert in place;
+- the name is the subject (`Untitled message` when empty, at most 250 characters); severity is Medium; state and
+  status are set on create only, so triage is kept;
+- the description lists the sender, the received time, `isRead`, the attachment count and names, and a body preview,
+  each escaped;
+- the watermark advances only after the alerts are written; a window of 500 or more messages fails the run; the first
+  run reads 7 days back; the lag is 60 seconds; the schedule is created disabled.
+
+Known gaps (see `release_notes.md`): `receivedDateTime` does not change when a message is read, so a read-state change
+reaches its alert only while the message is inside the window; and Search Emails downloads the bytes of file
+attachments into the connector's temp folder, even with Parse Inline Images off.
+
+The collection is generated: `playbooks/ingestion_spec.py` builds it from `fsr_playbooks.ingestion_template` in the
+framework repo, replacing the template's REST stand-in with Search Emails. Regenerate with the framework's interpreter,
+then `python3 playbooks/build.py`, which compiles both YAML sources into `playbooks/playbooks.json`.
+
+Live checks (written, not yet run on a box): `make ingestion-setup INSTANCE=<alias> LIVE_ENV=<envrun file>` sets the
+wizard up with the schedule disabled; `make ingestion INSTANCE=<alias> LIVE_ENV=<envrun file>` runs the first pull, a
+re-pull, an in-place read-state update (restored afterwards) and the mapping preview. The envrun file sets
+`LIVE_MAILBOX` (and optionally `LIVE_FOLDER`); the same mailbox goes into the wizard's Start form.
+
 ## Make targets
 
 - `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No tenant call; the msal token endpoint is faked.
@@ -47,5 +78,7 @@ supported.
   default `bob`). Run it before every live run: the ops and branches consume the probes.
 - `make live INSTANCE=<alias> LIVE_ENV=<envrun file>`: runs `live.yaml` (reads, writes on the probes, expected
   refusals and the playbook branches) through `pyfsr.connector_live`.
+- `make ingestion-setup INSTANCE=<alias> LIVE_ENV=<envrun file>`: sets up the Data Ingestion Wizard with the schedule disabled.
+- `make ingestion INSTANCE=<alias> LIVE_ENV=<envrun file>`: live checks C1 to C4 of the ingestion collection (see above).
 - `make purge-partial INSTANCE=<alias> LIVE_ENV=<envrun file>`: the purge partial close-out, which deletes one probe
   copy while the purge waits at its approval gate. The harness cannot express that step.
