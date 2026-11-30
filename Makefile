@@ -11,9 +11,9 @@ VENV ?= .venv
 PY ?= python3
 PYTHON := $(VENV)/bin/python
 PYFSR ?= pyfsr
-# 75: microsoft_api_auth.py (token flows) and the connector's bootstrap paths run only against a tenant;
-# the offline suite covers the rest. Raise it when a loopback token fake lands.
-COV_MIN ?= 75
+# Offline gate. tests/test_microsoft_api_auth.py drives the token flows (app and delegated, both config
+# stores) against a faked msal token endpoint, so the auth module is no longer tenant-only.
+COV_MIN ?= 80
 INSTANCE ?=
 LIVE_ENV ?=
 GRAPH_MAIL_PROTECTED_PREFIXES ?= bob

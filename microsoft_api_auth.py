@@ -113,8 +113,6 @@ class MicrosoftAuth:
                         config.remove_section(section_header)
                         with open(configfile, "w") as f:
                             config.write(f)
-                    else:
-                        config.read(config)
                 return config
 
         except Exception as err:

@@ -40,7 +40,7 @@ supported.
 
 ## Make targets
 
-- `make test`: offline suite with the coverage gate (`COV_MIN`, default 75). No tenant call.
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No tenant call; the msal token endpoint is faked.
 - `make seed INSTANCE=<alias> LIVE_ENV=<envrun file>`: writes `scratch/seed.json` (gitignored): the probe messages
   (categories and copy, forward and reply, move, delete, bulk delete, the two triage messages), two attachment
   probes, a forwarding rule and one alert. It refuses a mailbox on the protected list (`GRAPH_MAIL_PROTECTED_PREFIXES`,
