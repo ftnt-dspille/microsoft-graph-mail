@@ -1,0 +1,11 @@
+{
+  "operation": "get_message_eml",
+  "connector": "microsoft-graph-mail-v2",
+  "version": "3.0.4",
+  "params": {
+    "user_id": "user@example.test",
+    "message_id": "AAMk-no-such-message"
+  },
+  "ok": false,
+  "error": "ErrorItemNotFound: The specified object was not found in the store., The process failed to get the correct properties.  Connector :: microsoft-graph-mail-v2V3.0.4"
+}

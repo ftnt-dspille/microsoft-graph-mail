@@ -40,15 +40,18 @@ supported.
 
 ## Data ingestion (Data Ingestion Wizard)
 
-`playbooks/ingestion.yaml` is the wizard collection "Sample - Microsoft Graph Mail v2 Ingestion - 3.0.3". A
+`playbooks/ingestion.yaml` is the wizard collection "Sample - Microsoft Graph Mail v2 Ingestion - 3.0.4". A
 reported-phishing mailbox folder becomes FortiSOAR alerts, one per message:
 
 - the wizard's Start form takes the mailbox (`Mailbox (UPN)`, required) and the folder (`Folder`, Inbox by default);
-  nothing is hard-coded. Fetch is the connector's Search Emails operation, with `receivedDateTime` at or after the
-  watermark, `mark_read` and `parse_inline` off, and the cap as the limit;
-- each message is upserted as an alert keyed on `sourceId`: the message's `internetMessageId`, or the Graph message
-  id when `internetMessageId` is empty (the Jinja in Create Record does the fallback). Re-reading a message updates its
-  alert in place;
+  nothing is hard-coded. Fetch is the connector's Search Emails operation, with `lastModifiedDateTime` at or after the
+  watermark (not yet live-verified; check C3 proves it), `mark_read`, `parse_inline` and `download_attachments` off,
+  and the cap as the limit;
+- each message is upserted as an alert keyed on `sourceId`: `<mailbox>:<internetMessageId>`, with the mailbox
+  lower-cased, so one message forwarded to two mailboxes keeps two alerts. When `internetMessageId` is empty the key is
+  `<mailbox>:<Graph message id>` (the Jinja in Create Record does the fallback). Re-reading a message updates its alert
+  in place. Alerts written by 3.0.3 carry the bare key and are not matched: the first pull after the upgrade creates
+  one more alert per message, and the older alerts should be closed or deleted by hand;
 - the name is the subject (`Untitled message` when empty, at most 250 characters); severity is Medium; state and
   status are set on create only, so triage is kept;
 - the description lists the sender, the received time, `isRead`, the attachment count and names, and a body preview,
@@ -56,9 +59,18 @@ reported-phishing mailbox folder becomes FortiSOAR alerts, one per message:
 - the watermark advances only after the alerts are written; a window of 500 or more messages fails the run; the first
   run reads 7 days back; the lag is 60 seconds; the schedule is created disabled.
 
-Known gaps (see `release_notes.md`): `receivedDateTime` does not change when a message is read, so a read-state change
-reaches its alert only while the message is inside the window; and Search Emails downloads the bytes of file
-attachments into the connector's temp folder, even with Parse Inline Images off.
+Known gaps (see `release_notes.md`): the `lastModifiedDateTime` window is not yet live-verified (check C3 of
+`make ingestion` is its proof). Attachments are not written to the alert: Fetch runs with `download_attachments` off,
+so no attachment bytes reach the connector's temp folder. The message's `.eml` is available from the connector
+(`get_message_eml`), but the collection does not attach it.
+
+Attach step (documented, not in the collection). The framework's ingestion template has no attachment step. To attach
+the `.eml` to each alert, add a for_each after Create Record over `vars.incident_source_data`: run `get_message_eml`
+(user_id `vars.mailbox`, message_id the item's `id`), which returns the attachment IRI as `@id`, then an `update_record`
+on alerts with `link: {attachments: [<last segment of @id>]}`, the same primitive the FortiEDR v2 use cases use (`link`
+appends; a plain write would replace the attachments). Two points are open: the alert's record id comes from the upsert
+result, which the collection does not read yet, and a re-read would attach the `.eml` again, so the step needs a guard
+(for example, attach only on the alert's first create). Neither is live-verified.
 
 The collection is generated: `playbooks/ingestion_spec.py` builds it from `fsr_playbooks.ingestion_template` in the
 framework repo, replacing the template's REST stand-in with Search Emails. Regenerate with the framework's interpreter,

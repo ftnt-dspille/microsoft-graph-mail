@@ -6,7 +6,7 @@
   "contributor": "",
   "cs_approved": true,
   "cs_compatible": true,
-  "version": "3.0.3",
+  "version": "3.0.4",
   "category": "Email Server",
   "icon_small_name": "small.png",
   "icon_large_name": "large.png",
@@ -522,6 +522,17 @@
           "editable": true,
           "visible": true,
           "value": ""
+        },
+        {
+          "title": "Download Attachments",
+          "name": "download_attachments",
+          "type": "checkbox",
+          "tooltip": "Save each message's file and item attachments into the connector's temp folder. Off returns attachment metadata only.",
+          "description": "Select this option, the default, to download the file and item attachments of each message into the connector's temp folder, as Search Emails has always done. Clear it to return attachment metadata only (id, name, contentType, size and the rest of Graph's attachment fields without the bytes); nothing is written to the temp folder. Inline images are still embedded in the body when Parse Inline Images is on.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": true
         },
         {
           "title": "Limit",
@@ -1949,6 +1960,47 @@
           "type": "text",
           "tooltip": "The ID of the attachment, from List Attachments.",
           "description": "The ID of the attachment to fetch.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "handler_method": true,
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "operation": "get_message_eml",
+      "title": "Get Message as EML",
+      "description": "Fetches one message as an .eml file (the MIME source) and stores it in the FortiSOAR file store as an attachment. The returned @id is the attachment IRI to link to an alert with an update_record step.",
+      "category": "investigation",
+      "annotation": "get_message_eml",
+      "output_schema": {
+        "@id": "",
+        "name": "",
+        "size": "",
+        "sha256": "",
+        "message_id": "",
+        "cyops_file_path": ""
+      },
+      "parameters": [
+        {
+          "title": "User ID/User Principal Name",
+          "name": "user_id",
+          "type": "select",
+          "description": "Pick the user or mailbox (user principal name, usually an email address) from the tenant users. The list shows up to 999 users.",
+          "tooltip": "Pick the mailbox (user principal name) from the tenant users.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "apiOperation": "list_mailbox_users"
+        },
+        {
+          "title": "Message ID",
+          "name": "message_id",
+          "type": "text",
+          "tooltip": "The ID of the message to fetch as an .eml file.",
+          "description": "The ID of the message to fetch as an .eml file.",
           "required": true,
           "editable": true,
           "visible": true

@@ -110,6 +110,10 @@ class State:
 
 STATE = State()
 
+# The MIME source the fake returns for GET .../messages/{id}/$value (any known message).
+EML_SOURCE = (b"Subject: Quarterly invoice attached\r\nFrom: reporter@contoso.example.test\r\n"
+              b"Message-ID: <m-4@fake>\r\n\r\nSee attachments.\r\n")
+
 
 def _folder_ref(path):
     """Resolve a mailFolders path: 'inbox', an id, or 'inbox/childFolders/<id>' (what the
@@ -285,6 +289,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self._error(404, "ErrorItemNotFound", "The specified object was not found in the store.")
             del STATE.messages[mm.group(2)]
             return self._send(204)
+
+        mm = re.match(r"^/messages/([^/]+)/\$value$", rest)
+        if mm and method == "GET":
+            if mm.group(1) not in STATE.messages:
+                return self._error(404, "ErrorItemNotFound", "The specified object was not found in the store.")
+            return self._send(200, raw=EML_SOURCE, ctype="message/rfc822")
 
         mm = re.match(r"^/messages/([^/]+)(/(move|copy|forward|reply))?$", rest)
         if mm:

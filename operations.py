@@ -258,7 +258,21 @@ def handle_attachment(attachment, attachment_name, attachment_content, email_att
         logger.error("{0}".format(err))
 
 
-def extract_attachments(ms, endpoint, body_content, parse_inline, is_eml=False, **kwargs):
+def _download_flag(value, default):
+    """A checkbox value as a bool. An absent or empty value takes the default."""
+    if value is None:
+        return default
+    if isinstance(value, str):
+        text = value.strip().lower()
+        return default if not text else text in ('true', '1', 'yes', 'on')
+    return bool(value)
+
+
+def extract_attachments(ms, endpoint, body_content, parse_inline, is_eml=False, download_attachments=True,
+                        **kwargs):
+    """Attachments of one message. With download_attachments off, nothing is written to the temp
+    folder: every attachment comes back as its metadata (bytes removed by the pop above). Inline
+    images still go into the body when parse_inline is on, because the body needs their bytes."""
     try:
         resp = ms.make_rest_call(endpoint, method='GET')
         email_attachments = []
@@ -276,7 +290,14 @@ def extract_attachments(ms, endpoint, body_content, parse_inline, is_eml=False, 
                     content_type = attachment.get('contentType', '')
                     img_content = f"data:{content_type};base64,{attachment_content}"
                     body_content = body_content.replace('\"{}\"'.format('cid:' + contentId), img_content)
-                    handle_attachment(attachment, attachment_name, attachment_content, email_attachments, **kwargs)
+                    if download_attachments:
+                        handle_attachment(attachment, attachment_name, attachment_content, email_attachments,
+                                          **kwargs)
+                    else:
+                        email_attachments.append(attachment)
+
+                elif not download_attachments:
+                    email_attachments.append(attachment)
 
                 elif attachment_type == FILE_ATTACHMENT and not is_inline:
                     handle_attachment(attachment, attachment_name, attachment_content, email_attachments, **kwargs)
@@ -295,7 +316,7 @@ def extract_attachments(ms, endpoint, body_content, parse_inline, is_eml=False, 
     return [], body_content
 
 
-def get_email_attachments(ms, endpoint, email, parse_inline=False, **kwargs):
+def get_email_attachments(ms, endpoint, email, parse_inline=False, download_attachments=True, **kwargs):
     try:
         message_id = email.get('id')
         body_content = email.get('body', {}).get('content')
@@ -303,7 +324,7 @@ def get_email_attachments(ms, endpoint, email, parse_inline=False, **kwargs):
         if is_attachments or parse_inline:
             attachments_endpoint = f'{endpoint}/{message_id}/attachments'
             list_attachments, body_content = extract_attachments(ms, attachments_endpoint, body_content, parse_inline,
-                                                                 **kwargs)
+                                                                 download_attachments=download_attachments, **kwargs)
             if email.get('body'):
                 email['body']['content'] = body_content
             return list_attachments
@@ -454,6 +475,7 @@ def search_emails(config, params, **kwargs):
         parse_inline = params.get('parse_inline')
         search = params.get('search')
         mark_as_read = params.get('mark_read')
+        download = _download_flag(params.get('download_attachments'), True)
         if params.get('source') == ALL_FOLDERS:
             # The mailbox-wide collection spans every folder (graph_dev searched this way).
             message_endpoint = f'/v1.0/users/{user_id}/messages'
@@ -471,7 +493,8 @@ def search_emails(config, params, **kwargs):
             list_attachments = []
             if mark_as_read and update_message(ms, message_endpoint, email.get('id')):
                 email['isRead'] = True
-            attachments = get_email_attachments(ms, message_endpoint, email, parse_inline, **kwargs)
+            attachments = get_email_attachments(ms, message_endpoint, email, parse_inline,
+                                                download_attachments=download, **kwargs)
             if attachments:
                 list_attachments.extend(attachments)
             email['attachments'] = list_attachments
@@ -1038,6 +1061,44 @@ def get_attachment(config, params, **kwargs):
         raise ConnectorError(err)
 
 
+def _eml_file_name(subject, message_id):
+    """<subject>.eml, with path and control characters removed; a message id stands in for an empty subject."""
+    base = re.sub(r'[\\/:*?"<>|\r\n\t]+', ' ', subject or '').strip()[:100]
+    if not base:
+        base = 'message-' + re.sub(r'[^A-Za-z0-9_-]', '', message_id)[:16]
+    return base + '.eml'
+
+
+def get_message_eml(config, params, **kwargs):
+    """One message as an .eml (GET .../messages/{id}/$value), uploaded to the FortiSOAR file store as an
+    attachment. The returned @id is the attachment IRI that an update_record step links to an alert."""
+    try:
+        ms = MicrosoftGraphMail(config)
+        user_id = params.get('user_id')
+        message_id = params.get('message_id')
+        base = f'/v1.0/users/{user_id}/messages/{message_id}'
+        meta = ms.make_rest_call(base, method='GET', params={'$select': 'subject'})
+        subject = (meta.get('subject') or '') if isinstance(meta, dict) else ''
+        content = ms.make_rest_call(base + '/$value', method='GET')
+        if not isinstance(content, (bytes, bytearray)) or not content:
+            raise ConnectorError('No MIME content returned for message {0}'.format(message_id))
+        file_name = _eml_file_name(subject, message_id)
+        stored = _write_tmp_file(bytes(content), file_name)
+        attached = upload_file_to_cyops(file_path=stored, filename=file_name, name=file_name,
+                                        create_attachment=True, description=subject or file_name)
+        if not isinstance(attached, dict) or not attached.get('@id'):
+            raise ConnectorError('FortiSOAR did not return an attachment record for {0}'.format(file_name))
+        out = dict(attached)
+        out.update({'name': file_name, 'size': len(content), 'message_id': message_id,
+                    'cyops_file_path': stored, 'sha256': hashlib.sha256(content).hexdigest()})
+        return out
+    except ConnectorError:
+        raise
+    except Exception as err:
+        logger.error("{0}".format(err))
+        raise ConnectorError(err)
+
+
 def list_inbox_rules(config, params, **kwargs):
     """Inbox rules with two triage flags. Forwarding and redirect rules are the usual BEC
     persistence; a rule that deletes mail hides replies."""
@@ -1089,6 +1150,7 @@ operations = {
     'get_message': get_message,
     'list_attachments': list_attachments,
     'get_attachment': get_attachment,
+    'get_message_eml': get_message_eml,
     'list_inbox_rules': list_inbox_rules,
     'delete_inbox_rule': delete_inbox_rule,
     'list_mailbox_users': list_mailbox_users,

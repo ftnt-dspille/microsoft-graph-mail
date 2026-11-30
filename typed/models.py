@@ -117,6 +117,17 @@ class AttachmentContent(_Out):
     note: str = ""
 
 
+class MessageEml(_Out):
+    """Result of get_message_eml: the message's MIME source stored as a FortiSOAR attachment.
+    odata_id (@id) is the attachment IRI; an update_record step links it to an alert."""
+    odata_id: str = Field(alias="@id")
+    name: str
+    size: int
+    sha256: str
+    message_id: str
+    cyops_file_path: str
+
+
 class InboxRule(_Out):
     """A mailbox (inbox) rule as Graph returns it, plus two flags for BEC triage:
     forwardsOrRedirects (forwardTo, forwardAsAttachmentTo or redirectTo is set) and
@@ -216,6 +227,7 @@ class ListMessagesIn(MailboxIn):
     mark_as_read: Any = None
     mark_read: Any = None
     parse_inline: Any = None
+    download_attachments: Any = None
     save_email: Any = None
     limit: Any = None
 
@@ -371,6 +383,7 @@ OPERATION_MODELS: dict[str, tuple[type, Any]] = {
     "get_message": (MessageIn, Message),
     "list_attachments": (MessageIn, list[Attachment]),
     "get_attachment": (AttachmentIn, AttachmentContent),
+    "get_message_eml": (MessageIn, MessageEml),
     "list_inbox_rules": (RuleIn, list[InboxRule]),
     "delete_inbox_rule": (DeleteRuleIn, RuleDeleted),
     "move_email": (MoveCopyIn, Message),

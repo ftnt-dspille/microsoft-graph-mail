@@ -26,8 +26,8 @@ Environment (read at run time, never printed):
   LIVE_INGEST_EVIDENCE  local evidence file (default scratch/ingestion-evidence.json)
 
 The mailbox must hold at least one unread message in the folder, seeded before the run (for example with
-tools/seed_mailboxes.py). C3 needs a message that is still inside the window: see the release notes on
-receivedDateTime and read-state changes.
+tools/seed_mailboxes.py). C3 needs a message that is still inside the window (lastModifiedDateTime moves when its read state
+changes): see the release notes. The window filter is not yet live-verified; C3 is its proof.
 
 Run through make: make ingestion INSTANCE=<alias> LIVE_ENV=<envrun file>
 """
@@ -58,9 +58,10 @@ def _stamp(shift_days: int = 0) -> str:
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _graph_key(message: dict) -> str:
-    """The sourceId the Create Record Jinja writes: internetMessageId, else the Graph id."""
-    return str(message.get("internetMessageId") or "").strip() or str(message.get("id"))
+def _graph_key(mailbox: str, message: dict) -> str:
+    """The sourceId the Create Record Jinja writes: '<mailbox>:<internetMessageId>', else '<mailbox>:<Graph id>'."""
+    key = str(message.get("internetMessageId") or "").strip() or str(message.get("id"))
+    return f"{mailbox.strip().lower()}:{key}"
 
 
 class Harness:
@@ -91,8 +92,8 @@ class Harness:
     def messages_since(self, stamp: str) -> list[dict]:
         """The messages the playbook's window reads (the same search, the same window)."""
         return self.graph("search_emails", user_id=self.mailbox, source="Folder Path", folder_id=self.folder,
-                          odata_query=f"$filter=receivedDateTime ge {stamp}", limit=MAX_ITEMS,
-                          mark_read=False, parse_inline=False) or []
+                          odata_query=f"$filter=lastModifiedDateTime ge {stamp}", limit=MAX_ITEMS,
+                          mark_read=False, parse_inline=False, download_attachments=False) or []
 
     def watermark(self) -> str | None:
         try:
@@ -145,7 +146,7 @@ class Harness:
         base_keys = {str(a.get("sourceId")) for a in before}
         wm0 = self.watermark()
         window1 = wm0 or _stamp(shift_days=-BACKFILL_DAYS)
-        expected1 = {_graph_key(m) for m in self.messages_since(window1)}
+        expected1 = {_graph_key(self.mailbox, m) for m in self.messages_since(window1)}
 
         # C1 first pull
         r1 = self.trigger_and_wait("pull")
@@ -162,7 +163,7 @@ class Harness:
                    duplicate_source_ids=dups1, watermark_before=wm0, watermark_after=wm1, window_from=window1)
 
         # C2 re-pull with nothing new
-        expected2 = {_graph_key(m) for m in self.messages_since(wm1)}
+        expected2 = {_graph_key(self.mailbox, m) for m in self.messages_since(wm1)}
         n2 = len(after1)
         r2 = self.trigger_and_wait("re-pull")
         after2 = self.alerts()

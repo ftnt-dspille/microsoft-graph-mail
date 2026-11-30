@@ -9,10 +9,12 @@ wiring (watermark, lagged window, cap, Save Result, Create Record upsert) stays 
 The use case: a reported-phishing mailbox folder becomes FortiSOAR alerts, one per message.
 
 * Fetch reads the mailbox and folder the analyst enters in the wizard (Start configuration fields
-  ``mailbox`` and ``folder``; nothing is hard-coded), messages received since the watermark, up to
+  ``mailbox`` and ``folder``; nothing is hard-coded), messages modified since the watermark
+  (lastModifiedDateTime; not yet live-verified, see the window comment in connector_fetch), up to
   Maximum Records Per Run.
-* Create Record upserts an alert per message, keyed on ``sourceId``: the message's
-  internetMessageId, or the Graph message id when internetMessageId is empty (see SOURCE_ID_EXPR).
+* Create Record upserts an alert per message, keyed on ``sourceId``: ``<mailbox>:<internetMessageId>``
+  (the mailbox lower-cased, so the same message forwarded to two mailboxes gets two alerts), or
+  ``<mailbox>:<Graph message id>`` when internetMessageId is empty (see SOURCE_ID_EXPR).
 * name is the subject; severity is Medium (a mail message has no vendor severity); state and status
   are create-only; the description carries sender, received time, isRead, attachment names and count,
   and a body preview, all escaped.
@@ -23,6 +25,17 @@ Regenerate with the framework's interpreter (it owns the template and the ``yaml
         ~/PycharmProjects/fsr-playbook-framework/.venv/bin/python playbooks/ingestion_spec.py
 
 Then run ``python3 playbooks/build.py`` to compile both YAML sources into playbooks.json.
+
+Attach step (documented, NOT in the collection). The framework's ingestion template has no attachment
+step, so the collection does not attach the .eml. The connector side is get_message_eml: it fetches
+GET /v1.0/users/{user_id}/messages/{id}/$value, stores it as a FortiSOAR attachment and returns the
+attachment IRI as ``@id``. To attach it to each alert, add after Create Record a for_each over
+``vars.incident_source_data`` that calls get_message_eml (user_id = vars.mailbox, message_id = the
+item's id) and then an update_record on alerts with ``link: {attachments: [<@id last segment>]}``
+(the same primitive the FortiEDR v2 use cases use; ``link`` appends, a plain write would replace).
+Open points: the alert's record id comes from the upsert result, which this collection does not
+read; and a re-read would attach the .eml again, so the step needs a guard (for example attach only
+on the alert's first create). Neither is live-verified.
 """
 from __future__ import annotations
 
@@ -45,8 +58,9 @@ FETCH_NAME = f"> {LABEL} > Fetch"
 # Natural key of the alerts module. sourceId is the message's RFC 822 Message-ID; the Graph id is
 # the fallback for a message that has none (rare, but Graph does return it empty for some items).
 SOURCE_ID_EXPR = (
-    "{{ vars.item.internetMessageId | default('', true) | string | trim "
-    "or vars.item.id | string }}"
+    "{{ ((vars.mailbox | default('', true) | string | trim | lower) ~ ':' ~ "
+    "(vars.item.internetMessageId | default('', true) | string | trim "
+    "or vars.item.id | string)) }}"
 )
 
 # Synthetic record: the Data Mapping preview and the offline mock both read it. Reserved domain
@@ -97,14 +111,16 @@ FETCH_DESCRIPTION = (
 
 FETCH_COMMENT = (
     "Search Emails on the configured mailbox (vars.mailbox) and folder (vars.folder, Inbox by default), "
-    "receivedDateTime at or after the watermark, up to Maximum Records Per Run. mark_read and "
-    "parse_inline are off, so the message stays unread and no inline images are parsed. The "
-    "connector returns the messages as a plain list (Graph's value array, unwrapped). Create Record "
-    "upserts on sourceId; status and state are create-only, so triage in FortiSOAR is never reset. "
-    "KNOWN GAPS: receivedDateTime does not change when a message is read, so a read-state change is "
-    "refreshed only while the message is still inside the window; and search_emails downloads the "
-    "bytes of file attachments into the connector's temp folder even with parse_inline off (see "
-    "release_notes.md)."
+    "lastModifiedDateTime at or after the watermark, up to Maximum Records Per Run. mark_read and "
+    "parse_inline are off, so the message stays unread and no inline images are parsed. "
+    "download_attachments is off: each message's attachments come back as metadata only, and nothing "
+    "is written to the connector's temp folder. The connector returns the messages as a plain list "
+    "(Graph's value array, unwrapped). Create Record upserts on sourceId, '<mailbox>:<internetMessageId>' "
+    "(the Graph id after the mailbox when internetMessageId is empty); status and state are create-only, "
+    "so triage in FortiSOAR is never reset. NOT YET LIVE-VERIFIED: the lastModifiedDateTime window "
+    "(a read-state change should move a message into the window and refresh its alert). The live run "
+    "(make ingestion, check C3) will prove it. The .eml attachment is not wired in this collection; see "
+    "the attach step in ingestion_spec.py and release_notes.md."
 )
 
 WINDOW_COMMENT = (
@@ -181,6 +197,15 @@ def connector_fetch(doc: dict, sample: dict) -> dict:
     _split_window(steps)
     _add_mailbox_fields(fetch_pb)
     idx = next(i for i, s in enumerate(steps) if s["name"] == "Fetch")
+    # The mailbox travels to Ingest with the records: sourceId is '<mailbox>:<id>' and Ingest has no
+    # other way to read the wizard's mailbox (it reads the Fetch playbook's Save Result, as the template
+    # does for the macro).
+    save = next(st for st in steps if st["name"] == "Save Result")
+    save["vars"]["mailbox"] = "{{ vars.mailbox }}"
+    # NOT YET LIVE-VERIFIED (3.0.4). receivedDateTime does not change when a message is read or
+    # flagged; lastModifiedDateTime does, so the window is meant to pick up read-state changes. The live
+    # run's C3 check is the proof; until it passes, treat this filter as unproven.
+    odata_window = "$filter=lastModifiedDateTime ge {{ vars.window_from }}"
     # search_emails returns the message list itself, so the mock is the list under "data".
     steps[idx] = {
         "name": "Fetch",
@@ -193,10 +218,11 @@ def connector_fetch(doc: dict, sample: dict) -> dict:
             "user_id": "{{ vars.mailbox }}",
             "source": "Folder Path",
             "folder_id": "{{ vars.folder | default('Inbox', true) }}",
-            "odata_query": "$filter=receivedDateTime ge {{ vars.window_from }}",
+            "odata_query": odata_window,
             "limit": "{{ vars.max_items }}",
             "mark_read": False,
             "parse_inline": False,
+            "download_attachments": False,
         },
         "mock_result": _Literal(json.dumps({"data": [sample]}, indent=2) + "\n"),
         "next": "Within Cap",
@@ -210,6 +236,9 @@ def connector_ingest(doc: dict) -> dict:
     ingest_pb = next(p for p in doc["playbooks"] if p["name"] == f"{LABEL} > Ingest")
     create = next(st for st in ingest_pb["steps"] if st["name"] == "Create Record")
     create["fields"]["sourceId"] = SOURCE_ID_EXPR
+    # The mailbox the records came from, read off the Fetch playbook's Save Result (see connector_fetch).
+    conf = next(st for st in ingest_pb["steps"] if st["name"] == "Configuration")
+    conf["vars"]["mailbox"] = "{{ vars.steps.Fetch_Records.mailbox }}"
     return doc
 
 

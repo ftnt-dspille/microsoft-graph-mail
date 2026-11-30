@@ -179,10 +179,21 @@ def test_fetch_is_search_emails_with_the_planned_inputs(doc):
     assert p["user_id"] == "{{ vars.mailbox }}"
     assert p["source"] == "Folder Path"
     assert "vars.folder" in p["folder_id"]
-    assert p["odata_query"] == "$filter=receivedDateTime ge {{ vars.window_from }}"
+    assert p["odata_query"] == "$filter=lastModifiedDateTime ge {{ vars.window_from }}"
     assert p["limit"] == "{{ vars.max_items }}"
     assert p["mark_read"] is False and p["parse_inline"] is False
+    assert p["download_attachments"] is False
     assert "search" not in p
+
+
+def test_window_filter_is_flagged_not_yet_live_verified(doc):
+    # The lastModifiedDateTime window is unproven until the live run's C3 check passes; the Fetch
+    # comment says so, and so does the spec comment (ingestion_spec.py).
+    step = _step(_pb(doc, FETCH), "Fetch")
+    assert "NOT YET LIVE-VERIFIED" in step["comment"]
+    assert "C3" in step["comment"]
+    spec_text = (REPO / "playbooks" / "ingestion_spec.py").read_text()
+    assert "NOT YET LIVE-VERIFIED" in spec_text
 
 
 def test_fetch_params_are_declared_and_accepted_by_the_typed_model(doc):
@@ -226,7 +237,8 @@ def test_window_reads_the_watermark_or_the_backfill(doc):
 
 def test_odata_filter_renders_from_the_window(doc):
     rendered = _render(_fetch_params(doc)["odata_query"], vars={"window_from": "2026-11-20T00:00:00Z"})
-    assert rendered == "$filter=receivedDateTime ge 2026-11-20T00:00:00Z"
+    assert rendered == "$filter=lastModifiedDateTime ge 2026-11-20T00:00:00Z"
+    assert "receivedDateTime" not in rendered
 
 
 def test_cap_decision_fails_at_the_cap(doc):
@@ -246,14 +258,34 @@ def test_fetch_is_the_only_connector_read_and_sits_before_the_cap(doc):
 
 # --- Ingest: sourceId, upsert, create-only fields, watermark ----------------------------------
 
-def test_source_id_falls_back_to_the_graph_id(doc):
+MAILBOX = "Reporter.Box@Mail.Example.Invalid"
+MAILBOX_KEY = "reporter.box@mail.example.invalid"
+
+
+def test_source_id_is_the_mailbox_and_the_internet_message_id(doc):
     expr = _source_id_expr(doc)
-    assert _render(expr, vars={"item": _item()}).strip() == "<msg-1@mail.example.invalid>"
+    key = _render(expr, vars={"item": _item(), "mailbox": MAILBOX}).strip()
+    assert key == MAILBOX_KEY + ":<msg-1@mail.example.invalid>"
+    # The same message forwarded to a second mailbox must not collide with the first.
+    other = _render(expr, vars={"item": _item(), "mailbox": "second@mail.example.invalid"}).strip()
+    assert other != key
+
+
+def test_source_id_falls_back_to_the_graph_id_with_the_same_mailbox_prefix(doc):
+    expr = _source_id_expr(doc)
     for empty in ("", "   ", None):
-        assert _render(expr, vars={"item": _item(internetMessageId=empty)}).strip() == "AAMk-graph-id-1"
+        got = _render(expr, vars={"item": _item(internetMessageId=empty), "mailbox": MAILBOX}).strip()
+        assert got == MAILBOX_KEY + ":AAMk-graph-id-1"
     no_key = _item()
     del no_key["internetMessageId"]
-    assert _render(expr, vars={"item": no_key}).strip() == "AAMk-graph-id-1"
+    assert _render(expr, vars={"item": no_key, "mailbox": MAILBOX}).strip() == MAILBOX_KEY + ":AAMk-graph-id-1"
+
+
+def test_mailbox_reaches_ingest_through_the_fetch_save_result(doc):
+    # Ingest reads the mailbox the records came from; Save Result is the Fetch -> Ingest contract.
+    assert _step(_pb(doc, FETCH), "Save Result")["vars"]["mailbox"] == "{{ vars.mailbox }}"
+    conf = _step(_pb(doc, INGEST), "Configuration")["vars"]
+    assert conf["mailbox"] == "{{ vars.steps.Fetch_Records.mailbox }}"
 
 
 def test_create_record_upserts_on_source_id(doc, compiled):
