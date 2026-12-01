@@ -30,7 +30,7 @@
             "reporter"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796072542,
+          "lastModifyDate": 1796167492,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/89cd4a2b-e1b2-5ab4-a576-3eb1e842c08c",
@@ -510,7 +510,7 @@
             "body"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796072542,
+          "lastModifyDate": 1796167492,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/21b995ba-a6fa-5c2c-b65f-ec2ba1da1f70",
@@ -674,7 +674,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796072542,
+          "lastModifyDate": 1796167492,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/1c1002b1-5156-56ee-adda-edeca4ed6505",
@@ -1034,7 +1034,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796072542,
+          "lastModifyDate": 1796167492,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/ca8701be-a99c-5111-b20c-a5baaee49c02",
@@ -1252,7 +1252,7 @@
             "sender"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796072542,
+          "lastModifyDate": 1796167492,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/e778d09a-d984-5fac-a3a4-827b71646a71",
@@ -1448,7 +1448,7 @@
             "alert_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796072542,
+          "lastModifyDate": 1796167492,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/54431862-900f-5e89-aec4-a4d6248f93ce",
@@ -2170,7 +2170,7 @@
             "phishing_subject"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796072542,
+          "lastModifyDate": 1796167492,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/b7ccabc6-a834-5b41-b0b6-58de774110d8",
@@ -2391,7 +2391,7 @@
             "overrideIfNoMatch"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796072543,
+          "lastModifyDate": 1796167492,
           "collection": "/api/3/workflow_collections/aef2a345-fa60-5da5-88cd-b32c3aa4cf41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/5b868945-e54f-59db-8c57-1678b87e3809",
@@ -2605,14 +2605,14 @@
             "fetch",
             "dataingestion"
           ],
-          "description": "Reads the last-pull-time watermark and fetches the messages received since then from the mailbox and folder the wizard's configuration names (Search Emails). The Fetch step is the connector's search_emails operation; the rest of the chain is the framework's ingestion pattern.",
+          "description": "Reads the last-pull-time watermark and fetches the messages modified since then from the mailbox and folder the wizard's configuration names (Search Emails). The rest of the chain is the framework's ingestion pattern.",
           "isActive": true,
           "debug": false,
           "singleRecordExecution": false,
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796072543,
+          "lastModifyDate": 1796167492,
           "collection": "/api/3/workflow_collections/aef2a345-fa60-5da5-88cd-b32c3aa4cf41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/42ba3117-f2a1-5137-a585-a43cdc53110a",
@@ -2723,7 +2723,7 @@
               "name": "Set Window",
               "description": null,
               "arguments": {
-                "window_from": "{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data['hydra:member'] or vars.steps.Get_Macro_Value.data['hydra:member'][0].value == '0' %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format('YYYY-MM-DDTHH:mm:ss[Z]') }}{% else %}{{ vars.steps.Get_Macro_Value.data['hydra:member'][0].value }}{% endif %}"
+                "window_from": "{% if vars.last_pull_time %}{{ vars.last_pull_time }}{% else %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format('YYYY-MM-DDTHH:mm:ss[Z]') }}{% endif %}"
               },
               "status": null,
               "top": "770",
@@ -2824,7 +2824,8 @@
                 "data": "{{ vars.steps.Fetch.data | default([]) }}",
                 "current_time": "{{vars.curr_timestamp}}",
                 "MicrosoftGraphMailv2MacroName": "{{vars.MicrosoftGraphMailv2MacroName}}",
-                "mailbox": "{{ vars.mailbox }}"
+                "mailbox": "{{ vars.mailbox }}",
+                "folder": "{{ vars.folder }}"
               },
               "status": null,
               "top": "1160",
@@ -2981,7 +2982,7 @@
             {
               "@type": "WorkflowGroup",
               "name": "Note: Set Window",
-              "description": "window_from: the watermark when one exists, else now minus the backfill. A separate step so it can read last_pull_time set by Set Time Configuration.",
+              "description": "Its own step because a set_variable step cannot read a var it sets itself (the Defender collection found every pull fell back to the backfill when window_from read last_pull_time in the same step).",
               "type": "note",
               "isCollapsed": false,
               "hasTriggerStep": false,
@@ -2990,7 +2991,7 @@
               "reusable": false,
               "top": "826",
               "left": "540",
-              "height": "116",
+              "height": "138",
               "width": "440",
               "uuid": "36420d29-93d5-5ce5-9437-6537851454c1",
               "recordTags": []
@@ -2998,14 +2999,14 @@
             {
               "@type": "WorkflowGroup",
               "name": "Note: Fetch",
-              "description": "Search Emails on the configured mailbox (vars.mailbox) and folder (vars.folder, Inbox by default), lastModifiedDateTime at or after the watermark, up to Maximum Records Per Run. mark_read and parse_inline are off, so the message stays unread and no inline images are parsed. download_attachments is off: each message's attachments come back as metadata only, and nothing is written to the connector's temp folder. The connector returns the messages as a plain list (Graph's value array, unwrapped). Create Record upserts on sourceId, '<mailbox>:<internetMessageId>' (the Graph id after the mailbox when internetMessageId is empty); status and state are create-only, so triage in FortiSOAR is never reset. NOT YET LIVE-VERIFIED: the lastModifiedDateTime window (a read-state change should move a message into the window and refresh its alert). The live run (make ingestion, check C3) will prove it. The Attach EML step attaches the .eml to a NEW alert only (create only, NOT YET LIVE-VERIFIED); see ingestion_spec.py and the README.",
+              "description": "Search Emails on the configured mailbox (vars.mailbox) and folder (vars.folder, Inbox by default), messages lastModifiedDateTime at or after the watermark, up to Maximum Records Per Run. mark_read and parse_inline are off, so the message stays unread and no inline images are parsed. download_attachments is off: each message's attachments come back as metadata only, and nothing is written to the connector's temp folder. The connector returns the messages as a plain list (Graph's value array, unwrapped). Create Record upserts on sourceId, '<mailbox>:<internetMessageId>' (the Graph id after the mailbox when internetMessageId is empty); status and state are create-only, so triage in FortiSOAR is never reset. Live-verified: additive in-place changes (a category add, a flag set) move lastModifiedDateTime and the alert refreshes in place; a read-state change does NOT move lastModifiedDateTime, so marking a message read does not re-ingest it. The Attach EML step attaches the .eml to a NEW alert only (create only, NOT YET LIVE-VERIFIED); see ingestion_spec.py and the README.",
               "type": "note",
               "isCollapsed": false,
               "hasTriggerStep": false,
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "962",
+              "top": "984",
               "left": "880",
               "height": "360",
               "width": "440",
@@ -3022,7 +3023,7 @@
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "1342",
+              "top": "1364",
               "left": "540",
               "height": "160",
               "width": "440",
@@ -3039,7 +3040,7 @@
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "1522",
+              "top": "1544",
               "left": "880",
               "height": "94",
               "width": "440",
@@ -3072,7 +3073,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796072543,
+          "lastModifyDate": 1796167492,
           "collection": "/api/3/workflow_collections/aef2a345-fa60-5da5-88cd-b32c3aa4cf41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/7240bd9a-c5cf-5e37-9109-16e12675c408",
@@ -3186,6 +3187,7 @@
                 "incident_source_data": "{{ vars.steps.Fetch_Records.data }}",
                 "MicrosoftGraphMailv2MacroName": "{{ vars.steps.Fetch_Records.MicrosoftGraphMailv2MacroName }}",
                 "mailbox": "{{ vars.steps.Fetch_Records.mailbox }}",
+                "folder": "{{ vars.steps.Fetch_Records.folder }}",
                 "run_started": "{{ arrow.utcnow().shift(seconds=-1).isoformat() }}"
               },
               "status": null,
@@ -3469,7 +3471,7 @@
             "run_started"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796072543,
+          "lastModifyDate": 1796167492,
           "collection": "/api/3/workflow_collections/aef2a345-fa60-5da5-88cd-b32c3aa4cf41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/d650a68a-015e-5cba-94d2-feaf0f1b1ecc",

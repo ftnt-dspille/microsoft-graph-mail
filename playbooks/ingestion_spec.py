@@ -2,16 +2,20 @@
 """Generate playbooks/ingestion.yaml: the Data Ingestion Wizard collection for Microsoft Graph Mail.
 
 Built from fsr_playbooks.ingestion_template (the framework's three-playbook chain: Init Macros,
-Fetch, Ingest). The template's Fetch step is a Utilities REST stand-in; this script swaps that one
-step for the connector's own ``search_emails`` operation and keeps the step name, so the template's
-wiring (watermark, lagged window, cap, Save Result, Create Record upsert) stays as shipped.
+Fetch, Ingest). The spec is declarative: fetch_connector / fetch_operation make the template emit
+the real ``search_emails`` Fetch step, fetch_params carries its arguments, fetch_start_fields are
+the wizard's mailbox/folder form, and fetch_comment / fetch_description carry this connector's
+prose. Only the sourceId override (the internetMessageId fallback) and the Attach EML child remain
+as post-processing.
 
 The use case: a reported-phishing mailbox folder becomes FortiSOAR alerts, one per message.
 
 * Fetch reads the mailbox and folder the analyst enters in the wizard (Start configuration fields
   ``mailbox`` and ``folder``; nothing is hard-coded), messages modified since the watermark
-  (lastModifiedDateTime; not yet live-verified, see the window comment in connector_fetch), up to
-  Maximum Records Per Run.
+  (lastModifiedDateTime), up to Maximum Records Per Run. Live-verified on the lab tenant: additive
+  in-place changes (a category add, a flag set) move lastModifiedDateTime and re-enter the window,
+  so the alert refreshes in place; a read-state change does NOT move lastModifiedDateTime, so
+  marking a message read never re-ingests it (see FETCH_COMMENT and the live harness's C3).
 * Create Record upserts an alert per message, keyed on ``sourceId``: ``<mailbox>:<internetMessageId>``
   (the mailbox lower-cased, so the same message forwarded to two mailboxes gets two alerts), or
   ``<mailbox>:<Graph message id>`` when internetMessageId is empty (see SOURCE_ID_EXPR).
@@ -112,28 +116,24 @@ DESCRIPTION_TEMPLATE = (
 NAME_TEMPLATE = "{{ vars.item.subject | default('Untitled message', true) | truncate(250) }}"
 
 FETCH_DESCRIPTION = (
-    "Reads the last-pull-time watermark and fetches the messages received since then from the "
-    "mailbox and folder the wizard's configuration names (Search Emails). The Fetch step is the "
-    "connector's search_emails operation; the rest of the chain is the framework's ingestion pattern."
+    "Reads the last-pull-time watermark and fetches the messages modified since then from the "
+    "mailbox and folder the wizard's configuration names (Search Emails). The rest of the chain "
+    "is the framework's ingestion pattern."
 )
 
 FETCH_COMMENT = (
     "Search Emails on the configured mailbox (vars.mailbox) and folder (vars.folder, Inbox by default), "
-    "lastModifiedDateTime at or after the watermark, up to Maximum Records Per Run. mark_read and "
+    "messages lastModifiedDateTime at or after the watermark, up to Maximum Records Per Run. mark_read and "
     "parse_inline are off, so the message stays unread and no inline images are parsed. "
     "download_attachments is off: each message's attachments come back as metadata only, and nothing "
     "is written to the connector's temp folder. The connector returns the messages as a plain list "
     "(Graph's value array, unwrapped). Create Record upserts on sourceId, '<mailbox>:<internetMessageId>' "
     "(the Graph id after the mailbox when internetMessageId is empty); status and state are create-only, "
-    "so triage in FortiSOAR is never reset. NOT YET LIVE-VERIFIED: the lastModifiedDateTime window "
-    "(a read-state change should move a message into the window and refresh its alert). The live run "
-    "(make ingestion, check C3) will prove it. The Attach EML step attaches the .eml to a NEW alert only "
-    "(create only, NOT YET LIVE-VERIFIED); see ingestion_spec.py and the README."
-)
-
-WINDOW_COMMENT = (
-    "window_from: the watermark when one exists, else now minus the backfill. A separate step so it "
-    "can read last_pull_time set by Set Time Configuration."
+    "so triage in FortiSOAR is never reset. Live-verified: additive in-place changes (a category add, a "
+    "flag set) move lastModifiedDateTime and the alert refreshes in place; a read-state change does NOT "
+    "move lastModifiedDateTime, so marking a message read does not re-ingest it. The Attach EML step "
+    "attaches the .eml to a NEW alert only (create only, NOT YET LIVE-VERIFIED); see ingestion_spec.py "
+    "and the README."
 )
 
 
@@ -141,8 +141,6 @@ def build_spec(version: str) -> IngestionSpec:
     return IngestionSpec(
         slug=CONNECTOR,
         label=LABEL,
-        # Stand-in URL: replaced by the connector step below. Kept so the template validates.
-        url="https://unused.invalid/",
         module="alerts",
         source_id_field="id",
         records_path="",
@@ -156,97 +154,42 @@ def build_spec(version: str) -> IngestionSpec:
         lag_seconds=60,
         version=version,
         collection=f"Sample - {LABEL} Ingestion - {version}",
-    )
-
-
-def _fetch_playbook(doc: dict) -> dict:
-    return next(p for p in doc["playbooks"] if p["name"] == FETCH_NAME)
-
-
-def _split_window(steps: list) -> None:
-    """Move window_from into its own step. A set_variable step cannot read a var it sets itself
-    (the Defender collection found every pull fell back to the backfill), so the window reads
-    last_pull_time from the step before."""
-    tc = next(i for i, st in enumerate(steps) if st["name"] == "Set Time Configuration")
-    tc_step = steps[tc]
-    window_expr = tc_step["vars"].pop("window_from")
-    tc_step["next"] = "Set Window"
-    steps.insert(tc + 1, {
-        "name": "Set Window",
-        "type": "set_variable",
-        "comment": WINDOW_COMMENT,
-        "vars": {"window_from": window_expr},
-        "next": "Fetch",
-    })
-
-
-def _add_mailbox_fields(fetch_pb: dict) -> None:
-    """Start carries Mailbox (UPN) and Folder; Configuration holds their matching vars."""
-    start = next(st for st in fetch_pb["steps"] if st["name"] == "Start")
-    start["configuration_schema"].extend([
-        {"title": "Mailbox (UPN)", "required": True, "editable": True, "visible": True,
-         "type": "text", "name": "mailbox", "value": "",
-         "tooltip": "The mailbox to read, as its user principal name (its sign-in address). Required."},
-        {"title": "Folder", "required": False, "editable": True, "visible": True,
-         "type": "text", "name": "folder", "value": "Inbox",
-         "tooltip": "Folder to read: Inbox by default, or a nested folder as Parent/Child (for example "
-                    "Inbox/Phishing). Empty reads the Inbox."},
-    ])
-    conf = next(st for st in fetch_pb["steps"] if st["name"] == "Configuration")
-    conf["vars"]["mailbox"] = ""
-    conf["vars"]["folder"] = "Inbox"
-
-
-def connector_fetch(doc: dict, sample: dict) -> dict:
-    """Replace the template's REST stand-in in the Fetch playbook with search_emails."""
-    fetch_pb = _fetch_playbook(doc)
-    fetch_pb["description"] = FETCH_DESCRIPTION
-    steps = fetch_pb["steps"]
-    _split_window(steps)
-    _add_mailbox_fields(fetch_pb)
-    idx = next(i for i, s in enumerate(steps) if s["name"] == "Fetch")
-    # The mailbox travels to Ingest with the records: sourceId is '<mailbox>:<id>' and Ingest has no
-    # other way to read the wizard's mailbox (it reads the Fetch playbook's Save Result, as the template
-    # does for the macro).
-    save = next(st for st in steps if st["name"] == "Save Result")
-    save["vars"]["mailbox"] = "{{ vars.mailbox }}"
-    # NOT YET LIVE-VERIFIED (3.0.4). receivedDateTime does not change when a message is read or
-    # flagged; lastModifiedDateTime does, so the window is meant to pick up read-state changes. The live
-    # run's C3 check is the proof; until it passes, treat this filter as unproven.
-    odata_window = "$filter=lastModifiedDateTime ge {{ vars.window_from }}"
-    # search_emails returns the message list itself, so the mock is the list under "data".
-    steps[idx] = {
-        "name": "Fetch",
-        "type": "connector",
-        "connector": CONNECTOR,
-        "operation": "search_emails",
-        "config": "",
-        "comment": FETCH_COMMENT,
-        "params": {
+        fetch_connector=CONNECTOR,
+        fetch_operation="search_emails",
+        fetch_params={
             "user_id": "{{ vars.mailbox }}",
             "source": "Folder Path",
             "folder_id": "{{ vars.folder | default('Inbox', true) }}",
-            "odata_query": odata_window,
+            # Live-verified: additive in-place changes (a category add, a flag set) move
+            # lastModifiedDateTime and re-enter the window; a read-state change does not.
+            "odata_query": "$filter=lastModifiedDateTime ge {{ vars.window_from }}",
             "limit": "{{ vars.max_items }}",
             "mark_read": False,
             "parse_inline": False,
             "download_attachments": False,
         },
-        "mock_result": _Literal(json.dumps({"data": [sample]}, indent=2) + "\n"),
-        "next": "Within Cap",
-    }
-    return doc
+        fetch_start_fields=[
+            {"title": "Mailbox (UPN)", "required": True, "editable": True, "visible": True,
+             "type": "text", "name": "mailbox", "value": "",
+             "tooltip": "The mailbox to read, as its user principal name (its sign-in address). Required."},
+            {"title": "Folder", "required": False, "editable": True, "visible": True,
+             "type": "text", "name": "folder", "value": "Inbox",
+             "tooltip": "Folder to read: Inbox by default, or a nested folder as Parent/Child (for example "
+                        "Inbox/Phishing). Empty reads the Inbox."},
+        ],
+        fetch_description=FETCH_DESCRIPTION,
+        fetch_comment=FETCH_COMMENT,
+    )
 
 
 def connector_ingest(doc: dict) -> dict:
     """sourceId: the internetMessageId, falling back to the Graph id (the template keys on
-    vars.item.<source_id_field>, which cannot express the fallback)."""
+    vars.item.<source_id_field>, which cannot express the fallback). The mailbox itself travels
+    via fetch_start_fields: the template saves it on the Fetch's Save Result and reads it back
+    into Ingest's Configuration, so SOURCE_ID_EXPR's vars.mailbox resolves."""
     ingest_pb = next(p for p in doc["playbooks"] if p["name"] == f"{LABEL} > Ingest")
     create = next(st for st in ingest_pb["steps"] if st["name"] == "Create Record")
     create["fields"]["sourceId"] = SOURCE_ID_EXPR
-    # The mailbox the records came from, read off the Fetch playbook's Save Result (see connector_fetch).
-    conf = next(st for st in ingest_pb["steps"] if st["name"] == "Configuration")
-    conf["vars"]["mailbox"] = "{{ vars.steps.Fetch_Records.mailbox }}"
     return doc
 
 
@@ -357,12 +300,13 @@ def render() -> str:
     """The ingestion collection as YAML text (what ingestion.yaml holds)."""
     version = json.loads(INFO.read_text())["version"]
     doc = ingestion_template(build_spec(version))
-    doc = connector_fetch(doc, SAMPLE_MESSAGE)
     doc = connector_ingest(doc)
     doc = connector_attach(doc)
     header = (
         f"# Data ingestion playbooks for {LABEL} ({CONNECTOR}).\n"
-        "# Generated by playbooks/ingestion_spec.py from fsr_playbooks.ingestion_template.\n"
+        "# Generated by playbooks/ingestion_spec.py from fsr_playbooks.ingestion_template\n"
+        "# (fetch_connector / fetch_operation / fetch_params / fetch_start_fields on the spec;\n"
+        "# only the sourceId override and the Attach EML child are post-processing here).\n"
         "# Fetch is the connector's search_emails operation; Create Record upserts alerts on sourceId;\n"
         "# Attach EML attaches the .eml to alerts this run created (child playbook, create only).\n\n"
     )
