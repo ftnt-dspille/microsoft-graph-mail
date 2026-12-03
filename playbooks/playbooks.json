@@ -1,4 +1,11 @@
 {
+  "type": "workflow_collections",
+  "macros": [],
+  "exported_tags": [
+    "Microsoft",
+    "microsoft-graph-mail-v2",
+    "use-case"
+  ],
   "data": [
     {
       "@type": "WorkflowCollection",
@@ -30,7 +37,7 @@
             "reporter"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796328167,
+          "lastModifyDate": 1796328995,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/89cd4a2b-e1b2-5ab4-a576-3eb1e842c08c",
@@ -522,7 +529,7 @@
             "body"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796328167,
+          "lastModifyDate": 1796328995,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/21b995ba-a6fa-5c2c-b65f-ec2ba1da1f70",
@@ -702,7 +709,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796328167,
+          "lastModifyDate": 1796328995,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/1c1002b1-5156-56ee-adda-edeca4ed6505",
@@ -1070,7 +1077,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796328167,
+          "lastModifyDate": 1796328995,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/ca8701be-a99c-5111-b20c-a5baaee49c02",
@@ -1300,7 +1307,7 @@
             "sender"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796328167,
+          "lastModifyDate": 1796328995,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/e778d09a-d984-5fac-a3a4-827b71646a71",
@@ -1504,7 +1511,7 @@
             "alert_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796328167,
+          "lastModifyDate": 1796328995,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/54431862-900f-5e89-aec4-a4d6248f93ce",
@@ -2242,7 +2249,7 @@
             "phishing_subject"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796328167,
+          "lastModifyDate": 1796328995,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/b7ccabc6-a834-5b41-b0b6-58de774110d8",
@@ -2471,7 +2478,7 @@
             "overrideIfNoMatch"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796328168,
+          "lastModifyDate": 1796328998,
           "collection": "/api/3/workflow_collections/aef2a345-fa60-5da5-88cd-b32c3aa4cf41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/5b868945-e54f-59db-8c57-1678b87e3809",
@@ -2692,7 +2699,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796328168,
+          "lastModifyDate": 1796328998,
           "collection": "/api/3/workflow_collections/aef2a345-fa60-5da5-88cd-b32c3aa4cf41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/42ba3117-f2a1-5137-a585-a43cdc53110a",
@@ -3113,7 +3120,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796328168,
+          "lastModifyDate": 1796328998,
           "collection": "/api/3/workflow_collections/aef2a345-fa60-5da5-88cd-b32c3aa4cf41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/7240bd9a-c5cf-5e37-9109-16e12675c408",
@@ -3513,7 +3520,7 @@
             "run_started"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796328168,
+          "lastModifyDate": 1796328998,
           "collection": "/api/3/workflow_collections/aef2a345-fa60-5da5-88cd-b32c3aa4cf41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/d650a68a-015e-5cba-94d2-feaf0f1b1ecc",

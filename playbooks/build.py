@@ -69,6 +69,7 @@ def main(argv):
     base = [fsrpb(), "--db", str(db)]
 
     collections = []
+    head = None
     with tempfile.TemporaryDirectory() as tmp:
         for src in SOURCES:
             out = Path(tmp) / (src.stem + ".json")
@@ -76,9 +77,14 @@ def main(argv):
             if error is not None:
                 sys.stderr.write(error)
                 sys.exit(f"compile failed for {src.name}; playbooks.json not written")
-            collections.extend(json.loads(out.read_text()).get("data", []))
+            compiled = json.loads(out.read_text())
+            head = head or compiled
+            collections.extend(compiled.get("data", []))
 
-    doc = {"data": collections}
+    # The sample collection's top-level keys (type, macros, exported_tags) are kept as the
+    # compiler wrote them; ``data`` holds both collections (the push tool validates the
+    # full envelope, a bare-data document is not playbook YAML).
+    doc = dict(head, data=collections)
     info = json.loads(INFO.read_text())
     pin_own_connector(doc, info["name"], info["version"])
     strip_box_config_ids(doc)
