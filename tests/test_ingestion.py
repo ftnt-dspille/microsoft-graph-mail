@@ -221,12 +221,13 @@ def test_fetch_is_search_emails_with_the_planned_inputs(doc):
     assert "search" not in p
 
 
-def test_window_filter_is_flagged_not_yet_live_verified(doc):
-    # The lastModifiedDateTime window is unproven until the live run's C3 check passes; the Fetch
-    # comment says so, and so does the spec comment (ingestion_spec.py).
+def test_window_is_live_verified_in_the_fetch_comment(doc):
+    # The lastModifiedDateTime window was proven by the live C3 ingestion check (an additive
+    # in-place change re-entered the window and refreshed the alert; a read-state change did
+    # not). The Fetch comment records that; the spec keeps NOT YET LIVE-VERIFIED only on the
+    # parts still unproven (the create branch, Attach EML).
     step = _step(_pb(doc, FETCH), "Fetch")
-    assert "NOT YET LIVE-VERIFIED" in step["comment"]
-    assert "C3" in step["comment"]
+    assert "Live-verified" in step["comment"]
     spec_text = (REPO / "playbooks" / "ingestion_spec.py").read_text()
     assert "NOT YET LIVE-VERIFIED" in spec_text
 
@@ -259,15 +260,14 @@ def test_no_real_addresses_in_the_collection():
 
 
 def test_window_reads_the_watermark_or_the_backfill(doc):
+    # Declarative watermark: the schedule passes last_pull_time; an empty value (first run,
+    # no watermark yet) computes the backfill window. The fake arrow renders the backfill
+    # branch as the BACKFILL marker so the branch choice is observable offline.
     set_window = _step(_pb(doc, FETCH), "Set Window")["vars"]["window_from"]
-    macro = {"steps": {"Get_Macro_Value": {"data": {"hydra:member": [{"value": "2026-11-20T00:00:00Z"}]}}},
-             "request": {}}
-    warm = _render(set_window, vars={**macro, "backfill_days": "7"})
+    warm = _render(set_window, vars={"last_pull_time": "2026-11-20T00:00:00Z", "backfill_days": "7"})
     assert warm == "2026-11-20T00:00:00Z"
-    cold = {"steps": {"Get_Macro_Value": {"data": {"hydra:member": []}}}, "request": {}}
-    assert _render(set_window, vars={**cold, "backfill_days": "7"}) == "BACKFILL"
-    zero = {"steps": {"Get_Macro_Value": {"data": {"hydra:member": [{"value": "0"}]}}}, "request": {}}
-    assert _render(set_window, vars={**zero, "backfill_days": "7"}) == "BACKFILL"
+    cold = _render(set_window, vars={"last_pull_time": "", "backfill_days": "7"})
+    assert cold == "BACKFILL"
 
 
 def test_odata_filter_renders_from_the_window(doc):
