@@ -16,12 +16,12 @@ swaps the Fetch step to the connector operation; `connector_ingest` overrides
 | `name` | `subject` | truncated to 250 chars; "Untitled message" when absent |
 | `sourceId` | `mailbox` : `internetMessageId` | post-processing override: lower-cased mailbox UPN joined with the MIME Message-ID, falling back to the Graph item `id`. One message reported from two mailboxes yields two distinct alerts |
 | `source` | connector label | "Microsoft Graph Mail v2" |
-| `severity` | — | **deliberately unmapped** (no `severity` field) — every message lands Medium. A message is not severity-classified; the closest vendor signal (`importance`) reads `normal` on every stored alert |
-| `description` | composed Jinja | sender address, `receivedDateTime`, `isRead` flag, attachment names, `bodyPreview` truncated to 300 chars — all HTML-escaped |
+| `severity` | (none) | **deliberately unmapped** (no `severity` field): every message lands Medium. A message is not severity-classified; the closest vendor signal (`importance`) reads `normal` on every stored alert |
+| `description` | composed Jinja | sender address, `receivedDateTime`, `isRead` flag, attachment names, `bodyPreview` truncated to 300 chars: all HTML-escaped |
 | `sourcedata` | full Outlook message JSON | the complete Graph `message` resource |
-| `state` | — | create-only `New` (AlertState); never reset on update |
-| `status` | — | create-only `Open`; the message has no vendor alert lifecycle |
-| `type` | — | **NOT mapped** — lands on the platform default "Other / Unknown". See decisions |
+| `state` | (none) | create-only `New` (AlertState); never reset on update |
+| `status` | (none) | create-only `Open`; the message has no vendor alert lifecycle |
+| `type` | (none) | **NOT mapped**: lands on the platform default "Other / Unknown". See decisions |
 
 **On create only**: the `Attach EML` workflow_reference step finds the new alert by
 `sourceId`, checks it was created in this run, fetches the full message as `.eml`
@@ -33,7 +33,7 @@ preserved; nothing else on the record is touched.
 - **Recipients / conversation**: `toRecipients[]`, `ccRecipients[]`, `bccRecipients[]`, `replyTo[]`, `sender`, `conversationId`, `conversationIndex`, `parentFolderId`, `changeKey`
 - **Body**: `body` (`content`, `contentType`), `bodyPreview` (also summarized in the description), `uniqueBody`-style content fields
 - **Flags / state**: `isRead`, `isDraft`, `flag` (`flagStatus` = notFlagged on every stored alert), `importance`, `inferenceClassification` (focused), `isDeliveryReceiptRequested`, `isReadReceiptRequested`, `categories[]`
-- **Attachment metadata**: `attachments[]` (`name`, `contentType`, `size`, `isInline`, `contentId`, `contentLocation`) — the binaries are linked via the Attach EML child, not the field mapping
+- **Attachment metadata**: `attachments[]` (`name`, `contentType`, `size`, `isInline`, `contentId`, `contentLocation`): the binaries are linked via the Attach EML child, not the field mapping
 - **Timing / ids**: `createdDateTime`, `sentDateTime`, `receivedDateTime`, `lastModifiedDateTime` (the watermark field), `id`, `internetMessageId`, `size`, `webLink`
 
 The alerts module on this schema has no columns for these; they ride in
@@ -42,7 +42,7 @@ The alerts module on this schema has no columns for these; they ride in
 ## Decisions pending
 
 1. **`type`**: the message itself carries no type signal, but every alert this
-   source creates is a user-reported message — a static `Phishing` mapping for the
+   source creates is a user-reported message: a static `Phishing` mapping for the
    whole source is defensible and would make use-case routing possible.
 2. **`severity` from `importance`**: `importance` is `normal` across the stored
    alerts, so mapping it would change nothing today; leave severity at Medium.
