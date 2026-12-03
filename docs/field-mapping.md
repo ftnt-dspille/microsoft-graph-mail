@@ -21,7 +21,7 @@ swaps the Fetch step to the connector operation; `connector_ingest` overrides
 | `sourcedata` | full Outlook message JSON | the complete Graph `message` resource |
 | `state` | (none) | create-only `New` (AlertState); never reset on update |
 | `status` | (none) | create-only `Open`; the message has no vendor alert lifecycle |
-| `type` | (none) | **NOT mapped**: lands on the platform default "Other / Unknown". See decisions |
+| `type` | (static) | static `Phishing` via `type_expr="'Phishing'"`: every alert this source creates is a user-reported message from the report-phishing flow, so the type supports use-case routing |
 
 **On create only**: the `Attach EML` workflow_reference step finds the new alert by
 `sourceId`, checks it was created in this run, fetches the full message as `.eml`
@@ -39,10 +39,17 @@ preserved; nothing else on the record is touched.
 The alerts module on this schema has no columns for these; they ride in
 `sourcedata` verbatim.
 
-## Decisions pending
+## Mapping decisions (approved 2026-12-03)
 
-1. **`type`**: the message itself carries no type signal, but every alert this
-   source creates is a user-reported message: a static `Phishing` mapping for the
-   whole source is defensible and would make use-case routing possible.
-2. **`severity` from `importance`**: `importance` is `normal` across the stored
-   alerts, so mapping it would change nothing today; leave severity at Medium.
+1. **`type`** is static `Phishing`: every alert this source creates is a
+   user-reported message (the report-phishing flow), so a fixed type makes
+   use-case routing possible. Implemented as `type_expr="'Phishing'"` +
+   `type_map`/`default_type` all `Phishing`.
+2. **`status`** stays create-only `Open`: the message has no vendor alert
+   lifecycle (read state changes do not move `lastModifiedDateTime`, so they do
+   not even re-enter the pull window).
+3. **`sourceId`** keeps its composite form (`mailbox:internetMessageId`): it is
+   already unique across sources, so no prefix applies.
+4. **`severity` from `importance`** was not taken up: `importance` is `normal`
+   across every stored alert, so a mapping would change nothing today. Severity
+   stays `Medium`; revisit only if real data shows variance.
