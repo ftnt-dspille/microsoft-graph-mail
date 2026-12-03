@@ -148,6 +148,11 @@ def build_spec(version: str) -> IngestionSpec:
         description_template=DESCRIPTION_TEMPLATE,
         severity_field=None,
         default_severity="Medium",
+        # Every alert this source creates is a user-reported message (the report-phishing
+        # flow), so the type is static: Phishing, which makes use-case routing possible.
+        type_expr="'Phishing'",
+        type_map={"phishing": "Phishing"},
+        default_type="Phishing",
         sample_record=SAMPLE_MESSAGE,
         backfill_days=7,
         max_items=500,

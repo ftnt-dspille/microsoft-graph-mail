@@ -260,14 +260,18 @@ def test_no_real_addresses_in_the_collection():
 
 
 def test_window_reads_the_watermark_or_the_backfill(doc):
-    # Declarative watermark: the schedule passes last_pull_time; an empty value (first run,
-    # no watermark yet) computes the backfill window. The fake arrow renders the backfill
-    # branch as the BACKFILL marker so the branch choice is observable offline.
-    set_window = _step(_pb(doc, FETCH), "Set Window")["vars"]["window_from"]
-    warm = _render(set_window, vars={"last_pull_time": "2026-11-20T00:00:00Z", "backfill_days": "7"})
-    assert warm == "2026-11-20T00:00:00Z"
-    cold = _render(set_window, vars={"last_pull_time": "", "backfill_days": "7"})
-    assert cold == "BACKFILL"
+    # The watermark macro lookup is read directly (a set_variable step's sibling vars are
+    # not visible to each other, so reading the last_pull_time var here fell back to the
+    # backfill on every run). Warm: the macro holds a timestamp. Cold: the macro is
+    # missing or primed to '0'; the fake arrow renders the backfill branch as BACKFILL.
+    cfg = _step(_pb(doc, FETCH), "Set Time Configuration")["vars"]["window_from"]
+    macro = {"steps": {"Get_Macro_Value": {"data": {"hydra:member": [{"value": "2026-11-20T00:00:00Z"}]}}},
+             "request": {}}
+    assert _render(cfg, vars={**macro, "backfill_days": "7"}) == "2026-11-20T00:00:00Z"
+    cold = {"steps": {"Get_Macro_Value": {"data": {"hydra:member": []}}}, "request": {}}
+    assert _render(cfg, vars={**cold, "backfill_days": "7"}) == "BACKFILL"
+    zero = {"steps": {"Get_Macro_Value": {"data": {"hydra:member": [{"value": "0"}]}}}, "request": {}}
+    assert _render(cfg, vars={**zero, "backfill_days": "7"}) == "BACKFILL"
 
 
 def test_odata_filter_renders_from_the_window(doc):

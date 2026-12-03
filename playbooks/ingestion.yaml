@@ -174,14 +174,9 @@ playbooks:
       last_pull_time: '{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data[''hydra:member'']
         or vars.steps.Get_Macro_Value.data[''hydra:member''][0].value == ''0'' %}{% else %}{{ vars.steps.Get_Macro_Value.data[''hydra:member''][0].value
         }}{% endif %}'
-    next: Set Window
-  - name: Set Window
-    type: set_variable
-    comment: Its own step because a set_variable step cannot read a var it sets itself (the Defender collection
-      found every pull fell back to the backfill when window_from read last_pull_time in the same step).
-    vars:
-      window_from: '{% if vars.last_pull_time %}{{ vars.last_pull_time }}{% else %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format(''YYYY-MM-DDTHH:mm:ss[Z]'')
-        }}{% endif %}'
+      window_from: '{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data[''hydra:member'']
+        or vars.steps.Get_Macro_Value.data[''hydra:member''][0].value == ''0'' %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format(''YYYY-MM-DDTHH:mm:ss[Z]'')
+        }}{% else %}{{ vars.steps.Get_Macro_Value.data[''hydra:member''][0].value }}{% endif %}'
     next: Fetch
   - name: Fetch
     type: connector
@@ -335,6 +330,7 @@ playbooks:
     vars:
       incident_source_data: '{{ vars.steps.Fetch_Records.data }}'
       MicrosoftGraphMailv2MacroName: '{{ vars.steps.Fetch_Records.MicrosoftGraphMailv2MacroName }}'
+      type_map: '{''phishing'': {{ ''AlertType'' | picklist(''Phishing'') }}}'
       mailbox: '{{ vars.steps.Fetch_Records.mailbox }}'
       folder: '{{ vars.steps.Fetch_Records.folder }}'
       run_started: '{{ arrow.utcnow().shift(seconds=-1).isoformat() }}'
@@ -363,11 +359,13 @@ playbooks:
         | default(''untitled'', true) | e }}{% if not loop.last %}, {% endif %}{% else %}none{% endfor
         %}. Preview: {{ vars.item.bodyPreview | default('''', true) | truncate(300) | e }}'
       sourcedata: '{{ vars.item | toJSON }}'
+      type: '{{ ((''Phishing'') | default('''') | string | lower | resolveRange(vars.type_map)) or (''AlertType''
+        | picklist(''Phishing'')) }}'
       state: '{{ "AlertState" | picklist("New") }}'
       status: '{{ "AlertStatus" | picklist("Open") }}'
       __replace: 'true'
-      __fieldsToUpdate: '{{ [''name'', ''source'', ''sourceId'', ''severity'', ''description'', ''sourcedata'']
-        }}'
+      __fieldsToUpdate: '{{ [''name'', ''source'', ''sourceId'', ''severity'', ''description'', ''sourcedata'',
+        ''type''] }}'
     next: Attach EML
   - name: Attach EML
     type: workflow_reference

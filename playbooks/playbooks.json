@@ -30,7 +30,7 @@
             "reporter"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796323637,
+          "lastModifyDate": 1796328167,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/89cd4a2b-e1b2-5ab4-a576-3eb1e842c08c",
@@ -42,13 +42,25 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "mailbox"
+                    "name": "mailbox",
+                    "formType": "text",
+                    "label": "Mailbox",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "message_id"
+                    "name": "message_id",
+                    "formType": "text",
+                    "label": "Message Id",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "reporter"
+                    "name": "reporter",
+                    "formType": "text",
+                    "label": "Reporter",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "Graph Mail - Phishing report triage",
@@ -510,7 +522,7 @@
             "body"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796323637,
+          "lastModifyDate": 1796328167,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/21b995ba-a6fa-5c2c-b65f-ec2ba1da1f70",
@@ -522,16 +534,32 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "from_mailbox"
+                    "name": "from_mailbox",
+                    "formType": "text",
+                    "label": "From Mailbox",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "to_address"
+                    "name": "to_address",
+                    "formType": "text",
+                    "label": "To Address",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "subject"
+                    "name": "subject",
+                    "formType": "text",
+                    "label": "Subject",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "body"
+                    "name": "body",
+                    "formType": "text",
+                    "label": "Body",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "Graph Mail - Notify owner",
@@ -674,7 +702,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796323637,
+          "lastModifyDate": 1796328167,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/1c1002b1-5156-56ee-adda-edeca4ed6505",
@@ -686,10 +714,18 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "mailbox"
+                    "name": "mailbox",
+                    "formType": "text",
+                    "label": "Mailbox",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "notify"
+                    "name": "notify",
+                    "formType": "text",
+                    "label": "Notify",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "Graph Mail - Mailbox rule forensics",
@@ -1034,7 +1070,7 @@
             "notify"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796323637,
+          "lastModifyDate": 1796328167,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/ca8701be-a99c-5111-b20c-a5baaee49c02",
@@ -1046,13 +1082,25 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "sender"
+                    "name": "sender",
+                    "formType": "text",
+                    "label": "Sender",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "mailboxes"
+                    "name": "mailboxes",
+                    "formType": "text",
+                    "label": "Mailboxes",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "notify"
+                    "name": "notify",
+                    "formType": "text",
+                    "label": "Notify",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "Graph Mail - Suspicious sender sweep",
@@ -1252,7 +1300,7 @@
             "sender"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796323637,
+          "lastModifyDate": 1796328167,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/e778d09a-d984-5fac-a3a4-827b71646a71",
@@ -1264,10 +1312,18 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "mailbox"
+                    "name": "mailbox",
+                    "formType": "text",
+                    "label": "Mailbox",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "sender"
+                    "name": "sender",
+                    "formType": "text",
+                    "label": "Sender",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "Graph Mail - Sender sweep (one mailbox)",
@@ -1448,7 +1504,7 @@
             "alert_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796323637,
+          "lastModifyDate": 1796328167,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/54431862-900f-5e89-aec4-a4d6248f93ce",
@@ -1460,16 +1516,32 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "approver"
+                    "name": "approver",
+                    "formType": "text",
+                    "label": "Approver",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "phishing_subject"
+                    "name": "phishing_subject",
+                    "formType": "text",
+                    "label": "Phishing Subject",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "user_list"
+                    "name": "user_list",
+                    "formType": "text",
+                    "label": "User List",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "alert_id"
+                    "name": "alert_id",
+                    "formType": "text",
+                    "label": "Alert Id",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "Purge Reported Phishing Mail",
@@ -2170,7 +2242,7 @@
             "phishing_subject"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796323637,
+          "lastModifyDate": 1796328167,
           "collection": "/api/3/workflow_collections/58112e80-6eb1-5df6-8009-a94087f5b9fb",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/b7ccabc6-a834-5b41-b0b6-58de774110d8",
@@ -2182,10 +2254,18 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "mailbox"
+                    "name": "mailbox",
+                    "formType": "text",
+                    "label": "Mailbox",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "phishing_subject"
+                    "name": "phishing_subject",
+                    "formType": "text",
+                    "label": "Phishing Subject",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "Purge Reported Phishing Mail - Search (one mailbox)",
@@ -2391,7 +2471,7 @@
             "overrideIfNoMatch"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796323637,
+          "lastModifyDate": 1796328168,
           "collection": "/api/3/workflow_collections/aef2a345-fa60-5da5-88cd-b32c3aa4cf41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/5b868945-e54f-59db-8c57-1678b87e3809",
@@ -2612,7 +2692,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796323637,
+          "lastModifyDate": 1796328168,
           "collection": "/api/3/workflow_collections/aef2a345-fa60-5da5-88cd-b32c3aa4cf41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/42ba3117-f2a1-5137-a585-a43cdc53110a",
@@ -2709,7 +2789,8 @@
               "description": null,
               "arguments": {
                 "curr_timestamp": "{{ arrow.utcnow().shift(seconds=-60).format('YYYY-MM-DDTHH:mm:ss[Z]') }}",
-                "last_pull_time": "{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data['hydra:member'] or vars.steps.Get_Macro_Value.data['hydra:member'][0].value == '0' %}{% else %}{{ vars.steps.Get_Macro_Value.data['hydra:member'][0].value }}{% endif %}"
+                "last_pull_time": "{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data['hydra:member'] or vars.steps.Get_Macro_Value.data['hydra:member'][0].value == '0' %}{% else %}{{ vars.steps.Get_Macro_Value.data['hydra:member'][0].value }}{% endif %}",
+                "window_from": "{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data['hydra:member'] or vars.steps.Get_Macro_Value.data['hydra:member'][0].value == '0' %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format('YYYY-MM-DDTHH:mm:ss[Z]') }}{% else %}{{ vars.steps.Get_Macro_Value.data['hydra:member'][0].value }}{% endif %}"
               },
               "status": null,
               "top": "640",
@@ -2717,20 +2798,6 @@
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
               "uuid": "555d6548-8f43-5904-905a-7febb389d35f"
-            },
-            {
-              "@type": "WorkflowStep",
-              "name": "Set Window",
-              "description": null,
-              "arguments": {
-                "window_from": "{% if vars.last_pull_time %}{{ vars.last_pull_time }}{% else %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format('YYYY-MM-DDTHH:mm:ss[Z]') }}{% endif %}"
-              },
-              "status": null,
-              "top": "770",
-              "left": "200",
-              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
-              "group": null,
-              "uuid": "dcb1e1fe-0185-5904-99de-feb10d3dc2b5"
             },
             {
               "@type": "WorkflowStep",
@@ -2758,7 +2825,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "900",
+              "top": "770",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -2785,7 +2852,7 @@
                 ]
               },
               "status": null,
-              "top": "1030",
+              "top": "900",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
@@ -2810,7 +2877,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "1160",
+              "top": "1030",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -2828,7 +2895,7 @@
                 "folder": "{{ vars.folder }}"
               },
               "status": null,
-              "top": "1160",
+              "top": "1030",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
@@ -2878,23 +2945,13 @@
             },
             {
               "@type": "WorkflowRoute",
-              "name": "Set Time Configuration -> Set Window",
-              "targetStep": "/api/3/workflow_steps/dcb1e1fe-0185-5904-99de-feb10d3dc2b5",
+              "name": "Set Time Configuration -> Fetch",
+              "targetStep": "/api/3/workflow_steps/a826d83f-c473-59a6-8425-206df3931d7f",
               "sourceStep": "/api/3/workflow_steps/555d6548-8f43-5904-905a-7febb389d35f",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "ef11f7c9-d666-5e24-b5c7-ef36c32d54bb"
-            },
-            {
-              "@type": "WorkflowRoute",
-              "name": "Set Window -> Fetch",
-              "targetStep": "/api/3/workflow_steps/a826d83f-c473-59a6-8425-206df3931d7f",
-              "sourceStep": "/api/3/workflow_steps/dcb1e1fe-0185-5904-99de-feb10d3dc2b5",
-              "label": null,
-              "isExecuted": false,
-              "group": null,
-              "uuid": "516ae5b8-1b9a-54c0-b943-e83723a09994"
+              "uuid": "81417360-1e1d-5aa0-9f02-5846ef011192"
             },
             {
               "@type": "WorkflowRoute",
@@ -2981,23 +3038,6 @@
             },
             {
               "@type": "WorkflowGroup",
-              "name": "Note: Set Window",
-              "description": "Its own step because a set_variable step cannot read a var it sets itself (the Defender collection found every pull fell back to the backfill when window_from read last_pull_time in the same step).",
-              "type": "note",
-              "isCollapsed": false,
-              "hasTriggerStep": false,
-              "hideInLogs": true,
-              "metadata": [],
-              "reusable": false,
-              "top": "826",
-              "left": "540",
-              "height": "138",
-              "width": "440",
-              "uuid": "36420d29-93d5-5ce5-9437-6537851454c1",
-              "recordTags": []
-            },
-            {
-              "@type": "WorkflowGroup",
               "name": "Note: Fetch",
               "description": "Search Emails on the configured mailbox (vars.mailbox) and folder (vars.folder, Inbox by default), messages lastModifiedDateTime at or after the watermark, up to Maximum Records Per Run. mark_read and parse_inline are off, so the message stays unread and no inline images are parsed. download_attachments is off: each message's attachments come back as metadata only, and nothing is written to the connector's temp folder. The connector returns the messages as a plain list (Graph's value array, unwrapped). Create Record upserts on sourceId, '<mailbox>:<internetMessageId>' (the Graph id after the mailbox when internetMessageId is empty); status and state are create-only, so triage in FortiSOAR is never reset. Live-verified: additive in-place changes (a category add, a flag set) move lastModifiedDateTime and the alert refreshes in place; a read-state change does NOT move lastModifiedDateTime, so marking a message read does not re-ingest it. The Attach EML step attaches the .eml to a NEW alert only (create only, NOT YET LIVE-VERIFIED); see ingestion_spec.py and the README.",
               "type": "note",
@@ -3006,7 +3046,7 @@
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "984",
+              "top": "826",
               "left": "880",
               "height": "360",
               "width": "440",
@@ -3023,7 +3063,7 @@
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "1364",
+              "top": "1206",
               "left": "540",
               "height": "160",
               "width": "440",
@@ -3040,7 +3080,7 @@
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "1544",
+              "top": "1386",
               "left": "880",
               "height": "94",
               "width": "440",
@@ -3073,7 +3113,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796323637,
+          "lastModifyDate": 1796328168,
           "collection": "/api/3/workflow_collections/aef2a345-fa60-5da5-88cd-b32c3aa4cf41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/7240bd9a-c5cf-5e37-9109-16e12675c408",
@@ -3186,6 +3226,7 @@
               "arguments": {
                 "incident_source_data": "{{ vars.steps.Fetch_Records.data }}",
                 "MicrosoftGraphMailv2MacroName": "{{ vars.steps.Fetch_Records.MicrosoftGraphMailv2MacroName }}",
+                "type_map": "{'phishing': {{ 'AlertType' | picklist('Phishing') }}}",
                 "mailbox": "{{ vars.steps.Fetch_Records.mailbox }}",
                 "folder": "{{ vars.steps.Fetch_Records.folder }}",
                 "run_started": "{{ arrow.utcnow().shift(seconds=-1).isoformat() }}"
@@ -3210,10 +3251,11 @@
                   "severity": "{{ 'Severity' | picklist('Medium') }}",
                   "description": "{% set frm = (vars.item['from'] or {}).emailAddress or {} %}{% set atts = vars.item.attachments or [] %}Reported message from {{ frm.address | default('unknown sender', true) | e }}. Received {{ vars.item.receivedDateTime | default('unknown time', true) | e }}. isRead: {{ vars.item.isRead | default(false, true) | lower }}. Attachments ({{ atts | length }}): {% for a in atts %}{{ a.name | default('untitled', true) | e }}{% if not loop.last %}, {% endif %}{% else %}none{% endfor %}. Preview: {{ vars.item.bodyPreview | default('', true) | truncate(300) | e }}",
                   "sourcedata": "{{ vars.item | toJSON }}",
+                  "type": "{{ (('Phishing') | default('') | string | lower | resolveRange(vars.type_map)) or ('AlertType' | picklist('Phishing')) }}",
                   "state": "{{ \"AlertState\" | picklist(\"New\") }}",
                   "status": "{{ \"AlertStatus\" | picklist(\"Open\") }}",
                   "__replace": "true",
-                  "__fieldsToUpdate": "{{ ['name', 'source', 'sourceId', 'severity', 'description', 'sourcedata'] }}"
+                  "__fieldsToUpdate": "{{ ['name', 'source', 'sourceId', 'severity', 'description', 'sourcedata', 'type'] }}"
                 },
                 "collection": "/api/3/upsert/alerts",
                 "for_each": {
@@ -3471,7 +3513,7 @@
             "run_started"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796323637,
+          "lastModifyDate": 1796328168,
           "collection": "/api/3/workflow_collections/aef2a345-fa60-5da5-88cd-b32c3aa4cf41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/d650a68a-015e-5cba-94d2-feaf0f1b1ecc",
