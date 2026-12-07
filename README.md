@@ -40,7 +40,7 @@ supported.
 
 ## Data ingestion (Data Ingestion Wizard)
 
-`playbooks/ingestion.yaml` is the wizard collection "Sample - Microsoft Graph Mail v2 Ingestion - 3.0.5". A
+`playbooks/ingestion.yaml` is the wizard collection "Sample - Microsoft Graph Mail v2 Ingestion - 3.0.6". A
 reported-phishing mailbox folder becomes FortiSOAR alerts, one per message:
 
 - the wizard's Start form takes the mailbox (`Mailbox (UPN)`, required) and the folder (`Folder`, Inbox by default);

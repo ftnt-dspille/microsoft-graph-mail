@@ -1,3 +1,11 @@
+# Release notes
+
+## 3.0.6
+
+Sample playbooks now cover every operation: 14 per-operation playbooks were added beside the existing use-case playbooks. Each one takes its operation's parameters as typed inputs, makes one connector call and returns a summary. Operations whose fields depend on a type are pinned to their first type in the sample. The sample collection is renamed to "Sample - Microsoft Graph Mail v2 - 3.0.6".
+
+No connector code changed. Verification: offline tests and compile/validate. The generated per-operation playbooks carry no mock_result and are left out of the playbook checks in tests/test_playbooks.py. The new playbooks have not been run against a live box.
+
 ## 3.0.5
 
 - A 401, or a 403 whose body says the token lacks a permission ("Access to this API requires the following permissions: '...'"), refreshes the access token once and retries once - a token minted before a consent change lacks the new permission until it expires. A 403 without that marker (a real authorization denial) is not retried.

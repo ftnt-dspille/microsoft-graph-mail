@@ -16,7 +16,11 @@ JSON_PATH = REPO / "playbooks" / "playbooks.json"
 
 
 def _playbooks():
-    return yaml.safe_load(YAML_PATH.read_text())["playbooks"]
+    """Hand-written playbooks. The generated per-operation samples ("<Label>: <Operation>") carry no
+    mock_result and are not part of these checks."""
+    label = json.loads((REPO / "info.json").read_text())["label"]
+    return [pb for pb in yaml.safe_load(YAML_PATH.read_text())["playbooks"]
+            if not pb["name"].startswith(label + ": ")]
 
 
 def _connector_steps():
@@ -85,4 +89,4 @@ def test_compiled_json_matches_the_yaml_names():
     assert JSON_PATH.exists(), "run python3 playbooks/build.py"
     data = json.loads(JSON_PATH.read_text())
     names = {w["name"] for w in data["data"][0]["workflows"]}
-    assert names == {p["name"] for p in _playbooks()}
+    assert names == {p["name"] for p in yaml.safe_load(YAML_PATH.read_text())["playbooks"]}

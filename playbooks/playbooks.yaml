@@ -14,7 +14,7 @@
 #
 # connectors: microsoft-graph-mail-v2
 
-collection: SOC Use Cases - Microsoft Graph Mail v2
+collection: Sample - Microsoft Graph Mail v2 - 3.0.6
 description: >-
   Use-case playbooks for the Microsoft Graph Mail connector on a Microsoft 365
   tenant: triage of a user-reported phishing message (quarantine and tag, or clear
@@ -829,3 +829,568 @@ playbooks:
       vars:
         found_targets: "{{ vars.steps.Build_Targets.data.code_output.targets | default([], true) }}"
         mailbox: "{{ vars.input.params.mailbox }}"
+
+- name: "Microsoft Graph Mail v2: Get Unread Emails"
+  description: >-
+    Runs the Get Unread Emails operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: user_id, folder_id, mark_as_read, parse_inline, save_email, limit. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs. This sample sends source = Folder ID (fixed; the fields for that value are the inputs).
+  is_active: true
+  parameters: [user_id, folder_id, mark_as_read, parse_inline, save_email, limit]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: Get Unread Emails"
+      inputVariables:
+        - {name: user_id, type: string, label: "User ID/User Principal Name"}
+        - {name: folder_id, type: string, label: "Folder ID"}
+        - {name: mark_as_read, type: boolean, label: "Mark as Read"}
+        - {name: parse_inline, type: boolean, label: "Parse Inline Images"}
+        - {name: save_email, type: boolean, label: "Save Email"}
+        - {name: limit, type: integer, label: "Limit"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: get_unread_emails
+      params:
+        source: "Folder ID"
+        user_id: "{{ vars.input.params.user_id }}"
+        folder_id: "{{ vars.input.params.folder_id }}"
+        mark_as_read: "{{ vars.input.params.mark_as_read }}"
+        parse_inline: "{{ vars.input.params.parse_inline }}"
+        save_email: "{{ vars.input.params.save_email }}"
+        limit: "{{ vars.input.params.limit }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Get Unread Emails result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Graph Mail v2: Get Folders"
+  description: >-
+    Runs the Get Folders operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: user_id, limit. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [user_id, limit]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: Get Folders"
+      inputVariables:
+        - {name: user_id, type: string, label: "User ID/User Principal Name"}
+        - {name: limit, type: integer, label: "Limit"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: get_folders
+      params:
+        user_id: "{{ vars.input.params.user_id }}"
+        limit: "{{ vars.input.params.limit }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Get Folders result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Graph Mail v2: Get Child Folders"
+  description: >-
+    Runs the Get Child Folders operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: user_id, folder_id, limit. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs. This sample sends source_folder = Folder ID (fixed; the fields for that value are the inputs).
+  is_active: true
+  parameters: [user_id, folder_id, limit]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: Get Child Folders"
+      inputVariables:
+        - {name: user_id, type: string, label: "User ID/User Principal Name"}
+        - {name: folder_id, type: string, label: "Folder ID"}
+        - {name: limit, type: integer, label: "Limit"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: get_child_folders
+      params:
+        source_folder: "Folder ID"
+        user_id: "{{ vars.input.params.user_id }}"
+        folder_id: "{{ vars.input.params.folder_id }}"
+        limit: "{{ vars.input.params.limit }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Get Child Folders result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Graph Mail v2: Copy Email"
+  description: >-
+    Runs the Copy Email operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: user_id, folder_id, message_id. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs. This sample sends destination_folder = Folder ID (fixed; the fields for that value are the inputs).
+  is_active: true
+  parameters: [user_id, folder_id, message_id]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: Copy Email"
+      inputVariables:
+        - {name: user_id, type: string, label: "User ID/User Principal Name"}
+        - {name: folder_id, type: string, label: "Folder ID"}
+        - {name: message_id, type: string, label: "Message ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: copy_email
+      params:
+        destination_folder: "Folder ID"
+        user_id: "{{ vars.input.params.user_id }}"
+        folder_id: "{{ vars.input.params.folder_id }}"
+        message_id: "{{ vars.input.params.message_id }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Copy Email result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Graph Mail v2: Delete Email"
+  description: >-
+    Runs the Delete Email operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: user_id, folder_id, message_id. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs. This sample sends source = Folder ID (fixed; the fields for that value are the inputs).
+  is_active: true
+  parameters: [user_id, folder_id, message_id]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: Delete Email"
+      inputVariables:
+        - {name: user_id, type: string, label: "User ID/User Principal Name"}
+        - {name: folder_id, type: string, label: "Folder ID"}
+        - {name: message_id, type: string, label: "Message ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: delete_email
+      params:
+        source: "Folder ID"
+        user_id: "{{ vars.input.params.user_id }}"
+        folder_id: "{{ vars.input.params.folder_id }}"
+        message_id: "{{ vars.input.params.message_id }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Delete Email result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Graph Mail v2: Forward Email"
+  description: >-
+    Runs the Forward Email operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: to_recipients, from_recipients, message_id, body. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [to_recipients, from_recipients, message_id, body]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: Forward Email"
+      inputVariables:
+        - {name: to_recipients, type: string, label: "To Recipients"}
+        - {name: from_recipients, type: string, label: "From Recipients"}
+        - {name: message_id, type: string, label: "Message ID"}
+        - {name: body, type: string, label: "Body"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: forward_email
+      params:
+        to_recipients: "{{ vars.input.params.to_recipients }}"
+        from_recipients: "{{ vars.input.params.from_recipients }}"
+        message_id: "{{ vars.input.params.message_id }}"
+        body: "{{ vars.input.params.body }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Forward Email result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Graph Mail v2: Send Mail as Reply"
+  description: >-
+    Runs the Send Mail as Reply operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: message_id, from_recipients, to, cc_recipients, bcc_recipients, body, iri_list. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [message_id, from_recipients, to, cc_recipients, bcc_recipients, body, iri_list]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: Send Mail as Reply"
+      inputVariables:
+        - {name: message_id, type: string, label: "Message ID"}
+        - {name: from_recipients, type: string, label: "From Recipients"}
+        - {name: to, type: string, label: "To Recipients"}
+        - {name: cc_recipients, type: string, label: "Cc Recipients"}
+        - {name: bcc_recipients, type: string, label: "Bcc Recipients"}
+        - {name: body, type: string, label: "Body"}
+        - {name: iri_list, type: string, label: "Attachment IRIs"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: send_email_as_reply
+      params:
+        message_id: "{{ vars.input.params.message_id }}"
+        from_recipients: "{{ vars.input.params.from_recipients }}"
+        to: "{{ vars.input.params.to }}"
+        cc_recipients: "{{ vars.input.params.cc_recipients }}"
+        bcc_recipients: "{{ vars.input.params.bcc_recipients }}"
+        body: "{{ vars.input.params.body }}"
+        iri_list: "{{ vars.input.params.iri_list }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Send Mail as Reply result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Graph Mail v2: Create Email Threat Submission"
+  description: >-
+    Runs the Create Email Threat Submission operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: @odata.type, category, recipientEmailAddress, fileContent, other_params. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs. This sample sends input = Email Content Threat Submission (fixed; the fields for that value are the inputs).
+  is_active: true
+  parameters: ["@odata.type", category, recipientEmailAddress, fileContent, other_params]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: Create Email Threat Submission"
+      inputVariables:
+        - {name: "@odata.type", type: string, label: "Data Type"}
+        - {name: category, type: string, label: "Category"}
+        - {name: recipientEmailAddress, type: string, label: "Recipient Email Address"}
+        - {name: fileContent, type: string, label: "File Content"}
+        - {name: other_params, type: string, label: "Other Parameters"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: create_email_threat_submission
+      params:
+        input: "Email Content Threat Submission"
+        "@odata.type": "{{ vars.input.params['@odata.type'] }}"
+        category: "{{ vars.input.params.category }}"
+        recipientEmailAddress: "{{ vars.input.params.recipientEmailAddress }}"
+        fileContent: "{{ vars.input.params.fileContent }}"
+        other_params: "{{ vars.input.params.other_params }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Create Email Threat Submission result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Graph Mail v2: Get Email Categories"
+  description: >-
+    Runs the Get Email Categories operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: user_id, message_id. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [user_id, message_id]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: Get Email Categories"
+      inputVariables:
+        - {name: user_id, type: string, label: "User ID/User Principal Name"}
+        - {name: message_id, type: string, label: "Message ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: get_email_categories
+      params:
+        user_id: "{{ vars.input.params.user_id }}"
+        message_id: "{{ vars.input.params.message_id }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Get Email Categories result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Graph Mail v2: Remove Email Category"
+  description: >-
+    Runs the Remove Email Category operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: user_id, message_id, category. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [user_id, message_id, category]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: Remove Email Category"
+      inputVariables:
+        - {name: user_id, type: string, label: "User ID/User Principal Name"}
+        - {name: message_id, type: string, label: "Message ID"}
+        - {name: category, type: string, label: "Category"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: remove_email_category
+      params:
+        user_id: "{{ vars.input.params.user_id }}"
+        message_id: "{{ vars.input.params.message_id }}"
+        category: "{{ vars.input.params.category }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Remove Email Category result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Graph Mail v2: Execute an API Request"
+  description: >-
+    Runs the Execute an API Request operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: endpoint, method, query_params, payload. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [endpoint, method, query_params, payload]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: Execute an API Request"
+      inputVariables:
+        - {name: endpoint, type: string, label: "Endpoint"}
+        - {name: method, type: string, label: "Method"}
+        - {name: query_params, type: string, label: "Query Parameters"}
+        - {name: payload, type: string, label: "Payload"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: execute_api_request
+      params:
+        endpoint: "{{ vars.input.params.endpoint }}"
+        method: "{{ vars.input.params.method }}"
+        query_params: "{{ vars.input.params.query_params }}"
+        payload: "{{ vars.input.params.payload }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Execute an API Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Graph Mail v2: List Attachments"
+  description: >-
+    Runs the List Attachments operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: user_id, message_id. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [user_id, message_id]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: List Attachments"
+      inputVariables:
+        - {name: user_id, type: string, label: "User ID/User Principal Name"}
+        - {name: message_id, type: string, label: "Message ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: list_attachments
+      params:
+        user_id: "{{ vars.input.params.user_id }}"
+        message_id: "{{ vars.input.params.message_id }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "List Attachments result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Graph Mail v2: Get Attachment"
+  description: >-
+    Runs the Get Attachment operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: user_id, message_id, attachment_id. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [user_id, message_id, attachment_id]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: Get Attachment"
+      inputVariables:
+        - {name: user_id, type: string, label: "User ID/User Principal Name"}
+        - {name: message_id, type: string, label: "Message ID"}
+        - {name: attachment_id, type: string, label: "Attachment ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: get_attachment
+      params:
+        user_id: "{{ vars.input.params.user_id }}"
+        message_id: "{{ vars.input.params.message_id }}"
+        attachment_id: "{{ vars.input.params.attachment_id }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Get Attachment result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Graph Mail v2: Get Message as EML"
+  description: >-
+    Runs the Get Message as EML operation of the Microsoft Graph Mail v2 connector and returns a readable
+    summary. Inputs: user_id, message_id. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [user_id, message_id]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Graph Mail v2: Get Message as EML"
+      inputVariables:
+        - {name: user_id, type: string, label: "User ID/User Principal Name"}
+        - {name: message_id, type: string, label: "Message ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-graph-mail-v2
+      operation: get_message_eml
+      params:
+        user_id: "{{ vars.input.params.user_id }}"
+        message_id: "{{ vars.input.params.message_id }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Get Message as EML result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
