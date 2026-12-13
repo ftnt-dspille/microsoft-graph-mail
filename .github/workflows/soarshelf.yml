@@ -1,0 +1,14 @@
+name: soarshelf
+
+# A v<major>.<minor>.<patch> tag releases this connector and publishes it to soarshelf as an update of its item.
+on:
+  push:
+    tags: ["v*.*.*"]
+jobs:
+  release:
+    uses: ftnt-dspille/soarshelf/.github/workflows/release-connector.yml@main
+    permissions:
+      contents: write
+      id-token: write
+    with:
+      item: read-triage-and-clean-up-microsoft-365-mail-through-graph
