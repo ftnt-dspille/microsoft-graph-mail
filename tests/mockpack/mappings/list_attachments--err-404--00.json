@@ -1,0 +1,77 @@
+{
+  "name": "list_attachments err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/messages/ID9063e9ae556e9a/attachments"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "b8088d20-b051-5b42-abd1-0329b7bcbddd",
+      "client-request-id": "b8088d20-b051-5b42-abd1-0329b7bcbddd"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ErrorItemNotFound",
+        "message": "The specified object was not found in the store., The process failed to get the correct properties.",
+        "innererror": {
+          "message": "\"Exchange service returned error ErrorItemNotFound: The specified object was not found in the store., The process failed to get the correct properties.\".",
+          "type": "Microsoft.Exchange.Services.ExchangeService.ExchangeServiceErrorResponseException",
+          "internalexception": {
+            "message": "The process failed to get the correct properties.",
+            "type": "Microsoft.Exchange.Data.StoreObjects.ObjectNotFoundException",
+            "internalexception": {
+              "message": "MapiExceptionNotFound: GetPropertiesSpecific operation has failed (hr=0x8004010f, ec=-2147221233)\n1.84300:01000000, 1.84300:03000000, 1.84300:07000000, 1.116652:57030000, 1.81836:CE010000, 0.117068:0A000000, 1.79180:03000000, 1.79180:FA000000, 255.73100:97020000, 0.38698:00000000, 1.41134:86000000, 1.98628:00000000, 1.41134:86000000, 1.98628:00000000, 7.36354:010000000000010C00000000, 1.46439:0A000000, 1.115228:00000000, 0.104668:86000000, 0.34102:76000000, 0.50428:00000000, 4.59416:0F010480, 7.38536:010000000000010C1A010480, 7.47098:010000000EB8C1C900000000, 8.45434:184C34A6B6CCEF4D9336304503450BC601000000, 0.104348:21000000, 5.46798:320000004D5347726170682F556E6B6E6F776E417070202830303030303030332D303030302D303030302D633030302D303030303030303030303030292E476F45000000, 7.51330:E34B6825225DDF0801000000, 5.10786:0000000031352E32312E303733312E3030303A444D36505230334D42343736333A66653236623934362D316666372D343763352D383262662D6566383631353239663931323A36363638303A2E4E45542031302E302E313500000000, 0.39570:76000000, 1.55954:03000000, 0.40818:02000000, 1.33010:03000000, 2.54258:0F010480, 1.33010:03000000, 2.54258:0F010480, 255.79500:30303A44, 1.79180:07000000, 0.100684:3A336461, 4.103244:0F010480, 1.42738:C7000000, 1.42738:C7000000, 1.52466:02000000, 0.60402:81000000, 1.52466:02000000",
+              "type": "Microsoft.Mapi.MapiExceptionNotFound"
+            }
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_attachments",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:13:07.553440",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "user_id": "user-5c23d7ce@example.com",
+          "message_id": "ID9063e9ae556e9a"
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "ErrorItemNotFound: The specified object was not found in the store., The process failed to get the correct properties."
+        }
+      }
+    }
+  }
+}

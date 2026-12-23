@@ -9,7 +9,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Graph Mail v2 - 3.0.6",
+      "name": "Sample - Microsoft Graph Mail v2 - 3.0.7",
       "description": "Use-case playbooks for the Microsoft Graph Mail connector on a Microsoft 365 tenant: triage of a user-reported phishing message (quarantine and tag, or clear and reply), and a reusable notify-owner helper that sends through Graph.",
       "visible": true,
       "image": null,
@@ -124,7 +124,7 @@
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-1\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"bodyPreview\": \"Wire the funds today.\",\n    \"from\": {\n      \"emailAddress\": {\n        \"address\": \"admin@example.com.test\"\n      }\n    },\n    \"replyTo\": [],\n    \"receivedDateTime\": \"2026-11-26T19:00:00Z\",\n    \"hasAttachments\": false,\n    \"internetMessageHeaders\": [\n      {\n        \"name\": \"Authentication-Results\",\n        \"value\": \"spf=pass; dkim=pass; dmarc=fail action=none\"\n      }\n    ],\n    \"attachments\": [],\n    \"categories\": [],\n    \"parentFolderId\": \"AAMkFAKE-inbox\"\n  }\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Get Message",
                 "step_variables": [],
@@ -197,7 +197,7 @@
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-quarantined\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [],\n    \"isRead\": false\n  }\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Move Email",
                 "step_variables": [],
@@ -224,7 +224,7 @@
                   "category": "FS-Phish-Quarantined"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-quarantined\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [\n      \"FS-Phish-Quarantined\"\n    ],\n    \"isRead\": false\n  }\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Add Email Category",
                 "step_variables": [],
@@ -271,7 +271,7 @@
                   "body": "<p>Thanks for reporting. The message was moved to Junk and tagged for review. Do not click links or open attachments from it.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -298,7 +298,7 @@
                   "category": "FS-Reviewed-Clean"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-reported-1\",\n    \"subject\": \"Project Falcon wire transfer\",\n    \"parentFolderId\": \"AAMkFAKE-inbox\",\n    \"categories\": [\n      \"FS-Reviewed-Clean\"\n    ],\n    \"isRead\": false\n  }\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Add Email Category",
                 "step_variables": [],
@@ -345,7 +345,7 @@
                   "body": "<p>Thanks for reporting. We reviewed the message and found no phishing indicators. It stays in your mailbox.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -627,7 +627,7 @@
                   "body": "{{ vars.input.params.body }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -787,7 +787,7 @@
                   "user_id": "{{ vars.input.params.mailbox }}"
                 },
                 "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AQAAAFAKE-rule-1\",\n      \"displayName\": \"FS-GM-SEED forward invoices\",\n      \"sequence\": 2,\n      \"isEnabled\": true,\n      \"conditions\": {\n        \"subjectContains\": [\n          \"invoice\"\n        ]\n      },\n      \"actions\": {\n        \"forwardTo\": [\n          {\n            \"emailAddress\": {\n              \"address\": \"user@example.test\"\n            }\n          }\n        ],\n        \"stopProcessingRules\": true\n      },\n      \"forwardsOrRedirects\": true,\n      \"deletesMail\": false\n    }\n  ]\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "List Inbox Rules",
                 "step_variables": [],
@@ -854,7 +854,7 @@
                   "rule_id": "{{ vars.item.id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Inbox rule deleted\",\n    \"rule_id\": \"AQAAAFAKE-rule-1\"\n  }\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Delete Inbox Rule",
                 "step_variables": [],
@@ -906,7 +906,7 @@
                   "body": "<p>Inbox rules that forwarded mail were removed from {{ vars.input.params.mailbox }}. Review the account; sign-in sessions should be revoked and the password reset.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -1205,7 +1205,7 @@
                   "body": "<p>Sender sweep for {{ vars.input.params.sender }} finished. Moved messages per mailbox: {{ vars.steps.Sweep_Each_Mailbox | map(attribute='moved_count') | list | tojson }}.</p>"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -1391,7 +1391,7 @@
                   "parse_inline": false
                 },
                 "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AAMkFAKE-sweep-1\",\n      \"subject\": \"Invoice overdue\",\n      \"isRead\": false,\n      \"categories\": [],\n      \"attachments\": []\n    }\n  ]\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Search Emails",
                 "step_variables": [],
@@ -1419,7 +1419,7 @@
                   "message_id": "{{ vars.item.id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"AAMkFAKE-sweep-1-moved\",\n    \"subject\": \"Invoice overdue\",\n    \"parentFolderId\": \"AAMkFAKE-junk\",\n    \"categories\": [],\n    \"isRead\": false\n  }\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Move Email",
                 "step_variables": [],
@@ -1755,7 +1755,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"Message_Deleted_List\": [\n      {\n        \"user_id\": \"user1@example.com\",\n        \"message_id\": \"AAMkSYNTH0001AAA=\",\n        \"msg_deleted\": \"Yes\"\n      }\n    ],\n    \"Error_List\": [],\n    \"Total_Requested\": 1,\n    \"Total_Users_Processed\": 1\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"delete_messages_bulk\"\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Delete Messages (Bulk)",
                 "step_variables": [],
@@ -2334,7 +2334,7 @@
                   "parse_inline": false
                 },
                 "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AAMkSYNTH0001AAA=\",\n      \"subject\": \"Action required: payroll update\",\n      \"isRead\": false,\n      \"categories\": [],\n      \"attachments\": []\n    }\n  ]\n}",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Search Emails",
                 "step_variables": [],
@@ -2578,7 +2578,7 @@
                   "save_email": "{{ vars.input.params.save_email }}",
                   "limit": "{{ vars.input.params.limit }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Get Unread Emails",
                 "step_variables": [],
@@ -2762,7 +2762,7 @@
                   "user_id": "{{ vars.input.params.user_id }}",
                   "limit": "{{ vars.input.params.limit }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Get Folders",
                 "step_variables": [],
@@ -2957,7 +2957,7 @@
                   "folder_id": "{{ vars.input.params.folder_id }}",
                   "limit": "{{ vars.input.params.limit }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Get Child Folders",
                 "step_variables": [],
@@ -3152,7 +3152,7 @@
                   "folder_id": "{{ vars.input.params.folder_id }}",
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Copy Email",
                 "step_variables": [],
@@ -3347,7 +3347,7 @@
                   "folder_id": "{{ vars.input.params.folder_id }}",
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Delete Email",
                 "step_variables": [],
@@ -3551,7 +3551,7 @@
                   "message_id": "{{ vars.input.params.message_id }}",
                   "body": "{{ vars.input.params.body }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Forward Email",
                 "step_variables": [],
@@ -3785,7 +3785,7 @@
                   "body": "{{ vars.input.params.body }}",
                   "iri_list": "{{ vars.input.params.iri_list }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Mail as Reply",
                 "step_variables": [],
@@ -4000,7 +4000,7 @@
                   "fileContent": "{{ vars.input.params.fileContent }}",
                   "other_params": "{{ vars.input.params.other_params }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Create Email Threat Submission",
                 "step_variables": [],
@@ -4184,7 +4184,7 @@
                   "user_id": "{{ vars.input.params.user_id }}",
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Get Email Categories",
                 "step_variables": [],
@@ -4378,7 +4378,7 @@
                   "message_id": "{{ vars.input.params.message_id }}",
                   "category": "{{ vars.input.params.category }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Remove Email Category",
                 "step_variables": [],
@@ -4582,7 +4582,7 @@
                   "query_params": "{{ vars.input.params.query_params }}",
                   "payload": "{{ vars.input.params.payload }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Execute an API Request",
                 "step_variables": [],
@@ -4766,7 +4766,7 @@
                   "user_id": "{{ vars.input.params.user_id }}",
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "List Attachments",
                 "step_variables": [],
@@ -4960,7 +4960,7 @@
                   "message_id": "{{ vars.input.params.message_id }}",
                   "attachment_id": "{{ vars.input.params.attachment_id }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Get Attachment",
                 "step_variables": [],
@@ -5144,7 +5144,7 @@
                   "user_id": "{{ vars.input.params.user_id }}",
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Get Message as EML",
                 "step_variables": [],
@@ -5239,7 +5239,7 @@
     },
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Graph Mail v2 Ingestion - 3.0.6",
+      "name": "Sample - Microsoft Graph Mail v2 Ingestion - 3.0.7",
       "description": "Data ingestion playbooks for Microsoft Graph Mail v2. Generated by fsr_playbooks.ingestion_template; clone before customising.",
       "visible": true,
       "image": null,
@@ -5616,7 +5616,7 @@
                   "download_attachments": false
                 },
                 "mock_result": "{\n  \"data\": [\n    {\n      \"id\": \"AAMkSAMPLE-0001\",\n      \"internetMessageId\": \"<sample-0001@sample.invalid>\",\n      \"subject\": \"Sample reported message (preview)\",\n      \"bodyPreview\": \"Representative message for the Data Mapping preview.\",\n      \"from\": {\n        \"emailAddress\": {\n          \"name\": \"Sample Reporter\",\n          \"address\": \"reporter@sample.invalid\"\n        }\n      },\n      \"sender\": {\n        \"emailAddress\": {\n          \"name\": \"Sample Reporter\",\n          \"address\": \"reporter@sample.invalid\"\n        }\n      },\n      \"receivedDateTime\": \"2026-01-01T00:00:00Z\",\n      \"isRead\": false,\n      \"isDraft\": false,\n      \"hasAttachments\": true,\n      \"importance\": \"normal\",\n      \"attachments\": [\n        {\n          \"id\": \"AAMkSAMPLE-ATT-0001\",\n          \"name\": \"sample-invoice.pdf\",\n          \"contentType\": \"application/pdf\",\n          \"size\": 1024,\n          \"isInline\": false,\n          \"@odata.type\": \"#microsoft.graph.fileAttachment\"\n        }\n      ]\n    }\n  ]\n}\n",
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Search Emails",
                 "step_variables": [],
@@ -6429,7 +6429,7 @@
                   "user_id": "{{ vars.input.params.mailbox }}",
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
-                "version": "3.0.6",
+                "version": "3.0.7",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Get Message as EML",
                 "step_variables": [],

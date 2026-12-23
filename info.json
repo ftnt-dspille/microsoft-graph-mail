@@ -6,7 +6,7 @@
   "contributor": "",
   "cs_approved": true,
   "cs_compatible": true,
-  "version": "3.0.6",
+  "version": "3.0.7",
   "category": "Email Server",
   "icon_small_name": "small.png",
   "icon_large_name": "large.png",
@@ -147,6 +147,17 @@
             }
           ]
         }
+      },
+      {
+        "title": "Authority Base URL (override)",
+        "name": "auth_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Microsoft Entra ID login URL (https), for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests. The API URL is the Server URL field.",
+        "tooltip": "Microsoft Entra ID login URL (https), for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests. The API URL is the Server URL field."
       },
       {
         "title": "Verify SSL",

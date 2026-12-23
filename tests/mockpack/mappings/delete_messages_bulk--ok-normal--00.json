@@ -1,0 +1,82 @@
+{
+  "name": "delete_messages_bulk ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/messages/ID824bda41d2fec1"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "f54b4b9a-17d1-5869-8ef3-8fb2caee1027",
+      "client-request-id": "f54b4b9a-17d1-5869-8ef3-8fb2caee1027"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_messages_bulk",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:13:07.553440",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "user_list": [
+            {
+              "user_id": "user-5c23d7ce@example.com",
+              "message_id": "ID824bda41d2fec1"
+            },
+            {
+              "user_id": "user-5c23d7ce@example.com",
+              "message_id": "ID1007d137bae0df"
+            }
+          ]
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "Message_Deleted_List": [
+            {
+              "user_id": "user-5c23d7ce@example.com",
+              "message_id": "ID824bda41d2fec1",
+              "msg_deleted": "Yes"
+            },
+            {
+              "user_id": "user-5c23d7ce@example.com",
+              "message_id": "ID1007d137bae0df",
+              "msg_deleted": "Yes"
+            }
+          ],
+          "Error_List": [],
+          "Total_Requested": 2,
+          "Total_Users_Processed": 1
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "delete_messages_bulk--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

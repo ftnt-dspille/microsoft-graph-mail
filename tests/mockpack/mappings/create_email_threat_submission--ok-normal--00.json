@@ -1,0 +1,118 @@
+{
+  "name": "create_email_threat_submission ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/beta/security/threatSubmission/emailThreats"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://nam09b.dataservice.protection.outlook.com/ReportSubmission/security/threatSubmission/emailThreats('fa89c6fa-9b51-5748-b4d2-5da2ba8c9b93')",
+      "request-id": "c473e9da-6827-518d-a520-67575e565740",
+      "client-request-id": "c473e9da-6827-518d-a520-67575e565740",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/beta/$metadata#security/threatSubmission/emailThreats/$entity",
+      "@odata.type": "#microsoft.graph.security.emailUrlThreatSubmission",
+      "id": "fa89c6fa-9b51-5748-b4d2-5da2ba8c9b93",
+      "clientSource": "microsoft",
+      "createdDateTime": "1970-01-01T16:16:37.494398Z",
+      "contentType": "email",
+      "status": "notStarted",
+      "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+      "category": "spam",
+      "source": "administrator",
+      "recipientEmailAddress": "user-5c23d7ce@example.com",
+      "internetMessageId": null,
+      "subject": "",
+      "sender": null,
+      "senderIP": null,
+      "receivedDateTime": "1970-01-01T00:00:00Z",
+      "originalCategory": "notJunk",
+      "messageUrl": "https://graph.microsoft.com/v1.0/users/user-5c23d7ce@example.com/messages/ID0fdb8d64ea0057",
+      "result": null,
+      "adminReview": null,
+      "attackSimulationInfo": null,
+      "tenantAllowOrBlockListAction": null,
+      "createdBy": {
+        "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+        "displayName": null,
+        "email": null
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_email_threat_submission",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"@odata.type\":\"#microsoft.graph.security.emailUrlThreatSubmission\",\"category\":\"spam\",\"recipientEmailAddress\":\"user-5c23d7ce@example.com\",\"messageUrl\":\"https://graph.microsoft.com/v1.0/users/user-5c23d7ce@example.com/messages/ID0fdb8d64ea0057\"}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:13:07.553440",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "input": "Email URL Threat Submission",
+          "@odata.type": "#microsoft.graph.security.emailUrlThreatSubmission",
+          "category": "Spam",
+          "recipientEmailAddress": "user-5c23d7ce@example.com",
+          "messageUrl": "https://graph.microsoft.com/v1.0/users/user-5c23d7ce@example.com/messages/ID0fdb8d64ea0057"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/beta/$metadata#security/threatSubmission/emailThreats/$entity",
+          "@odata.type": "#microsoft.graph.security.emailUrlThreatSubmission",
+          "id": "fa89c6fa-9b51-5748-b4d2-5da2ba8c9b93",
+          "clientSource": "microsoft",
+          "createdDateTime": "1970-01-01T16:16:37.494398Z",
+          "contentType": "email",
+          "status": "notStarted",
+          "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "category": "spam",
+          "source": "administrator",
+          "recipientEmailAddress": "user-5c23d7ce@example.com",
+          "internetMessageId": null,
+          "subject": "",
+          "sender": null,
+          "senderIP": null,
+          "receivedDateTime": "1970-01-01T00:00:00Z",
+          "originalCategory": "notJunk",
+          "messageUrl": "https://graph.microsoft.com/v1.0/users/user-5c23d7ce@example.com/messages/ID0fdb8d64ea0057",
+          "result": null,
+          "adminReview": null,
+          "attackSimulationInfo": null,
+          "tenantAllowOrBlockListAction": null,
+          "createdBy": {
+            "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+            "displayName": null,
+            "email": null
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

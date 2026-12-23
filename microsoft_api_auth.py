@@ -2,6 +2,7 @@ from base64 import b64encode, b64decode
 from configparser import RawConfigParser
 from datetime import datetime
 from os import path
+from urllib.parse import urlsplit
 from time import time, ctime
 
 from connectors.core.connector import get_logger, ConnectorError
@@ -29,6 +30,19 @@ class MicrosoftAuth:
         tenant_id = config.get('tenant_id')
         self.auth_type = config.get("auth_type")
         self.authority_url = 'https://login.microsoftonline.com/{}'.format(tenant_id)
+        # Optional override (empty = the real Entra ID): lets a mock server issue the tokens. MSAL only
+        # accepts an https authority, and the extra MSAL arguments are passed only when the override is set.
+        self.msal_extra = {}
+        override = str(config.get('auth_base_url') or '').strip()
+        if override:
+            parts = urlsplit(override)
+            if (parts.scheme != 'https' or not parts.hostname or parts.username or parts.password
+                    or parts.query or parts.fragment):
+                raise ConnectorError('Authority base URL (override) must be an https URL without credentials, '
+                                     'query or fragment: {0!r}'.format(override))
+            self.authority_url = '{0}/{1}'.format(override.rstrip('/'), tenant_id)
+            self.msal_extra = {'instance_discovery': False,
+                               'verify': str(self.verify_ssl).strip().lower() not in ('false', '0', 'no', 'off')}
         self.scope = ['https://graph.microsoft.com/.default']
         if self.auth_type == AUTH_BEHALF_OF_USER:
             self.refresh_token = ""
@@ -56,7 +70,8 @@ class MicrosoftAuth:
                 client = ConfidentialClientApplication(
                     self.client_id,
                     authority=self.authority_url,
-                    client_credential=self.client_secret)
+                    client_credential=self.client_secret,
+                    **self.msal_extra)
                 token_resp = client.acquire_token_for_client(self.scope)
             else:
                 token_resp = self.acquire_token_by_authorization_code(refresh_token_flag)
@@ -186,7 +201,7 @@ class MicrosoftAuth:
 
     def acquire_token_by_authorization_code(self, refresh_token_flag):
         client_instance = ClientApplication(client_id=self.client_id, client_credential=self.client_secret,
-                                            authority=self.authority_url)
+                                            authority=self.authority_url, **self.msal_extra)
         if refresh_token_flag:
             try:
                 access_token = client_instance.acquire_token_by_refresh_token(refresh_token=self.refresh_token,

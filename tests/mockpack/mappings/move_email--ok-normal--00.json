@@ -1,0 +1,124 @@
+{
+ "metadata": {
+  "mockpack": {
+   "auth": true,
+   "case": "ok-normal",
+   "case_meta": {
+    "config": {
+     "access_token": "REDACTED",
+     "auth_type": "Without a User - Application Permission",
+     "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+     "client_secret": "REDACTED",
+     "expires_in": "1970-01-01 09:48:17.327052",
+     "refresh_token": "REDACTED",
+     "resource": "https://graph.microsoft.com",
+     "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+     "verify_ssl": true
+    },
+    "data_class": "tenant",
+    "error": null,
+    "note": "Sweep destination: the archive well-known folder, resolved by path.",
+    "params": {
+     "destination_folder": "Folder Path",
+     "folder_id": "archive",
+     "message_id": "IDe74954215ad7a9",
+     "user_id": "user-5c23d7ce@example.com"
+    },
+    "result": {
+     "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/messages/$entity",
+     "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAARnFeL\"",
+     "bccRecipients": [],
+     "body": {
+      "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body>The group Marketing Ops g1 TEST does not start with SOAR-. Rename it so the site follows the naming standard. </body></html>",
+      "contentType": "html"
+     },
+     "bodyPreview": "The group Marketing Ops g1 TEST does not start with SOAR-. Rename it so the site follows the naming standard.",
+     "categories": [],
+     "ccRecipients": [],
+     "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAARnFeL",
+     "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAKBPzMm5JXJJupcoaqyvF6U=",
+     "conversationIndex": "AQHdfhVEoE/Mybklckm6lyhqrK8XpQ==",
+     "createdDateTime": "1970-01-01T02:16:11Z",
+     "flag": {
+      "flagStatus": "notFlagged"
+     },
+     "from": {
+      "emailAddress": {
+       "address": "user-5c23d7ce@example.com",
+       "name": "person-4f5d6e0a"
+      }
+     },
+     "hasAttachments": false,
+     "id": "AAMkMXYvvlEOiDFQvmbHJhxd_dXMvztv2FwrM_I7oj8uDdgPeOh0809SaoeRqaQQCD17KBkShPzorqs3RrcQA7-ADMtSBoNYehfJRBoGx1Vko7kPiX9dJvhTP_uHi8a3F9g90JLxQPT_LylY-SGJNOU=",
+     "importance": "normal",
+     "inferenceClassification": "focused",
+     "internetMessageId": "<user-762f3545@example.com>",
+     "isDeliveryReceiptRequested": false,
+     "isDraft": false,
+     "isRead": false,
+     "isReadReceiptRequested": false,
+     "lastModifiedDateTime": "1970-01-01T14:53:41Z",
+     "parentFolderId": "AAMkb4mboUhlbDn5JYQdAgxGMLpxuZuh5P12vK2adeD6Or0VitOEYDKSTOxeiRO3AarJKdFtUHEDC1kiM-zqkQAHLgk0ch5p8VkZxDnIbWcX4kE-3mDf7i5=",
+     "receivedDateTime": "1970-01-01T02:16:11Z",
+     "replyTo": [],
+     "sender": {
+      "emailAddress": {
+       "address": "user-5c23d7ce@example.com",
+       "name": "person-4f5d6e0a"
+      }
+     },
+     "sentDateTime": "1970-01-01T02:16:09Z",
+     "subject": "New Microsoft 365 group needs a name change: Marketing Ops g1 TEST",
+     "toRecipients": [
+      {
+       "emailAddress": {
+        "address": "user-5c23d7ce@example.com",
+        "name": "person-4f5d6e0a"
+       }
+      }
+     ],
+     "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkIJGbLmDmPqZ29H5YGlJVXV8LPjKZQHCvo8MmAnVTApgCHqfc7rZyXZDpBwWRAWY3mgwByEZJBl7eCLzOhjifN4GfREn3KyYKAb-nU4Xa6TAyzG-faik7k4mjykUKgcTtUvfUc0Uxh9A9POHrhihrR3&exvsurl=1&viewmodel=ReadMessageItem"
+    },
+    "variant": "normal"
+   },
+   "exchange": {
+    "query": {},
+    "request_body": null,
+    "request_headers": {
+     "accept": "*/*",
+     "content-type": "application/json"
+    }
+   },
+   "kind": "success",
+   "operation": "move_email",
+   "provenance": "recorded",
+   "step": 0
+  }
+ },
+ "name": "move_email ok-normal step 0",
+ "priority": 5,
+ "request": {
+  "method": "GET",
+  "urlPath": "/v1.0/users/user-5c23d7ce@example.com/mailFolders/archive"
+ },
+ "response": {
+  "headers": {
+   "client-request-id": "4dff485f-9fb3-515a-a090-ffe0d5e3d2d0",
+   "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+   "request-id": "4dff485f-9fb3-515a-a090-ffe0d5e3d2d0"
+  },
+  "jsonBody": {
+   "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/mailFolders/$entity",
+   "childFolderCount": 0,
+   "displayName": "person-9f768c85",
+   "id": "AAMkb4mboUhlbDn5JYQdAgxGMLpxuZuh5P12vK2adeD6Or0VitOEYDKSTOxeiRO3AarJKdFtUHEDC1kiM-zqkQAHLgk0ch5p8VkZxDnIbWcX4kE-3mDf7i5=",
+   "isHidden": false,
+   "parentFolderId": "AAMknAJor-JkVVOTGJseT3dhn307tPHYjNRTxMY3kS5PlNwWisLEcZ4irGIAbaFjvbNvzxWfwl7JBUZ7nydV-MpN3ICrfQPX7mvQUxdW5oU8o3Egrp2RqOj=",
+   "sizeInBytes": 476700,
+   "totalItemCount": 21,
+   "unreadItemCount": 21,
+   "wellKnownName": "archive"
+  },
+  "status": 200
+ }
+}

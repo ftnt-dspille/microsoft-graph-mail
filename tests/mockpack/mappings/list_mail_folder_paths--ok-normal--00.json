@@ -1,0 +1,168 @@
+{
+  "name": "list_mail_folder_paths ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/mailFolders/msgfolderroot/childFolders",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "100"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "6e98d5e5-8e97-5e67-857e-009a54e0cc6f",
+      "client-request-id": "6e98d5e5-8e97-5e67-857e-009a54e0cc6f"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/mailFolders('msgfolderroot')/childFolders",
+      "value": [
+        {
+          "id": "AAMknCKGVfN1wsIzjh9VGD0betSbnbjJ7CkUUP8tZALNsoUWIm47ULfvm-N_7u-EDTq9hs0OOoN5eYxmOYCXBwbjgE-DOfNFXXGcd0PWJMkunwt8jc3XNtI=",
+          "displayName": "person-9f768c85",
+          "parentFolderId": "AAMkAHpyOxKNOh4fjv1Iduy-_cGMkCA9NnKiY9FMwoZoScQUxc-JxIp45F_1DbuTBC07Eyrp9jNUrQVMiKRJJrvO30knyXfhJWyvWryR3wal17D4ojsCG4v=",
+          "childFolderCount": 1,
+          "unreadItemCount": 29,
+          "totalItemCount": 29,
+          "sizeInBytes": 505635,
+          "wellKnownName": "archive",
+          "isHidden": false
+        },
+        {
+          "id": "AAMk18K2q_DI_ILkyIibeDbJD9Ko4dkCkmo_tFtCMeERH6YHd91aRbsQgMjEe-sGuLdGSlyHUsqPVF3WbE5b9QyvWMqIpajiAtNcLqDwfvwRJA21suXgWSd=",
+          "displayName": "person-2a44fcad",
+          "parentFolderId": "AAMkAHpyOxKNOh4fjv1Iduy-_cGMkCA9NnKiY9FMwoZoScQUxc-JxIp45F_1DbuTBC07Eyrp9jNUrQVMiKRJJrvO30knyXfhJWyvWryR3wal17D4ojsCG4v=",
+          "childFolderCount": 1,
+          "unreadItemCount": 0,
+          "totalItemCount": 0,
+          "sizeInBytes": 0,
+          "wellKnownName": "conversationhistory",
+          "isHidden": false
+        },
+        {
+          "id": "AAMk1D2rGmdq9LjhNCU5ayE7jFBhlzIuK4N5vXNmSc8o3sk3D5nsTPvOhqlH3yGjFY38Jue3QfpKH6_n-J1r9ZO6iUtbbEfcDnmBLc1GkujOQi0Ho5Ff9lO=",
+          "displayName": "person-1d25010e",
+          "parentFolderId": "AAMkAHpyOxKNOh4fjv1Iduy-_cGMkCA9NnKiY9FMwoZoScQUxc-JxIp45F_1DbuTBC07Eyrp9jNUrQVMiKRJJrvO30knyXfhJWyvWryR3wal17D4ojsCG4v=",
+          "childFolderCount": 0,
+          "unreadItemCount": 0,
+          "totalItemCount": 0,
+          "sizeInBytes": 0,
+          "wellKnownName": "deleteditems",
+          "isHidden": false
+        },
+        {
+          "id": "AAMkvGUE06lVzuzbm5Rm8RlNgsHpJaPANJigXKiUBvLuxLolPiBGWV0mYieXOz3CZcRdjAQct6Lpu3uMXV6jz5F7IIhcPPlFOOimmQZOMGMb7VeMq6gVc3l=",
+          "displayName": "person-238d694f",
+          "parentFolderId": "AAMkAHpyOxKNOh4fjv1Iduy-_cGMkCA9NnKiY9FMwoZoScQUxc-JxIp45F_1DbuTBC07Eyrp9jNUrQVMiKRJJrvO30knyXfhJWyvWryR3wal17D4ojsCG4v=",
+          "childFolderCount": 0,
+          "unreadItemCount": 0,
+          "totalItemCount": 0,
+          "sizeInBytes": 0,
+          "wellKnownName": "drafts",
+          "isHidden": false
+        },
+        {
+          "id": "AAMkHXOI0ZbIEBp5p4xmWvBeJosbn14p0LveRks02o8Cml0tFpNLHIZKPt9NlUQxp3q63oYXuaSaoHFhGfC2GTLYUEegczDiyQIAgyx-SSAo3FFWbUo558F=",
+          "displayName": "person-611f847f",
+          "parentFolderId": "AAMkAHpyOxKNOh4fjv1Iduy-_cGMkCA9NnKiY9FMwoZoScQUxc-JxIp45F_1DbuTBC07Eyrp9jNUrQVMiKRJJrvO30knyXfhJWyvWryR3wal17D4ojsCG4v=",
+          "childFolderCount": 0,
+          "unreadItemCount": 81,
+          "totalItemCount": 86,
+          "sizeInBytes": 7632391,
+          "wellKnownName": "inbox",
+          "isHidden": false
+        },
+        {
+          "id": "AAMkE1JcfCdRQMghCfXBdF6MbEqA3WgC0GnD2X4ce8AOLO4uGzxF1W4cQ498M2d1_hBVWaBsS6lXHCH2NqW5VsY0gwV9i0sMERglYN6BERCW_g6341JnTSG=",
+          "displayName": "person-9fa7f5a9",
+          "parentFolderId": "AAMkAHpyOxKNOh4fjv1Iduy-_cGMkCA9NnKiY9FMwoZoScQUxc-JxIp45F_1DbuTBC07Eyrp9jNUrQVMiKRJJrvO30knyXfhJWyvWryR3wal17D4ojsCG4v=",
+          "childFolderCount": 0,
+          "unreadItemCount": 138,
+          "totalItemCount": 147,
+          "sizeInBytes": 5401925,
+          "wellKnownName": "junkemail",
+          "isHidden": false
+        },
+        {
+          "id": "AAMkIoXm0eZeIBrYTBxr6_WxHAmKYpO88_8_10obRknQiH8MGxKC2U16OpHJL-htSaZlMCFZE2w7ocxnFawjlEYrAUw6Q1LXpfs2m2Hz5LrTJ_Jfg2Qtw12=",
+          "displayName": "person-b29b17a1",
+          "parentFolderId": "AAMkAHpyOxKNOh4fjv1Iduy-_cGMkCA9NnKiY9FMwoZoScQUxc-JxIp45F_1DbuTBC07Eyrp9jNUrQVMiKRJJrvO30knyXfhJWyvWryR3wal17D4ojsCG4v=",
+          "childFolderCount": 0,
+          "unreadItemCount": 0,
+          "totalItemCount": 0,
+          "sizeInBytes": 0,
+          "wellKnownName": "outbox",
+          "isHidden": false
+        },
+        {
+          "id": "AAMk_fkomwGjN-h_v5D44XiffQE0rx8ahQEg8R4GRgXcPawIR2645yN3n0fWjdnA6dUBXzlBbyJPyzehf0DnDZylOc6ZagVJXyM2R_fKeZQoph5dwUyEnc_=",
+          "displayName": "person-4182851e",
+          "parentFolderId": "AAMkAHpyOxKNOh4fjv1Iduy-_cGMkCA9NnKiY9FMwoZoScQUxc-JxIp45F_1DbuTBC07Eyrp9jNUrQVMiKRJJrvO30knyXfhJWyvWryR3wal17D4ojsCG4v=",
+          "childFolderCount": 0,
+          "unreadItemCount": 0,
+          "totalItemCount": 76,
+          "sizeInBytes": 599335,
+          "wellKnownName": "sentitems",
+          "isHidden": false
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_mail_folder_paths",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "100"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:13:07.553440",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "user_id": "user-5c23d7ce@example.com"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          "Archive",
+          "Archive/mockpack-child",
+          "Conversation History",
+          "Deleted Items",
+          "Drafts",
+          "Inbox",
+          "Junk Email",
+          "Outbox",
+          "Sent Items"
+        ],
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "list_mail_folder_paths--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

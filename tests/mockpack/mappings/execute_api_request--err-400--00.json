@@ -1,0 +1,80 @@
+{
+  "name": "execute_api_request err-400 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/messages",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "bad filter ((("
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "be1e29ff-f34a-585c-96bd-ec2c5bed541f",
+      "client-request-id": "be1e29ff-f34a-585c-96bd-ec2c5bed541f"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "BadRequest",
+        "message": "Invalid filter clause: Syntax error at position 10 in 'bad filter ((('.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "be1e29ff-f34a-585c-96bd-ec2c5bed541f",
+          "client-request-id": "be1e29ff-f34a-585c-96bd-ec2c5bed541f"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-400",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "bad filter ((("
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:13:07.553440",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "endpoint": "/v1.0/users/user-5c23d7ce@example.com/messages",
+          "method": "GET",
+          "query_params": {
+            "$filter": "bad filter ((("
+          }
+        },
+        "variant": "400",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "BadRequest: Invalid filter clause: Syntax error at position 10 in 'bad filter ((('."
+        }
+      }
+    }
+  }
+}

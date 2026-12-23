@@ -1,0 +1,85 @@
+{
+  "name": "get_child_folders ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/mailFolders/archive"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "fd83479e-d8d1-5cf6-a0c7-5296d8cc0547",
+      "client-request-id": "fd83479e-d8d1-5cf6-a0c7-5296d8cc0547"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/mailFolders/$entity",
+      "id": "AAMknCKGVfN1wsIzjh9VGD0betSbnbjJ7CkUUP8tZALNsoUWIm47ULfvm-N_7u-EDTq9hs0OOoN5eYxmOYCXBwbjgE-DOfNFXXGcd0PWJMkunwt8jc3XNtI=",
+      "displayName": "person-9f768c85",
+      "parentFolderId": "AAMkAHpyOxKNOh4fjv1Iduy-_cGMkCA9NnKiY9FMwoZoScQUxc-JxIp45F_1DbuTBC07Eyrp9jNUrQVMiKRJJrvO30knyXfhJWyvWryR3wal17D4ojsCG4v=",
+      "childFolderCount": 1,
+      "unreadItemCount": 29,
+      "totalItemCount": 29,
+      "sizeInBytes": 505635,
+      "wellKnownName": "archive",
+      "isHidden": false
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_child_folders",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:13:07.553440",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "user_id": "user-5c23d7ce@example.com",
+          "source_folder": "Folder Path",
+          "folder_id": "Archive",
+          "limit": 10
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          {
+            "id": "AAMkKl5OsiEtBbNxbeygjpwdsUgPVtUdfBwuqLwzYKOJmogIL-p_s--a4FM9LAWpTI6y2sIQMZ-OVQZNm_6xgqhRZciprlfqNSS03_K-uJz_vn-i2e52mj9=",
+            "displayName": "person-25d68f9b",
+            "parentFolderId": "AAMknCKGVfN1wsIzjh9VGD0betSbnbjJ7CkUUP8tZALNsoUWIm47ULfvm-N_7u-EDTq9hs0OOoN5eYxmOYCXBwbjgE-DOfNFXXGcd0PWJMkunwt8jc3XNtI=",
+            "childFolderCount": 0,
+            "unreadItemCount": 0,
+            "totalItemCount": 0,
+            "sizeInBytes": 0,
+            "wellKnownName": null,
+            "isHidden": false
+          }
+        ],
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "get_child_folders--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

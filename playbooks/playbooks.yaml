@@ -14,7 +14,7 @@
 #
 # connectors: microsoft-graph-mail-v2
 
-collection: Sample - Microsoft Graph Mail v2 - 3.0.6
+collection: Sample - Microsoft Graph Mail v2 - 3.0.7
 description: >-
   Use-case playbooks for the Microsoft Graph Mail connector on a Microsoft 365
   tenant: triage of a user-reported phishing message (quarantine and tag, or clear

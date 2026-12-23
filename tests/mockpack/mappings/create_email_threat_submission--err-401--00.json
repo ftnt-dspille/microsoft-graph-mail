@@ -1,0 +1,77 @@
+{
+  "name": "create_email_threat_submission err-401 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/beta/security/threatSubmission/emailThreats"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "976f1945-12ff-5e0e-a850-b90f1f9a182e",
+      "client-request-id": "976f1945-12ff-5e0e-a850-b90f1f9a182e",
+      "www-authenticate": "Bearer realm=\"\", authorization_uri=\"https://login.microsoftonline.com/common/oauth2/authorize\", client_id=\"00000003-0000-0000-c000-000000000000\""
+    },
+    "jsonBody": {
+      "error": {
+        "code": "InvalidAuthenticationToken",
+        "message": "Protocol 'Bearer' failed to validate because The token could not be read.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "976f1945-12ff-5e0e-a850-b90f1f9a182e",
+          "client-request-id": "976f1945-12ff-5e0e-a850-b90f1f9a182e"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_email_threat_submission",
+      "case": "err-401",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"@odata.type\":\"#microsoft.graph.security.emailUrlThreatSubmission\",\"category\":\"spam\",\"recipientEmailAddress\":\"user-5c23d7ce@example.com\",\"messageUrl\":\"https://graph.microsoft.com/v1.0/users/user-5c23d7ce@example.com/messages/ID0fdb8d64ea0057\"}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": 1797614198.8928041,
+          "refresh_token": null,
+          "verify_ssl": true
+        },
+        "params": {
+          "input": "Email URL Threat Submission",
+          "@odata.type": "#microsoft.graph.security.emailUrlThreatSubmission",
+          "category": "Spam",
+          "recipientEmailAddress": "user-5c23d7ce@example.com",
+          "messageUrl": "https://graph.microsoft.com/v1.0/users/user-5c23d7ce@example.com/messages/ID0fdb8d64ea0057"
+        },
+        "variant": "401",
+        "data_class": "tenant",
+        "note": "Invalid bearer token on purpose: Graph answers 401.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "'config_id'"
+        }
+      }
+    }
+  },
+  "scenarioName": "create_email_threat_submission--err-401",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

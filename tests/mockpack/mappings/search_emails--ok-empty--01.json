@@ -1,0 +1,52 @@
+{
+  "name": "search_emails ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/mailFolders/AAMkOB8iJCoa4mg31OYQAlVm5U71_LZDgw7QRgLyi34BPUA7hwvMc9i_Z_rmxUSYwOQWwfkkJJhbaJz57TYxNdU6OY6iqBRRI5W1k6aJ_eR77XOEg4v5yowhlB9zufX5f",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "3"
+      },
+      "$search": {
+        "equalTo": "\"zzznomatchzz\""
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "83b25daa-802f-5f12-8f78-6eb6a89de828",
+      "client-request-id": "83b25daa-802f-5f12-8f78-6eb6a89de828"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/mailFolders('AAMk5eIxJbvkH8pLIEpkBdyqC1QeQ17llm--5byehuBdSWstUFrpEXCh6ccKKJ3wswx22YLOa0mA9bt1PLVizShnh8dliaCFyhVEGBvTeNmE9QG7Qh6B-Thvnn5-o6YoNwGYG0W_')/messages",
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "search_emails",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "3",
+          "$search": "\"zzznomatchzz\""
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "search_emails--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,82 @@
+{
+  "name": "list_mailbox_users err-401 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "userPrincipalName"
+      },
+      "$top": {
+        "equalTo": "999"
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "67db466d-d88f-58c6-9594-66b8eabe62a6",
+      "client-request-id": "67db466d-d88f-58c6-9594-66b8eabe62a6",
+      "www-authenticate": "Bearer realm=\"\", authorization_uri=\"https://login.microsoftonline.com/common/oauth2/authorize\", client_id=\"00000003-0000-0000-c000-000000000000\""
+    },
+    "jsonBody": {
+      "error": {
+        "code": "InvalidAuthenticationToken",
+        "message": "Protocol 'Bearer' failed to validate because The token could not be read.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "67db466d-d88f-58c6-9594-66b8eabe62a6",
+          "client-request-id": "67db466d-d88f-58c6-9594-66b8eabe62a6"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_mailbox_users",
+      "case": "err-401",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "userPrincipalName",
+          "$top": "999"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": 1797614157.226482,
+          "refresh_token": null,
+          "verify_ssl": true
+        },
+        "params": {},
+        "variant": "401",
+        "data_class": "tenant",
+        "note": "Invalid bearer token on purpose: Graph answers 401.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "'config_id'"
+        }
+      }
+    }
+  },
+  "scenarioName": "list_mailbox_users--err-401",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

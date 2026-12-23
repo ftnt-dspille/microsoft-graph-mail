@@ -1,0 +1,21 @@
+{
+ "metadata": {
+  "mockpack": {
+   "auth": true,
+   "case": "ok-normal",
+   "kind": "success",
+   "operation": "delete_email",
+   "provenance": "synthetic",
+   "step": 1
+  }
+ },
+ "name": "delete_email ok-normal",
+ "priority": 5,
+ "request": {
+  "method": "DELETE",
+  "urlPath": "/v1.0/users/user-5c23d7ce@example.com/messages/IDe74954215ad7a9"
+ },
+ "response": {
+  "status": 204
+ }
+}

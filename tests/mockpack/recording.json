@@ -1,0 +1,1212 @@
+{
+  "_about": "Recording plan for mockpack record. Values written as $env:NAME come from a local env file at run time and are never stored. Every case is read-only unless it says writes.",
+  "connector_config": {
+    "auth_type": "Without a User - Application Permission",
+    "resource": "https://graph.microsoft.com",
+    "tenant_id": "$env:M365_TENANT_ID",
+    "client_id": "$env:M365_CLIENT_ID",
+    "client_secret": "$env:M365_CLIENT_SECRET",
+    "access_token": "$env:M365_ACCESS_TOKEN",
+    "expires_in": "$env:M365_TOKEN_EXPIRES",
+    "refresh_token": "",
+    "verify_ssl": true
+  },
+  "data_class": "tenant",
+  "source": {
+    "vendor": "Microsoft Graph (Outlook mail, application permissions)",
+    "api_version": "v1.0"
+  },
+  "cases": [
+    {
+      "operation": "get_folders",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "limit": 5
+      }
+    },
+    {
+      "operation": "get_folders",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "limit": 5
+      },
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "get_folders",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "nobody-mockpack@example.com",
+        "limit": 5
+      },
+      "note": "A mailbox that does not exist in the tenant."
+    },
+    {
+      "operation": "get_child_folders",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source_folder": "Folder Path",
+        "folder_id": "Archive",
+        "limit": 10
+      }
+    },
+    {
+      "operation": "get_child_folders",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source_folder": "Folder Path",
+        "folder_id": "Inbox",
+        "limit": 10
+      }
+    },
+    {
+      "operation": "get_child_folders",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source_folder": "Folder Path",
+        "folder_id": "Archive",
+        "limit": 10
+      },
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "get_child_folders",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source_folder": "Folder ID",
+        "folder_id": "$env:MB_MSG_GONE",
+        "limit": 10
+      },
+      "note": "A folder id that does not resolve."
+    },
+    {
+      "operation": "get_unread_emails",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source": "Folder Path",
+        "folder_id": "Inbox",
+        "limit": 3,
+        "mark_as_read": false,
+        "parse_inline": false,
+        "save_email": false
+      }
+    },
+    {
+      "operation": "get_unread_emails",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source": "Folder Path",
+        "folder_id": "Drafts",
+        "limit": 3,
+        "mark_as_read": false,
+        "parse_inline": false,
+        "save_email": false
+      }
+    },
+    {
+      "operation": "get_unread_emails",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source": "Folder Path",
+        "folder_id": "Inbox",
+        "limit": 3,
+        "mark_as_read": false,
+        "parse_inline": false,
+        "save_email": false
+      },
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "get_unread_emails",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source": "Folder ID",
+        "folder_id": "$env:MB_MSG_GONE",
+        "limit": 3,
+        "mark_as_read": false,
+        "parse_inline": false,
+        "save_email": false
+      }
+    },
+    {
+      "operation": "search_emails",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source": "Folder Path",
+        "odata_query": "$filter=from/emailAddress/address eq '$env:MB_USER'",
+        "limit": 50,
+        "mark_read": false,
+        "parse_inline": false,
+        "download_attachments": false
+      },
+      "writes": false,
+      "note": "Sweep shape: inbox messages filtered on the sender the rehearsal passes."
+    },
+    {
+      "operation": "search_emails",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source": "Folder Path",
+        "folder_id": "Inbox",
+        "search": "zzznomatchzz",
+        "limit": 3,
+        "mark_read": false,
+        "parse_inline": false,
+        "download_attachments": false
+      }
+    },
+    {
+      "operation": "search_emails",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source": "Folder Path",
+        "folder_id": "Inbox",
+        "search": "mockpack",
+        "limit": 3,
+        "mark_read": false,
+        "parse_inline": false,
+        "download_attachments": false
+      },
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "get_message",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_A"
+      }
+    },
+    {
+      "operation": "get_message",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_A"
+      },
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "get_message",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_GONE"
+      },
+      "note": "A well-formed id of a message that was permanently deleted."
+    },
+    {
+      "operation": "get_message",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "AAMkAGI2notARealMessageId="
+      },
+      "note": "A malformed message id."
+    },
+    {
+      "operation": "list_attachments",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_FILE"
+      }
+    },
+    {
+      "operation": "list_attachments",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_A"
+      }
+    },
+    {
+      "operation": "list_attachments",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_FILE"
+      },
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "list_attachments",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_GONE"
+      }
+    },
+    {
+      "operation": "get_attachment",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_FILE",
+        "attachment_id": "$env:MB_ATT_ID"
+      }
+    },
+    {
+      "operation": "get_attachment",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_FILE",
+        "attachment_id": "$env:MB_ATT_ID"
+      },
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "get_attachment",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_GONE",
+        "attachment_id": "$env:MB_ATT_ID"
+      }
+    },
+    {
+      "operation": "get_message_eml",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_A"
+      }
+    },
+    {
+      "operation": "get_message_eml",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_A"
+      },
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "get_message_eml",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_GONE"
+      }
+    },
+    {
+      "operation": "get_email_categories",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_A"
+      }
+    },
+    {
+      "operation": "get_email_categories",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_A"
+      },
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "get_email_categories",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_GONE"
+      }
+    },
+    {
+      "operation": "list_inbox_rules",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER"
+      }
+    },
+    {
+      "operation": "list_inbox_rules",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER"
+      },
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "list_inbox_rules",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "nobody-mockpack@example.com"
+      },
+      "note": "A mailbox that does not exist in the tenant."
+    },
+    {
+      "operation": "list_inbox_rule_choices",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER"
+      }
+    },
+    {
+      "operation": "list_inbox_rule_choices",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER"
+      },
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "list_mail_folder_paths",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER"
+      }
+    },
+    {
+      "operation": "list_mail_folder_paths",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER"
+      },
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "list_mailbox_users",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {}
+    },
+    {
+      "operation": "list_mailbox_users",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {},
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "get_email_templates",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {},
+      "note": "Reads FortiSOAR email templates only; no vendor call."
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "endpoint": "/v1.0/users/$env:MB_USER/mailFolders/inbox/messageRules",
+        "method": "GET"
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "endpoint": "/v1.0/users/$env:MB_USER/messages",
+        "method": "GET",
+        "query_params": {
+          "$filter": "subject eq 'zzznomatchzz'",
+          "$select": "id,subject"
+        }
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-paged",
+      "kind": "success",
+      "variant": "paged",
+      "params": {
+        "endpoint": "/v1.0/users/$env:MB_USER/messages",
+        "method": "GET",
+        "query_params": {
+          "$top": "2",
+          "$select": "id,subject"
+        }
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "endpoint": "/v1.0/users/$env:MB_USER/mailFolders/inbox/messageRules",
+        "method": "GET"
+      },
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "endpoint": "/v1.0/reports/getEmailActivityUserDetail(period='D7')",
+        "method": "GET"
+      },
+      "note": "Needs Reports.Read.All, which the test app does not have."
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "endpoint": "/v1.0/users/00000000-0000-0000-0000-000000000000",
+        "method": "GET"
+      },
+      "note": "A user id that does not exist."
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "endpoint": "/v1.0/users/$env:MB_USER/messages",
+        "method": "GET",
+        "query_params": {
+          "$filter": "bad filter ((("
+        }
+      }
+    },
+    {
+      "operation": "add_email_category",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_A",
+        "category": "Mockpack"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_A"
+      ]
+    },
+    {
+      "operation": "add_email_category",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_A",
+        "category": "Mockpack"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_USER",
+        "$env:MB_SENDER",
+        "emailThreats"
+      ],
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "add_email_category",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_GONE",
+        "category": "Mockpack"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_GONE"
+      ]
+    },
+    {
+      "operation": "remove_email_category",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_A",
+        "category": "Mockpack"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_A"
+      ]
+    },
+    {
+      "operation": "remove_email_category",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_A",
+        "category": "Mockpack"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_USER",
+        "$env:MB_SENDER",
+        "emailThreats"
+      ],
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "remove_email_category",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_GONE",
+        "category": "Mockpack"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_GONE"
+      ]
+    },
+    {
+      "operation": "copy_email",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "destination_folder": "Folder Path",
+        "folder_id": "Archive",
+        "message_id": "$env:MB_MSG_B"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_B"
+      ]
+    },
+    {
+      "operation": "copy_email",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "destination_folder": "Folder Path",
+        "folder_id": "Archive",
+        "message_id": "$env:MB_MSG_B"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_USER",
+        "$env:MB_SENDER",
+        "emailThreats"
+      ],
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "copy_email",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "destination_folder": "Folder Path",
+        "folder_id": "Archive",
+        "message_id": "$env:MB_MSG_GONE"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_GONE"
+      ]
+    },
+    {
+      "operation": "move_email",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_ID",
+        "destination_folder": "Folder Path",
+        "folder_id": "archive"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_ID"
+      ],
+      "note": "Sweep destination: the archive well-known folder, resolved by path."
+    },
+    {
+      "operation": "move_email",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "destination_folder": "Folder Path",
+        "folder_id": "Archive",
+        "message_id": "$env:MB_MSG_C"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_USER",
+        "$env:MB_SENDER",
+        "emailThreats"
+      ],
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "move_email",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "destination_folder": "Folder Path",
+        "folder_id": "Archive",
+        "message_id": "$env:MB_MSG_GONE"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_GONE"
+      ]
+    },
+    {
+      "operation": "delete_email",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source": "Folder Path",
+        "folder_id": "Inbox",
+        "message_id": "$env:MB_MSG_D"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_D"
+      ]
+    },
+    {
+      "operation": "delete_email",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source": "Folder Path",
+        "folder_id": "Inbox",
+        "message_id": "$env:MB_MSG_D"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_USER",
+        "$env:MB_SENDER",
+        "emailThreats"
+      ],
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "delete_email",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "source": "Folder Path",
+        "folder_id": "Inbox",
+        "message_id": "$env:MB_MSG_GONE"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_GONE"
+      ]
+    },
+    {
+      "operation": "delete_messages_bulk",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_list": [
+          {
+            "user_id": "$env:MB_USER",
+            "message_id": "$env:MB_MSG_G"
+          },
+          {
+            "user_id": "$env:MB_USER",
+            "message_id": "$env:MB_MSG_H"
+          }
+        ]
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_G",
+        "$env:MB_MSG_H"
+      ]
+    },
+    {
+      "operation": "delete_messages_bulk",
+      "case": "err-404",
+      "kind": "success",
+      "variant": "404",
+      "params": {
+        "user_list": [
+          {
+            "user_id": "$env:MB_USER",
+            "message_id": "$env:MB_MSG_GONE"
+          }
+        ]
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_GONE"
+      ],
+      "note": "The id was already deleted: the per-message 404 lands in the Error_List."
+    },
+    {
+      "operation": "delete_messages_bulk",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_list": [
+          {
+            "user_id": "$env:MB_USER",
+            "message_id": "$env:MB_MSG_G"
+          }
+        ]
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_USER",
+        "$env:MB_SENDER",
+        "emailThreats"
+      ],
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "forward_email",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "from_recipients": "$env:MB_USER",
+        "to_recipients": "$env:MB_SENDER",
+        "message_id": "$env:MB_MSG_B",
+        "body": "Forwarded for the mock recording."
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_B"
+      ]
+    },
+    {
+      "operation": "forward_email",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "from_recipients": "$env:MB_USER",
+        "to_recipients": "$env:MB_SENDER",
+        "message_id": "$env:MB_MSG_B",
+        "body": "x"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_USER",
+        "$env:MB_SENDER",
+        "emailThreats"
+      ],
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "forward_email",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "from_recipients": "$env:MB_USER",
+        "to_recipients": "$env:MB_SENDER",
+        "message_id": "$env:MB_MSG_GONE",
+        "body": "x"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_GONE"
+      ]
+    },
+    {
+      "operation": "send_email_as_reply",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "from_recipients": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_R",
+        "to": "$env:MB_SENDER",
+        "body": "Reply for the mock recording."
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_R"
+      ]
+    },
+    {
+      "operation": "send_email_as_reply",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "from_recipients": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_R",
+        "to": "$env:MB_SENDER",
+        "body": "x"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_USER",
+        "$env:MB_SENDER",
+        "emailThreats"
+      ],
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "send_email_as_reply",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "from_recipients": "$env:MB_USER",
+        "message_id": "$env:MB_MSG_GONE",
+        "to": "$env:MB_SENDER",
+        "body": "x"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_MSG_GONE"
+      ]
+    },
+    {
+      "operation": "send_email",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "from": "$env:MB_SENDER",
+        "body_type": "Rich Text",
+        "subject": "mockpack sweep seed",
+        "body": "<p>mockpack sweep seed message.</p>",
+        "to_recipients": "$env:MB_USER",
+        "cc_recipients": "",
+        "bcc_recipients": "",
+        "iri_list": "",
+        "flag": "Not Flagged",
+        "importance": "Normal"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_SENDER"
+      ],
+      "note": "Self-addressed seed: sender and recipient are the test user."
+    },
+    {
+      "operation": "send_email",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "from": "$env:MB_SENDER",
+        "body_type": "Rich Text",
+        "subject": "mockpack send probe",
+        "body": "<p>Send probe.</p>",
+        "to_recipients": "$env:MB_USER",
+        "cc_recipients": "",
+        "bcc_recipients": "",
+        "iri_list": "",
+        "flag": "Not Flagged",
+        "importance": "Normal"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_USER",
+        "$env:MB_SENDER",
+        "emailThreats"
+      ],
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "send_email",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "from": "$env:MB_SENDER",
+        "body_type": "Rich Text",
+        "subject": "mockpack send probe",
+        "body": "<p>Send probe.</p>",
+        "to_recipients": "not-an-address",
+        "cc_recipients": "",
+        "bcc_recipients": "",
+        "iri_list": "",
+        "flag": "Not Flagged",
+        "importance": "Normal"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_SENDER"
+      ],
+      "note": "Invalid recipient address."
+    },
+    {
+      "operation": "create_email_threat_submission",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "input": "Email URL Threat Submission",
+        "@odata.type": "#microsoft.graph.security.emailUrlThreatSubmission",
+        "category": "Spam",
+        "recipientEmailAddress": "$env:MB_USER",
+        "messageUrl": "https://graph.microsoft.com/v1.0/users/$env:MB_USER/messages/$env:MB_MSG_R"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "emailThreats"
+      ]
+    },
+    {
+      "operation": "create_email_threat_submission",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "input": "Email URL Threat Submission",
+        "@odata.type": "#microsoft.graph.security.emailUrlThreatSubmission",
+        "category": "Spam",
+        "recipientEmailAddress": "$env:MB_USER",
+        "messageUrl": "https://graph.microsoft.com/v1.0/users/$env:MB_USER/messages/$env:MB_MSG_R"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_USER",
+        "$env:MB_SENDER",
+        "emailThreats"
+      ],
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "delete_inbox_rule",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "rule_id": "$env:MB_RULE_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_RULE_ID"
+      ]
+    },
+    {
+      "operation": "delete_inbox_rule",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "access_token": "REDACTED"
+      },
+      "params": {
+        "user_id": "$env:MB_USER",
+        "rule_id": "$env:MB_RULE_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_USER",
+        "$env:MB_SENDER",
+        "emailThreats"
+      ],
+      "note": "Invalid bearer token on purpose: Graph answers 401."
+    },
+    {
+      "operation": "delete_inbox_rule",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:MB_USER",
+        "rule_id": "$env:MB_RULE_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MB_RULE_ID"
+      ],
+      "note": "The rule was already deleted."
+    }
+  ]
+}

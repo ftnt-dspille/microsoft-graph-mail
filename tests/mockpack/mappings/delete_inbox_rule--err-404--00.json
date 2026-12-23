@@ -1,0 +1,69 @@
+{
+  "name": "delete_inbox_rule err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/mailFolders/inbox/messageRules/ID1086c04cd52061"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "35b310b8-7c7f-5a3f-a4f4-66541369991e",
+      "client-request-id": "35b310b8-7c7f-5a3f-a4f4-66541369991e"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ErrorMessageRuleNotFound",
+        "message": "The specified object was not found in the store.",
+        "innererror": {
+          "message": "The specified object was not found in the store.",
+          "type": "Microsoft.Exchange.Services.OData.ODataResponseException"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_inbox_rule",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:13:07.553440",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "user_id": "user-5c23d7ce@example.com",
+          "rule_id": "ID1086c04cd52061"
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "The rule was already deleted.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "ErrorMessageRuleNotFound: The specified object was not found in the store."
+        }
+      }
+    }
+  }
+}

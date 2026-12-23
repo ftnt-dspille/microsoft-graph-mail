@@ -1,0 +1,36 @@
+{
+  "name": "delete_email ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/mailFolders/AAMkt1o8jmRjxluy8-XZhNWJghAkVPSK3fm8dD3EkwWehi4Gbn8p12Mr8aYhQpcoAuKtJl5a1Gga5YW8W3DhILHpYsnUjotp2mHIFMjZ9XTs_dIPtQj_Rci07uEToo_Oe2pDMGZKBXyYQv9Bmi"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "5e6c59d6-3ce2-5ef5-9e5c-d282a2ccd516",
+      "client-request-id": "5e6c59d6-3ce2-5ef5-9e5c-d282a2ccd516"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_email",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "delete_email--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

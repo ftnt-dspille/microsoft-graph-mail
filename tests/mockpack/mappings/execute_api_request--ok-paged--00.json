@@ -1,0 +1,102 @@
+{
+  "name": "execute_api_request ok-paged step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/messages",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "2"
+      },
+      "$select": {
+        "equalTo": "id,subject"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "0b3a6b64-1510-52ed-85c5-f2d0286f411b",
+      "client-request-id": "0b3a6b64-1510-52ed-85c5-f2d0286f411b"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/messages(id,subject)",
+      "value": [
+        {
+          "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAAOtol+\"",
+          "id": "AAMkwIStmwNbZdacEKuz-f8qYqkCJw3WEvGlNMKB5f1Xq6cBlBNKl7iKw6NSjDpZ1eA4Goe53yHTWlA-iWYv6KDhmoyrbVG-SGKgll-oOX3OfcTZegU-JGyR08pEr0VsmAsFgiJYqeRBvQWgf3kCzX2=",
+          "subject": "mockpack received probe"
+        },
+        {
+          "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAAOtolw\"",
+          "id": "ID4d551d03acedd5",
+          "subject": "mockpack probe file"
+        }
+      ],
+      "@odata.nextLink": "https://graph.microsoft.com/v1.0/users/user-5c23d7ce@example.com/messages?%24select=id%2csubject&%24top=2&%24skip=2"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-paged",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "2",
+          "$select": "id,subject"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:13:07.553440",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "endpoint": "/v1.0/users/user-5c23d7ce@example.com/messages",
+          "method": "GET",
+          "query_params": {
+            "$top": "2",
+            "$select": "id,subject"
+          }
+        },
+        "variant": "paged",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/messages(id,subject)",
+          "value": [
+            {
+              "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAAOtol+\"",
+              "id": "AAMkwIStmwNbZdacEKuz-f8qYqkCJw3WEvGlNMKB5f1Xq6cBlBNKl7iKw6NSjDpZ1eA4Goe53yHTWlA-iWYv6KDhmoyrbVG-SGKgll-oOX3OfcTZegU-JGyR08pEr0VsmAsFgiJYqeRBvQWgf3kCzX2=",
+              "subject": "mockpack received probe"
+            },
+            {
+              "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAAOtolw\"",
+              "id": "ID4d551d03acedd5",
+              "subject": "mockpack probe file"
+            }
+          ],
+          "@odata.nextLink": "https://graph.microsoft.com/v1.0/users/user-5c23d7ce@example.com/messages?%24select=id%2csubject&%24top=2&%24skip=2"
+        },
+        "error": null
+      }
+    }
+  }
+}

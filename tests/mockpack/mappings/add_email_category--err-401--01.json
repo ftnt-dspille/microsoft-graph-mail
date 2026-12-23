@@ -1,0 +1,43 @@
+{
+  "name": "add_email_category err-401 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "f55570d5-3a6f-5810-888d-fd3580eacda3",
+      "x-ms-request-id": "10555431-b12f-5b0b-a62d-f8b0c11b7ebe"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "add_email_category",
+      "case": "err-401",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      }
+    }
+  },
+  "scenarioName": "add_email_category--err-401",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

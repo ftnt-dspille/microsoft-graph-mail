@@ -1,0 +1,38 @@
+{
+  "name": "get_message_eml ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/messages/IDaac4ca3fa7584d/$value"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain",
+      "request-id": "7804635c-adb0-5cd3-9a43-6b22833df77b",
+      "client-request-id": "7804635c-adb0-5cd3-9a43-6b22833df77b"
+    },
+    "body": "From: person-f6d54fca <user-555fe1b4@example.com>\r\nTo: person-9f566c03 <user-5c23d7ce@example.com>\r\nSubject: mockpack probe A\r\nThread-Topic: mockpack probe A\r\nThread-Index: AQHdjwrd2/jrUxnqpUSS+rG7+w0Mpg==\r\nX-MS-Exchange-MessageSentRepresentingType: 1\r\nDate: Fri, 18 Dec 2026 16:14:31 +0000\r\nMessage-ID:\r\n\t<user-bc10f542@example.com>\r\nContent-Language: en-US\r\nX-MS-Has-Attach:\r\nX-MS-TNEF-Correlator:\r\nX-MS-Exchange-Organization-RecordReviewCfmType: 0\r\nContent-Type: multipart/alternative;\r\n\tboundary=\"_000_DM6PR03MB47638FF4A509608E81529B1EC35C2DM6PR03MB4763namp_\"\r\nMIME-Version: 1.0\r\n\r\n--_000_DM6PR03MB47638FF4A509608E81529B1EC35C2DM6PR03MB4763namp_\r\nContent-Type: text/plain; charset=\"us-ascii\"\r\n\r\nmock probe\r\n\r\n--_000_DM6PR03MB47638FF4A509608E81529B1EC35C2DM6PR03MB4763namp_\r\nContent-Type: text/html; charset=\"us-ascii\"\r\n\r\n<html>\r\n<head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=us-ascii\">\r\n</head>\r\n<body>\r\n<p>mock probe</p>\r\n</body>\r\n</html>\r\n\r\n--_000_DM6PR03MB47638FF4A509608E81529B1EC35C2DM6PR03MB4763namp_--\r\n"
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_message_eml",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_message_eml--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

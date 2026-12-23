@@ -1,0 +1,55 @@
+{
+  "name": "get_unread_emails ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/mailFolders/AAMk7ctO-NDIdxWFJQynwRTt3yDVs668q-2PEDw9g8nLIu0zOwlO-SkPBI0bMlgGMa8PhWiCr2v0rOwRjnYx9DqFG8Jj6dyvW7HEPHByWs5fueqawnVTWHJLCsgfgXGzi4OM0X__ZMEdN8l9TRELXI8aG6Yn-Q"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "5ea43c80-70d8-5264-9971-58d24aba0275",
+      "client-request-id": "5ea43c80-70d8-5264-9971-58d24aba0275"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/mailFolders('AAMk5eIxJbvkH8pLIEpkBdyqC1QeQ17llm--5byehuBdSWstUFrpEXCh6ccKKJ3wswx22YLOa0mA9bt1PLVizShnh8dliaCFyhVEGBvTeNmE9QG7Qh6B-Thvnn5-o6YoNwGYG0W_')/messages('ID4d551d03acedd5')/attachments",
+      "value": [
+        {
+          "@odata.type": "#microsoft.graph.fileAttachment",
+          "@odata.mediaContentType": "text/plain",
+          "id": "IDed74dd46e6dda1",
+          "lastModifiedDateTime": "1970-01-01T16:14:35Z",
+          "name": "probe.txt",
+          "contentType": "text/plain",
+          "size": 185,
+          "isInline": false,
+          "contentId": null,
+          "contentLocation": null,
+          "contentBytes": "bW9jayBwcm9iZSBhdHRhY2htZW50"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_unread_emails",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_unread_emails--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

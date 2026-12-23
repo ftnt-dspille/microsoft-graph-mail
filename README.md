@@ -22,7 +22,8 @@ supported.
      Unauthorized.
    A 403 or Unauthorized response names the missing role, so add roles from that message.
 5. Configure the connector: Get Access Token `Without a User - Application Permission`, Server URL
-   `https://graph.microsoft.com`, Tenant ID, Client ID, Client Secret, Verify SSL on. Run Health Check.
+   `https://graph.microsoft.com`, Tenant ID, Client ID, Client Secret, Verify SSL on. Run Health Check. Authority Base URL (override): leave empty (set it, and Server URL, to a mock
+   server for demos and tests; the authority must be https).
    For the lab box, `tools/setup_box_config.py --env <env-file>` creates or refreshes this configuration.
 6. Seed mail. `tools/seed_mailboxes.py` sends a themed campaign (a wire-transfer request, two credential
    phishes, an invoice scam and three benign messages) to each recipient. Every body carries a run tag, so
@@ -99,3 +100,5 @@ re-pull, an in-place read-state update (restored afterwards) and the mapping pre
 - `make ingestion INSTANCE=<alias> LIVE_ENV=<envrun file>`: live checks C1 to C4 of the ingestion collection (see above).
 - `make purge-partial INSTANCE=<alias> LIVE_ENV=<envrun file>`: the purge partial close-out, which deletes one probe
   copy while the purge waits at its approval gate. The harness cannot express that step.
+
+The exact permission each operation needs, with the requests it makes: [docs/permissions.md](docs/permissions.md).

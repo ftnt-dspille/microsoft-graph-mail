@@ -1,0 +1,94 @@
+{
+  "name": "add_email_category ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/messages/IDaac4ca3fa7584d"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "60fa9df5-573c-5939-a070-709f059605bb",
+      "client-request-id": "60fa9df5-573c-5939-a070-709f059605bb"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/messages/$entity",
+      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAAOtomB\"",
+      "id": "IDaac4ca3fa7584d",
+      "createdDateTime": "1970-01-01T16:14:31Z",
+      "lastModifiedDateTime": "1970-01-01T16:16:07Z",
+      "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAAOtomB",
+      "categories": [
+        "Mockpack"
+      ],
+      "receivedDateTime": "1970-01-01T16:14:31Z",
+      "sentDateTime": "1970-01-01T16:14:31Z",
+      "hasAttachments": false,
+      "internetMessageId": "<user-bc10f542@example.com>",
+      "subject": "mockpack probe A",
+      "bodyPreview": "mock probe",
+      "importance": "normal",
+      "parentFolderId": "AAMkHXOI0ZbIEBp5p4xmWvBeJosbn14p0LveRks02o8Cml0tFpNLHIZKPt9NlUQxp3q63oYXuaSaoHFhGfC2GTLYUEegczDiyQIAgyx-SSAo3FFWbUo558F=",
+      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQANv461MZ6qVEkvqxu-sNDKY=",
+      "conversationIndex": "AQHdjwrd2/jrUxnqpUSS+rG7+w0Mpg==",
+      "isDeliveryReceiptRequested": false,
+      "isReadReceiptRequested": false,
+      "isRead": false,
+      "isDraft": true,
+      "webLink": "https://outlook.office365.com/owa/?ItemID=IDaac4ca3fa7584d&exvsurl=1&viewmodel=ReadMessageItem",
+      "inferenceClassification": "focused",
+      "body": {
+        "contentType": "html",
+        "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body><p>mock probe</p></body></html>"
+      },
+      "sender": {
+        "emailAddress": {
+          "name": "person-fd94b17b",
+          "address": "user-555fe1b4@example.com"
+        }
+      },
+      "from": {
+        "emailAddress": {
+          "name": "person-fd94b17b",
+          "address": "user-555fe1b4@example.com"
+        }
+      },
+      "toRecipients": [
+        {
+          "emailAddress": {
+            "name": "person-4f5d6e0a",
+            "address": "user-5c23d7ce@example.com"
+          }
+        }
+      ],
+      "ccRecipients": [],
+      "bccRecipients": [],
+      "replyTo": [],
+      "flag": {
+        "flagStatus": "notFlagged"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "add_email_category",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"categories\":[\"Mockpack\"]}"
+      }
+    }
+  },
+  "scenarioName": "add_email_category--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

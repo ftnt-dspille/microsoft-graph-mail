@@ -1,0 +1,55 @@
+{
+  "name": "delete_email err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/mailFolders/AAMk0nWKUincCtGByqLoVKzBkpZVnA_c0o3xHqQ3qBXKoXITqrgEvd9TbIbfW4J4XAeFyQpPPOWdX4cA0rfPGPi4tgQQs9hH2C3HBifpscTmyykBMfcjPFcysuGLRQaDnT45cN6qRC1mpqk4_9"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "e6552eff-a639-59e1-9edd-c64895bfcd87",
+      "client-request-id": "e6552eff-a639-59e1-9edd-c64895bfcd87"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ErrorItemNotFound",
+        "message": "The specified object was not found in the store., The process failed to get the correct properties.",
+        "innererror": {
+          "message": "\"Exchange service returned error ErrorItemNotFound: The specified object was not found in the store., The process failed to get the correct properties.\".",
+          "type": "Microsoft.Exchange.Services.ExchangeService.ExchangeServiceErrorResponseException",
+          "internalexception": {
+            "message": "The process failed to get the correct properties.",
+            "type": "Microsoft.Exchange.Data.StoreObjects.ObjectNotFoundException",
+            "internalexception": {
+              "message": "MapiExceptionNotFound: GetPropertiesSpecific operation has failed (hr=0x8004010f, ec=-2147221233)\n1.84300:01000000, 1.84300:03000000, 1.84300:07000000, 1.116652:57030000, 1.81836:DE010000, 0.117068:64020000, 1.79180:03000000, 1.79180:FA000000, 255.73100:12000000, 0.38698:77090000, 1.41134:86000000, 1.98628:00000000, 7.83740:000000000000000000000000, 1.41134:86000000, 1.98628:00000000, 7.36354:010000000000010C00000000, 1.46439:0A000000, 1.115228:00000000, 0.104668:0A000000, 0.34102:00000000, 0.50428:89BA49BF, 4.59416:0F010480, 7.38536:010000000000010C86000000, 7.47098:010000000EB8C1C91F000000, 8.45434:184C34A6B6CCEF4D9336304503450BC601000000, 0.104348:01000000, 5.46798:320000004D5347726170682F556E6B6E6F776E417070202830303030303030332D303030302D303030302D633030302D303030303030303030303030292E476F45000000, 7.51330:75B6F741225DDF0801000000, 5.10786:0000000031352E32312E303733312E3030303A444D36505230334D42343736333A66653236623934362D316666372D343763352D383262662D6566383631353239663931323A36363638303A2E4E45542031302E302E31350031302E, 0.39570:00000000, 1.55954:03000000, 0.40818:02000000, 1.33010:03000000, 2.54258:0F010480, 1.33010:03000000, 2.54258:0F010480, 255.79500:A4000000, 1.79180:07000000, 0.100684:A4000000, 4.103244:0F010480, 1.42738:C7000000, 1.42738:C7000000, 1.52466:02000000, 0.60402:81000000, 1.52466:02000000",
+              "type": "Microsoft.Mapi.MapiExceptionNotFound"
+            }
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_email",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "delete_email--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

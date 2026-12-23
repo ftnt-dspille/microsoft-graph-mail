@@ -1,0 +1,87 @@
+{
+  "name": "list_attachments ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/messages/ID4d551d03acedd5/attachments"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "e2420e03-beb3-5cf1-858c-1c24e2754757",
+      "client-request-id": "e2420e03-beb3-5cf1-858c-1c24e2754757"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/messages('ID4d551d03acedd5')/attachments",
+      "value": [
+        {
+          "@odata.type": "#microsoft.graph.fileAttachment",
+          "@odata.mediaContentType": "text/plain",
+          "id": "IDed74dd46e6dda1",
+          "lastModifiedDateTime": "1970-01-01T16:14:35Z",
+          "name": "probe.txt",
+          "contentType": "text/plain",
+          "size": 185,
+          "isInline": false,
+          "contentId": null,
+          "contentLocation": null,
+          "contentBytes": "bW9jayBwcm9iZSBhdHRhY2htZW50"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_attachments",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:13:07.553440",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "user_id": "user-5c23d7ce@example.com",
+          "message_id": "ID4d551d03acedd5"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          {
+            "@odata.type": "#microsoft.graph.fileAttachment",
+            "@odata.mediaContentType": "text/plain",
+            "id": "IDed74dd46e6dda1",
+            "lastModifiedDateTime": "1970-01-01T16:14:35Z",
+            "name": "probe.txt",
+            "contentType": "text/plain",
+            "size": 185,
+            "isInline": false,
+            "contentId": null,
+            "contentLocation": null
+          }
+        ],
+        "error": null
+      }
+    }
+  }
+}

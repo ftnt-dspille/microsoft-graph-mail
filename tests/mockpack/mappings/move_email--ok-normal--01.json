@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "mockpack": {
+   "auth": true,
+   "case": "ok-normal",
+   "exchange": {
+    "query": {},
+    "request_body": "{\"destinationId\":\"AAMkb4mboUhlbDn5JYQdAgxGMLpxuZuh5P12vK2adeD6Or0VitOEYDKSTOxeiRO3AarJKdFtUHEDC1kiM-zqkQAHLgk0ch5p8VkZxDnIbWcX4kE-3mDf7i5=\"}",
+    "request_headers": {
+     "accept": "*/*",
+     "content-type": "application/json"
+    }
+   },
+   "kind": "success",
+   "operation": "move_email",
+   "provenance": "recorded",
+   "step": 1
+  }
+ },
+ "name": "move_email ok-normal step 1",
+ "priority": 5,
+ "request": {
+  "method": "POST",
+  "urlPath": "/v1.0/users/user-5c23d7ce@example.com/messages/IDe74954215ad7a9/move"
+ },
+ "response": {
+  "headers": {
+   "client-request-id": "582b596e-c90d-5c3e-b173-78febbc5a34e",
+   "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+   "location": "https://graph.microsoft.com/v1.0/users('user-5c23d7ce@example.com')/messages('AAMkMXYvvlEOiDFQvmbHJhxd_dXMvztv2FwrM_I7oj8uDdgPeOh0809SaoeRqaQQCD17KBkShPzorqs3RrcQA7-ADMtSBoNYehfJRBoGx1Vko7kPiX9dJvhTP_uHi8a3F9g90JLxQPT_LylY-SGJNOU=')",
+   "request-id": "582b596e-c90d-5c3e-b173-78febbc5a34e"
+  },
+  "jsonBody": {
+   "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/messages/$entity",
+   "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAARnFeL\"",
+   "bccRecipients": [],
+   "body": {
+    "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body>The group Marketing Ops g1 TEST does not start with SOAR-. Rename it so the site follows the naming standard. </body></html>",
+    "contentType": "html"
+   },
+   "bodyPreview": "The group Marketing Ops g1 TEST does not start with SOAR-. Rename it so the site follows the naming standard.",
+   "categories": [],
+   "ccRecipients": [],
+   "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAARnFeL",
+   "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAKBPzMm5JXJJupcoaqyvF6U=",
+   "conversationIndex": "AQHdfhVEoE/Mybklckm6lyhqrK8XpQ==",
+   "createdDateTime": "1970-01-01T02:16:11Z",
+   "flag": {
+    "flagStatus": "notFlagged"
+   },
+   "from": {
+    "emailAddress": {
+     "address": "user-5c23d7ce@example.com",
+     "name": "person-4f5d6e0a"
+    }
+   },
+   "hasAttachments": false,
+   "id": "AAMkMXYvvlEOiDFQvmbHJhxd_dXMvztv2FwrM_I7oj8uDdgPeOh0809SaoeRqaQQCD17KBkShPzorqs3RrcQA7-ADMtSBoNYehfJRBoGx1Vko7kPiX9dJvhTP_uHi8a3F9g90JLxQPT_LylY-SGJNOU=",
+   "importance": "normal",
+   "inferenceClassification": "focused",
+   "internetMessageId": "<user-762f3545@example.com>",
+   "isDeliveryReceiptRequested": false,
+   "isDraft": false,
+   "isRead": false,
+   "isReadReceiptRequested": false,
+   "lastModifiedDateTime": "1970-01-01T14:53:41Z",
+   "parentFolderId": "AAMkb4mboUhlbDn5JYQdAgxGMLpxuZuh5P12vK2adeD6Or0VitOEYDKSTOxeiRO3AarJKdFtUHEDC1kiM-zqkQAHLgk0ch5p8VkZxDnIbWcX4kE-3mDf7i5=",
+   "receivedDateTime": "1970-01-01T02:16:11Z",
+   "replyTo": [],
+   "sender": {
+    "emailAddress": {
+     "address": "user-5c23d7ce@example.com",
+     "name": "person-4f5d6e0a"
+    }
+   },
+   "sentDateTime": "1970-01-01T02:16:09Z",
+   "subject": "New Microsoft 365 group needs a name change: Marketing Ops g1 TEST",
+   "toRecipients": [
+    {
+     "emailAddress": {
+      "address": "user-5c23d7ce@example.com",
+      "name": "person-4f5d6e0a"
+     }
+    }
+   ],
+   "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkIJGbLmDmPqZ29H5YGlJVXV8LPjKZQHCvo8MmAnVTApgCHqfc7rZyXZDpBwWRAWY3mgwByEZJBl7eCLzOhjifN4GfREn3KyYKAb-nU4Xa6TAyzG-faik7k4mjykUKgcTtUvfUc0Uxh9A9POHrhihrR3&exvsurl=1&viewmodel=ReadMessageItem"
+  },
+  "status": 201
+ }
+}

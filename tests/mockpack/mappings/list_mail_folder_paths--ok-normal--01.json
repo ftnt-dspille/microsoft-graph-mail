@@ -1,0 +1,60 @@
+{
+  "name": "list_mail_folder_paths ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/mailFolders/AAMkbM_KghJh3MY-OtPD6eMG9bgQSjgp8-ZSXSGnWdcrVxIbfP4xELHG4Akc9MV5pBNNpvgVbFcmPZOHS8UbO0Y03ghdwSK7O0GSmDhhcvagWuiGDgY1jVBezVPvoaGs3vguB",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "100"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "d272dae5-00ca-5b0e-b81d-cf5716161437",
+      "client-request-id": "d272dae5-00ca-5b0e-b81d-cf5716161437"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/mailFolders('AAMkX8AeqaPwyoqLhsGQFGwhT8vD3QlMerR5GQXHMS1VVCI_cSvoVqVtA6hmqBKI7Jn_b45gV0DWP5TiX85OPWt-mE5_a6XHLvvHcP9tJBn8KZCvz1ag5c-6J9')/childFolders",
+      "value": [
+        {
+          "id": "AAMkKl5OsiEtBbNxbeygjpwdsUgPVtUdfBwuqLwzYKOJmogIL-p_s--a4FM9LAWpTI6y2sIQMZ-OVQZNm_6xgqhRZciprlfqNSS03_K-uJz_vn-i2e52mj9=",
+          "displayName": "person-25d68f9b",
+          "parentFolderId": "AAMknCKGVfN1wsIzjh9VGD0betSbnbjJ7CkUUP8tZALNsoUWIm47ULfvm-N_7u-EDTq9hs0OOoN5eYxmOYCXBwbjgE-DOfNFXXGcd0PWJMkunwt8jc3XNtI=",
+          "childFolderCount": 0,
+          "unreadItemCount": 0,
+          "totalItemCount": 0,
+          "sizeInBytes": 0,
+          "wellKnownName": null,
+          "isHidden": false
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_mail_folder_paths",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "100"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_mail_folder_paths--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "get_unread_emails ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/mailFolders/AAMkm3u1R1Ux7GjM6TbnDugFEeG9BnKmiGsS7qEKq0NFSVY06pQnLYQjJNpYBsIVUtVH-_Sqs72V0cSwkSM5_Ku3t01kTKuTE9fbJccdtR4jn_va6ZahoYUGDJ9cue_Uf",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "isRead eq false"
+      },
+      "$top": {
+        "equalTo": "3"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "2f018ad7-ad97-586a-b38d-29d075421526",
+      "client-request-id": "2f018ad7-ad97-586a-b38d-29d075421526"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/mailFolders('AAMkJtXWJUk8M0-t2ULiakQsL7Kgs1-EqI-k0Il7IbhCZ0osIvchzuC9aoyLtnxYqj-Si-0Rtldoo1ybQ1VP_W7tJgd6AGMo8t0JNe2dQPzLcFjDQNY50XBWDF')/messages",
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_unread_emails",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "isRead eq false",
+          "$top": "3"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_unread_emails--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

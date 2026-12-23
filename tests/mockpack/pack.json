@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "name": "microsoft-graph-mail-v2",
+  "version": "0.1.0",
+  "title": "Microsoft Graph Mail v2 (recorded mocks)",
+  "vendor": "Microsoft",
+  "product": "Microsoft Graph Mail",
+  "connector": "microsoft-graph-mail-v2",
+  "operations": [
+    "get_unread_emails",
+    "search_emails",
+    "get_folders",
+    "get_child_folders",
+    "move_email",
+    "copy_email",
+    "delete_email",
+    "delete_messages_bulk",
+    "get_email_templates",
+    "send_email",
+    "forward_email",
+    "send_email_as_reply",
+    "create_email_threat_submission",
+    "get_email_categories",
+    "add_email_category",
+    "remove_email_category",
+    "execute_api_request",
+    "get_message",
+    "list_attachments",
+    "get_attachment",
+    "get_message_eml",
+    "list_inbox_rules",
+    "delete_inbox_rule",
+    "list_mailbox_users",
+    "list_mail_folder_paths",
+    "list_inbox_rule_choices"
+  ],
+  "data_class": "tenant",
+  "api_version": "v1.0",
+  "recorded_at": "2026-12-18",
+  "match": {
+    "query": "relaxed"
+  }
+}

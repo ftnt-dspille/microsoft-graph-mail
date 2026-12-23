@@ -1,0 +1,36 @@
+{
+  "name": "delete_messages_bulk ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/messages/ID1007d137bae0df"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "44137e09-7d37-5da2-9cc5-a40cc545354d",
+      "client-request-id": "44137e09-7d37-5da2-9cc5-a40cc545354d"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_messages_bulk",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "delete_messages_bulk--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

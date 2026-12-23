@@ -1,5 +1,9 @@
 # Release notes
 
+## 3.0.7
+
+- Optional base-URL override fields (leave empty for the real service; set to a mock server for demos and tests). With the fields empty nothing changes.
+
 ## 3.0.6
 
 Sample playbooks now cover every operation: 14 per-operation playbooks were added beside the existing use-case playbooks. Each one takes its operation's parameters as typed inputs, makes one connector call and returns a summary. Operations whose fields depend on a type are pinned to their first type in the sample. The sample collection is renamed to "Sample - Microsoft Graph Mail v2 - 3.0.6".

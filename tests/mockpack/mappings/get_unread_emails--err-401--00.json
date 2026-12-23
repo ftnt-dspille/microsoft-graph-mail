@@ -1,0 +1,79 @@
+{
+  "name": "get_unread_emails err-401 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/mailFolders/inbox"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "ca5bb766-8fe7-543a-a619-9313f70ae246",
+      "client-request-id": "ca5bb766-8fe7-543a-a619-9313f70ae246",
+      "www-authenticate": "Bearer realm=\"\", authorization_uri=\"https://login.microsoftonline.com/common/oauth2/authorize\", client_id=\"00000003-0000-0000-c000-000000000000\""
+    },
+    "jsonBody": {
+      "error": {
+        "code": "InvalidAuthenticationToken",
+        "message": "Protocol 'Bearer' failed to validate because The token could not be read.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "ca5bb766-8fe7-543a-a619-9313f70ae246",
+          "client-request-id": "ca5bb766-8fe7-543a-a619-9313f70ae246"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_unread_emails",
+      "case": "err-401",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": 1797614119.6125681,
+          "refresh_token": null,
+          "verify_ssl": true
+        },
+        "params": {
+          "user_id": "user-5c23d7ce@example.com",
+          "source": "Folder Path",
+          "folder_id": "Inbox",
+          "limit": 3,
+          "mark_as_read": false,
+          "parse_inline": false,
+          "save_email": false
+        },
+        "variant": "401",
+        "data_class": "tenant",
+        "note": "Invalid bearer token on purpose: Graph answers 401.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "'config_id'"
+        }
+      }
+    }
+  },
+  "scenarioName": "get_unread_emails--err-401",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

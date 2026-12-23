@@ -1,0 +1,66 @@
+{
+  "name": "send_email ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/sendMail"
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "request-id": "6e8d94bc-af93-5a34-9507-9e930715d62a",
+      "client-request-id": "6e8d94bc-af93-5a34-9507-9e930715d62a"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "send_email",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"message\":{\"toRecipients\":[{\"emailAddress\":{\"address\":\"user-5c23d7ce@example.com\"}}],\"ccRecipients\":[],\"bccRecipients\":[],\"subject\":\"mockpack sweep seed\",\"body\":{\"content\":\"<p>mockpack sweep seed message.</p>\",\"contentType\":\"html\"},\"importance\":\"normal\",\"bodyPreview\":\"<p>mockpack sweep seed message.</p>\",\"flag\":{\"flagStatus\":\"notFlagged\"},\"attachments\":[]}}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 09:48:17.327052",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "from": "user-5c23d7ce@example.com",
+          "body_type": "Rich Text",
+          "subject": "mockpack sweep seed",
+          "body": "<p>mockpack sweep seed message.</p>",
+          "to_recipients": "user-5c23d7ce@example.com",
+          "cc_recipients": "",
+          "bcc_recipients": "",
+          "iri_list": "",
+          "flag": "Not Flagged",
+          "importance": "Normal"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Self-addressed seed: sender and recipient are the test user.",
+        "result": {
+          "status": "success",
+          "message": "Email successfully sent"
+        },
+        "error": null
+      }
+    }
+  }
+}

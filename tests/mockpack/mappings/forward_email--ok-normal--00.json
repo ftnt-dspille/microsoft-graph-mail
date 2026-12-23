@@ -1,0 +1,60 @@
+{
+  "name": "forward_email ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/messages/ID7ee7a078d9f3e1/forward"
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "request-id": "25c75303-8329-565b-8c74-369335325b53",
+      "client-request-id": "25c75303-8329-565b-8c74-369335325b53"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "forward_email",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"toRecipients\":[{\"emailAddress\":{\"address\":\"user-555fe1b4@example.com\"}}],\"comment\":\"Forwarded for the mock recording.\"}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:13:07.553440",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "from_recipients": "user-5c23d7ce@example.com",
+          "to_recipients": "user-555fe1b4@example.com",
+          "message_id": "ID7ee7a078d9f3e1",
+          "body": "Forwarded for the mock recording."
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "status": "success",
+          "message": "Email successfully forward"
+        },
+        "error": null
+      }
+    }
+  }
+}

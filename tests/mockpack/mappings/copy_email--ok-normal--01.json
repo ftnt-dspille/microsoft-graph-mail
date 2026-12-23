@@ -1,0 +1,93 @@
+{
+  "name": "copy_email ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/messages/ID7ee7a078d9f3e1/copy"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "location": "https://graph.microsoft.com/v1.0/users('user-5c23d7ce@example.com')/messages('AAMkh3PoLOcS5-gK-8gZ80zuwl1_r1iN2hPUPWbzbNvum7c9cXCUO1YrUSPxO2dbFEIfIKM6_4JFvyU5B1IVUtNSPQ_9DgQOeMWbwfveylzPx2vmwlL0BjkPKoj1OVwSH2WJ8dP9ovA4fh3kIlsRRmK=')",
+      "request-id": "2ccada12-97f0-5b14-8a11-35fcc4e08340",
+      "client-request-id": "2ccada12-97f0-5b14-8a11-35fcc4e08340"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/messages/$entity",
+      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAAOtomF\"",
+      "id": "AAMkh3PoLOcS5-gK-8gZ80zuwl1_r1iN2hPUPWbzbNvum7c9cXCUO1YrUSPxO2dbFEIfIKM6_4JFvyU5B1IVUtNSPQ_9DgQOeMWbwfveylzPx2vmwlL0BjkPKoj1OVwSH2WJ8dP9ovA4fh3kIlsRRmK=",
+      "createdDateTime": "1970-01-01T16:14:32Z",
+      "lastModifiedDateTime": "1970-01-01T16:16:13Z",
+      "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAAOtomF",
+      "categories": [],
+      "receivedDateTime": "1970-01-01T16:14:32Z",
+      "sentDateTime": "1970-01-01T16:14:32Z",
+      "hasAttachments": false,
+      "internetMessageId": "<user-03723e3f@example.com>",
+      "subject": "mockpack probe B",
+      "bodyPreview": "mock probe",
+      "importance": "normal",
+      "parentFolderId": "AAMknCKGVfN1wsIzjh9VGD0betSbnbjJ7CkUUP8tZALNsoUWIm47ULfvm-N_7u-EDTq9hs0OOoN5eYxmOYCXBwbjgE-DOfNFXXGcd0PWJMkunwt8jc3XNtI=",
+      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAE2Szm1cHX9GmFWpghU8iyk=",
+      "conversationIndex": "AQHdjwrdTZLObVwdf0aYVamCFTyLKQ==",
+      "isDeliveryReceiptRequested": false,
+      "isReadReceiptRequested": false,
+      "isRead": false,
+      "isDraft": true,
+      "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkGUKMLf9Xq1xWTDAgureaKE-Ph3d3rDoto2aYFDrpWn0XWGqOBSMpsJBk0UQVAgyJvX-_j55ugCt0ROPW8HdvRwVCm0zLWyWNDtTGF3G0qsvQTjrPw0EcJuh72kLfDFw8Q1-nGpsAEVl2p9PnyJtXJQ&exvsurl=1&viewmodel=ReadMessageItem",
+      "inferenceClassification": "focused",
+      "body": {
+        "contentType": "html",
+        "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body><p>mock probe</p></body></html>"
+      },
+      "sender": {
+        "emailAddress": {
+          "name": "person-fd94b17b",
+          "address": "user-555fe1b4@example.com"
+        }
+      },
+      "from": {
+        "emailAddress": {
+          "name": "person-fd94b17b",
+          "address": "user-555fe1b4@example.com"
+        }
+      },
+      "toRecipients": [
+        {
+          "emailAddress": {
+            "name": "person-4f5d6e0a",
+            "address": "user-5c23d7ce@example.com"
+          }
+        }
+      ],
+      "ccRecipients": [],
+      "bccRecipients": [],
+      "replyTo": [],
+      "flag": {
+        "flagStatus": "notFlagged"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "copy_email",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"destinationId\":\"AAMknCKGVfN1wsIzjh9VGD0betSbnbjJ7CkUUP8tZALNsoUWIm47ULfvm-N_7u-EDTq9hs0OOoN5eYxmOYCXBwbjgE-DOfNFXXGcd0PWJMkunwt8jc3XNtI=\"}"
+      }
+    }
+  },
+  "scenarioName": "copy_email--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

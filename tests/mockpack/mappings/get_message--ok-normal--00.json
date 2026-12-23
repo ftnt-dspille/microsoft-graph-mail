@@ -1,0 +1,161 @@
+{
+  "name": "get_message ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/messages/IDaac4ca3fa7584d",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,subject,bodyPreview,body,from,sender,toRecipients,ccRecipients,bccRecipients,replyTo,receivedDateTime,sentDateTime,createdDateTime,parentFolderId,conversationId,internetMessageId,internetMessageHeaders,webLink,importance,isRead,isDraft,hasAttachments,categories,flag"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "16619f91-5aca-5c0b-a80d-2d20ba02d1ee",
+      "client-request-id": "16619f91-5aca-5c0b-a80d-2d20ba02d1ee"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/messages(id,subject,bodyPreview,body,from,sender,toRecipients,ccRecipients,bccRecipients,replyTo,receivedDateTime,sentDateTime,createdDateTime,parentFolderId,conversationId,internetMessageId,internetMessageHeaders,webLink,importance,isRead,isDraft,hasAttachments,categories,flag)/$entity",
+      "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAAOtolN\"",
+      "id": "IDaac4ca3fa7584d",
+      "createdDateTime": "1970-01-01T16:14:31Z",
+      "categories": [],
+      "receivedDateTime": "1970-01-01T16:14:31Z",
+      "sentDateTime": "1970-01-01T16:14:31Z",
+      "hasAttachments": false,
+      "internetMessageId": "<user-bc10f542@example.com>",
+      "subject": "mockpack probe A",
+      "bodyPreview": "mock probe",
+      "importance": "normal",
+      "parentFolderId": "AAMkHXOI0ZbIEBp5p4xmWvBeJosbn14p0LveRks02o8Cml0tFpNLHIZKPt9NlUQxp3q63oYXuaSaoHFhGfC2GTLYUEegczDiyQIAgyx-SSAo3FFWbUo558F=",
+      "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQANv461MZ6qVEkvqxu-sNDKY=",
+      "isRead": false,
+      "isDraft": true,
+      "webLink": "https://outlook.office365.com/owa/?ItemID=IDaac4ca3fa7584d&exvsurl=1&viewmodel=ReadMessageItem",
+      "body": {
+        "contentType": "html",
+        "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body><p>mock probe</p></body></html>"
+      },
+      "sender": {
+        "emailAddress": {
+          "name": "person-fd94b17b",
+          "address": "user-555fe1b4@example.com"
+        }
+      },
+      "from": {
+        "emailAddress": {
+          "name": "person-fd94b17b",
+          "address": "user-555fe1b4@example.com"
+        }
+      },
+      "toRecipients": [
+        {
+          "emailAddress": {
+            "name": "person-4f5d6e0a",
+            "address": "user-5c23d7ce@example.com"
+          }
+        }
+      ],
+      "ccRecipients": [],
+      "bccRecipients": [],
+      "replyTo": [],
+      "flag": {
+        "flagStatus": "notFlagged"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_message",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,subject,bodyPreview,body,from,sender,toRecipients,ccRecipients,bccRecipients,replyTo,receivedDateTime,sentDateTime,createdDateTime,parentFolderId,conversationId,internetMessageId,internetMessageHeaders,webLink,importance,isRead,isDraft,hasAttachments,categories,flag"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:13:07.553440",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "user_id": "user-5c23d7ce@example.com",
+          "message_id": "IDaac4ca3fa7584d"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/messages(id,subject,bodyPreview,body,from,sender,toRecipients,ccRecipients,bccRecipients,replyTo,receivedDateTime,sentDateTime,createdDateTime,parentFolderId,conversationId,internetMessageId,internetMessageHeaders,webLink,importance,isRead,isDraft,hasAttachments,categories,flag)/$entity",
+          "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAAOtolN\"",
+          "id": "IDaac4ca3fa7584d",
+          "createdDateTime": "1970-01-01T16:14:31Z",
+          "categories": [],
+          "receivedDateTime": "1970-01-01T16:14:31Z",
+          "sentDateTime": "1970-01-01T16:14:31Z",
+          "hasAttachments": false,
+          "internetMessageId": "<user-bc10f542@example.com>",
+          "subject": "mockpack probe A",
+          "bodyPreview": "mock probe",
+          "importance": "normal",
+          "parentFolderId": "AAMkHXOI0ZbIEBp5p4xmWvBeJosbn14p0LveRks02o8Cml0tFpNLHIZKPt9NlUQxp3q63oYXuaSaoHFhGfC2GTLYUEegczDiyQIAgyx-SSAo3FFWbUo558F=",
+          "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQANv461MZ6qVEkvqxu-sNDKY=",
+          "isRead": false,
+          "isDraft": true,
+          "webLink": "https://outlook.office365.com/owa/?ItemID=IDaac4ca3fa7584d&exvsurl=1&viewmodel=ReadMessageItem",
+          "body": {
+            "contentType": "html",
+            "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body><p>mock probe</p></body></html>"
+          },
+          "sender": {
+            "emailAddress": {
+              "name": "person-fd94b17b",
+              "address": "user-555fe1b4@example.com"
+            }
+          },
+          "from": {
+            "emailAddress": {
+              "name": "person-fd94b17b",
+              "address": "user-555fe1b4@example.com"
+            }
+          },
+          "toRecipients": [
+            {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            }
+          ],
+          "ccRecipients": [],
+          "bccRecipients": [],
+          "replyTo": [],
+          "flag": {
+            "flagStatus": "notFlagged"
+          },
+          "attachments": []
+        },
+        "error": null
+      }
+    }
+  }
+}

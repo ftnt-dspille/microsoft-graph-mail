@@ -1,0 +1,70 @@
+{
+  "name": "execute_api_request err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/00000000-0000-0000-0000-000000000000"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "c73b7c43-33a9-5e6a-8ae8-70442a52e138",
+      "client-request-id": "c73b7c43-33a9-5e6a-8ae8-70442a52e138"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Request_ResourceNotFound",
+        "message": "Resource '00000000-0000-0000-0000-000000000000' does not exist or one of its queried reference-property objects are not present.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "c73b7c43-33a9-5e6a-8ae8-70442a52e138",
+          "client-request-id": "c73b7c43-33a9-5e6a-8ae8-70442a52e138"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:13:07.553440",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "endpoint": "/v1.0/users/00000000-0000-0000-0000-000000000000",
+          "method": "GET"
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "A user id that does not exist.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Request_ResourceNotFound: Resource '00000000-0000-0000-0000-000000000000' does not exist or one of its queried reference-property objects are not present."
+        }
+      }
+    }
+  }
+}

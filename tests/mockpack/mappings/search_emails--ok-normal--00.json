@@ -1,0 +1,517 @@
+{
+  "name": "search_emails ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/mailFolders/inbox/messages",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "from/emailAddress/address eq 'user-5c23d7ce@example.com'"
+      },
+      "$top": {
+        "equalTo": "50"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "26950985-7d13-579f-941b-41f793c1e727",
+      "client-request-id": "26950985-7d13-579f-941b-41f793c1e727"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/mailFolders('inbox')/messages",
+      "value": [
+        {
+          "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABers5\"",
+          "id": "IDe74954215ad7a9",
+          "createdDateTime": "1970-01-01T02:16:11Z",
+          "lastModifiedDateTime": "1970-01-01T02:16:13Z",
+          "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABers5",
+          "categories": [],
+          "receivedDateTime": "1970-01-01T02:16:11Z",
+          "sentDateTime": "1970-01-01T02:16:09Z",
+          "hasAttachments": false,
+          "internetMessageId": "<user-762f3545@example.com>",
+          "subject": "New Microsoft 365 group needs a name change: Marketing Ops g1 TEST",
+          "bodyPreview": "The group Marketing Ops g1 TEST does not start with SOAR-. Rename it so the site follows the naming standard.",
+          "importance": "normal",
+          "parentFolderId": "AAMkWu6GzbBFBWYS2SHI6U1khBLzWmU8l6zPQRo-IcmFAowvYyfsfZXiXRO3rERNadxDKf-DQHRXcKR73wRk-poIZsXkNdY0lWquHHcuNUEzpJ2X9nBI5dY=",
+          "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAKBPzMm5JXJJupcoaqyvF6U=",
+          "conversationIndex": "AQHdfhVEoE/Mybklckm6lyhqrK8XpQ==",
+          "isDeliveryReceiptRequested": false,
+          "isReadReceiptRequested": false,
+          "isRead": false,
+          "isDraft": false,
+          "webLink": "https://outlook.office365.com/owa/?ItemID=IDe74954215ad7a9&exvsurl=1&viewmodel=ReadMessageItem",
+          "inferenceClassification": "focused",
+          "body": {
+            "contentType": "html",
+            "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body>The group Marketing Ops g1 TEST does not start with SOAR-. Rename it so the site follows the naming standard. </body></html>"
+          },
+          "sender": {
+            "emailAddress": {
+              "name": "person-4f5d6e0a",
+              "address": "user-5c23d7ce@example.com"
+            }
+          },
+          "from": {
+            "emailAddress": {
+              "name": "person-4f5d6e0a",
+              "address": "user-5c23d7ce@example.com"
+            }
+          },
+          "toRecipients": [
+            {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            }
+          ],
+          "ccRecipients": [],
+          "bccRecipients": [],
+          "replyTo": [],
+          "flag": {
+            "flagStatus": "notFlagged"
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "search_emails",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "from/emailAddress/address eq 'user-5c23d7ce@example.com'",
+          "$top": "50"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 09:48:17.327052",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "user_id": "user-5c23d7ce@example.com",
+          "source": "Folder Path",
+          "odata_query": "$filter=from/emailAddress/address eq 'user-5c23d7ce@example.com'",
+          "limit": 50,
+          "mark_read": false,
+          "parse_inline": false,
+          "download_attachments": false
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Sweep shape: inbox messages filtered on the sender the rehearsal passes.",
+        "result": [
+          {
+            "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABers5\"",
+            "id": "IDe74954215ad7a9",
+            "createdDateTime": "1970-01-01T02:16:11Z",
+            "lastModifiedDateTime": "1970-01-01T02:16:13Z",
+            "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABers5",
+            "categories": [],
+            "receivedDateTime": "1970-01-01T02:16:11Z",
+            "sentDateTime": "1970-01-01T02:16:09Z",
+            "hasAttachments": false,
+            "internetMessageId": "<user-762f3545@example.com>",
+            "subject": "New Microsoft 365 group needs a name change: Marketing Ops g1 TEST",
+            "bodyPreview": "The group Marketing Ops g1 TEST does not start with SOAR-. Rename it so the site follows the naming standard.",
+            "importance": "normal",
+            "parentFolderId": "AAMkWu6GzbBFBWYS2SHI6U1khBLzWmU8l6zPQRo-IcmFAowvYyfsfZXiXRO3rERNadxDKf-DQHRXcKR73wRk-poIZsXkNdY0lWquHHcuNUEzpJ2X9nBI5dY=",
+            "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAKBPzMm5JXJJupcoaqyvF6U=",
+            "conversationIndex": "AQHdfhVEoE/Mybklckm6lyhqrK8XpQ==",
+            "isDeliveryReceiptRequested": false,
+            "isReadReceiptRequested": false,
+            "isRead": false,
+            "isDraft": false,
+            "webLink": "https://outlook.office365.com/owa/?ItemID=IDe74954215ad7a9&exvsurl=1&viewmodel=ReadMessageItem",
+            "inferenceClassification": "focused",
+            "body": {
+              "contentType": "html",
+              "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body>The group Marketing Ops g1 TEST does not start with SOAR-. Rename it so the site follows the naming standard. </body></html>"
+            },
+            "sender": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "from": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "toRecipients": [
+              {
+                "emailAddress": {
+                  "name": "person-4f5d6e0a",
+                  "address": "user-5c23d7ce@example.com"
+                }
+              }
+            ],
+            "ccRecipients": [],
+            "bccRecipients": [],
+            "replyTo": [],
+            "flag": {
+              "flagStatus": "notFlagged"
+            },
+            "attachments": []
+          },
+          {
+            "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABesUA\"",
+            "id": "AAMkG1vXLU4xb4mRLm59dRNdGvGOthbZs4yZHUDqtrO0uVoNn1LZnseqnDrOSDOsLOEBuvOBd2SxvEQn8OMet1w9gc106_GyJVssyPsU4fTWtftzKmqva7ISWcx_RZS7d_k08opvqHrT7u_Pb4KZUzv=",
+            "createdDateTime": "1970-01-01T02:29:32Z",
+            "lastModifiedDateTime": "1970-01-01T02:29:35Z",
+            "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABesUA",
+            "categories": [],
+            "receivedDateTime": "1970-01-01T02:29:32Z",
+            "sentDateTime": "1970-01-01T02:29:30Z",
+            "hasAttachments": false,
+            "internetMessageId": "<user-18eff77d@example.com>",
+            "subject": "New Microsoft 365 group needs a name change: Marketing Ops fin2 TEST",
+            "bodyPreview": "The group Marketing Ops fin2 TEST does not start with SOAR-. Rename it so the site follows the naming standard.",
+            "importance": "normal",
+            "parentFolderId": "AAMkWu6GzbBFBWYS2SHI6U1khBLzWmU8l6zPQRo-IcmFAowvYyfsfZXiXRO3rERNadxDKf-DQHRXcKR73wRk-poIZsXkNdY0lWquHHcuNUEzpJ2X9nBI5dY=",
+            "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAAYd_n4DPb1KkIrjZDNr9A8=",
+            "conversationIndex": "AQHdfhchBh36fgM9vUqQiuNkM2v0Dw==",
+            "isDeliveryReceiptRequested": false,
+            "isReadReceiptRequested": false,
+            "isRead": false,
+            "isDraft": false,
+            "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkrRBY5eAK4MvkNrw4yhErRVZBeDUSKsLz1aXGpoYrvscT_r7CV-qZKFczsh75qDFILRhIgO_smR9fvCFmg0E7N0CeRFjY9_R27DH6LNG0Qrea7xI3h0IPAKv-wYxcN9YSQ9MexO53a8d3UIaQsqNosV&exvsurl=1&viewmodel=ReadMessageItem",
+            "inferenceClassification": "focused",
+            "body": {
+              "contentType": "html",
+              "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body>The group Marketing Ops fin2 TEST does not start with SOAR-. Rename it so the site follows the naming standard. </body></html>"
+            },
+            "sender": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "from": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "toRecipients": [
+              {
+                "emailAddress": {
+                  "name": "person-4f5d6e0a",
+                  "address": "user-5c23d7ce@example.com"
+                }
+              }
+            ],
+            "ccRecipients": [],
+            "bccRecipients": [],
+            "replyTo": [],
+            "flag": {
+              "flagStatus": "notFlagged"
+            },
+            "attachments": []
+          },
+          {
+            "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABezBJ\"",
+            "id": "AAMkhUzrVrjwASh2SDSMY9ptxwOaZb7R-69GhYRygkVaShczpS-NcdWSSsdTxNKTZVa4Uq3_6cU1ktpY0IopLcTEfcDrc1k8KTkNEvrKURQ4LvQtFWNkzMejZvESDf3dNJ7H4U6G1e8uPp1TWzO0_RN=",
+            "createdDateTime": "1970-01-01T17:48:16Z",
+            "lastModifiedDateTime": "1970-01-01T17:48:18Z",
+            "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAABezBJ",
+            "categories": [],
+            "receivedDateTime": "1970-01-01T17:48:16Z",
+            "sentDateTime": "1970-01-01T17:48:15Z",
+            "hasAttachments": false,
+            "internetMessageId": "<user-81f10536@example.com>",
+            "subject": "New Microsoft 365 group needs a name change: Marketing Ops w1 TEST",
+            "bodyPreview": "The group Marketing Ops w1 TEST does not start with SOAR-. Rename it so the site follows the naming standard.",
+            "importance": "normal",
+            "parentFolderId": "AAMkWu6GzbBFBWYS2SHI6U1khBLzWmU8l6zPQRo-IcmFAowvYyfsfZXiXRO3rERNadxDKf-DQHRXcKR73wRk-poIZsXkNdY0lWquHHcuNUEzpJ2X9nBI5dY=",
+            "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAAhyLT1OsupJp7rO6Pldq-Q=",
+            "conversationIndex": "AQHdfpd6CHItPU6y6kmnus7o+V2r9A==",
+            "isDeliveryReceiptRequested": false,
+            "isReadReceiptRequested": false,
+            "isRead": false,
+            "isDraft": false,
+            "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkpbuDODtF_gilfznsI6siUwkNGBl37v9mehAB8RVy2nMuz7ykEhXg5M5psVrO7TDLr62rLTkhNMdEFtx-CpcsfwkBDctnI7dxm9a2eTj-vhSpLwpzsBAZqoKWAf3eZdy-42JILhBnkCEvdSgQXQ7Mxy&exvsurl=1&viewmodel=ReadMessageItem",
+            "inferenceClassification": "focused",
+            "body": {
+              "contentType": "html",
+              "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body>The group Marketing Ops w1 TEST does not start with SOAR-. Rename it so the site follows the naming standard. </body></html>"
+            },
+            "sender": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "from": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "toRecipients": [
+              {
+                "emailAddress": {
+                  "name": "person-4f5d6e0a",
+                  "address": "user-5c23d7ce@example.com"
+                }
+              }
+            ],
+            "ccRecipients": [],
+            "bccRecipients": [],
+            "replyTo": [],
+            "flag": {
+              "flagStatus": "notFlagged"
+            },
+            "attachments": []
+          },
+          {
+            "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAACa6Jx\"",
+            "id": "AAMkQ4I6V1TE_WSre5TGGpj9MAjaaK1caume_4orTg4q4Iga1i-N8eRWdc2LBMmTFANWaZaYqwa_iizCZMKw0OcPbQ0Gkn-OvUmwejz9Q5Lmu6jovJhFND9uANctBoy1rjqoQehU6qgMmXfGX3872Vi=",
+            "createdDateTime": "1970-01-01T13:50:22Z",
+            "lastModifiedDateTime": "1970-01-01T13:50:23Z",
+            "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAACa6Jx",
+            "categories": [],
+            "receivedDateTime": "1970-01-01T13:50:22Z",
+            "sentDateTime": "1970-01-01T13:50:20Z",
+            "hasAttachments": false,
+            "internetMessageId": "<user-1470c513@example.com>",
+            "subject": "New Microsoft 365 group needs a name change: SOC Lab Scratch Gov3",
+            "bodyPreview": "The group SOC Lab Scratch Gov3 does not start with Finance. Rename it so the site follows the naming standard.",
+            "importance": "normal",
+            "parentFolderId": "AAMkWu6GzbBFBWYS2SHI6U1khBLzWmU8l6zPQRo-IcmFAowvYyfsfZXiXRO3rERNadxDKf-DQHRXcKR73wRk-poIZsXkNdY0lWquHHcuNUEzpJ2X9nBI5dY=",
+            "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAP4A39tue5lIsiVnGY7Kz1o=",
+            "conversationIndex": "AQHdfz9o/gDf2257mUiyJWcZjsrPWg==",
+            "isDeliveryReceiptRequested": false,
+            "isReadReceiptRequested": false,
+            "isRead": false,
+            "isDraft": false,
+            "webLink": "https://outlook.office365.com/owa/?ItemID=AAMk5ANptvG_oACfMyPFclYiLmfY0xD4TXOuo9VGHiwdPBUjQZQf1Y0EjgjRVxtygZTLhNDtVpk9NJir3ZEYGjmpYE3UvIAh50wutZZS0hwAu5YXc8Ij1iocj36H27x9yqjtIdqIpSofgPQuL5UzRxEBvy&exvsurl=1&viewmodel=ReadMessageItem",
+            "inferenceClassification": "focused",
+            "body": {
+              "contentType": "html",
+              "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body>The group SOC Lab Scratch Gov3 does not start with Finance. Rename it so the site follows the naming standard. </body></html>"
+            },
+            "sender": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "from": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "toRecipients": [
+              {
+                "emailAddress": {
+                  "name": "person-4f5d6e0a",
+                  "address": "user-5c23d7ce@example.com"
+                }
+              }
+            ],
+            "ccRecipients": [],
+            "bccRecipients": [],
+            "replyTo": [],
+            "flag": {
+              "flagStatus": "notFlagged"
+            },
+            "attachments": []
+          },
+          {
+            "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAACa6KV\"",
+            "id": "AAMk-_85uvaODAua-le08ZyJQQIL3BWQVkonla2CW14rih4A8xGtIjWWAzyZ1i2D2hkOsMpZEAITXR0tzqPmbzGy4AGyx8IZvxIv8qUiZLcZvrkegZzeC1cPNyqhrx-2W_sJAeXyg0KKm7YfXrQ8p5b=",
+            "createdDateTime": "1970-01-01T13:50:38Z",
+            "lastModifiedDateTime": "1970-01-01T13:50:40Z",
+            "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAACa6KV",
+            "categories": [],
+            "receivedDateTime": "1970-01-01T13:50:38Z",
+            "sentDateTime": "1970-01-01T13:50:37Z",
+            "hasAttachments": false,
+            "internetMessageId": "<user-e55fd5fb@example.com>",
+            "subject": "New Microsoft 365 group needs a name change: SOC Lab Scratch Gov2",
+            "bodyPreview": "The group SOC Lab Scratch Gov2 does not start with Finance. Rename it so the site follows the naming standard.",
+            "importance": "normal",
+            "parentFolderId": "AAMkWu6GzbBFBWYS2SHI6U1khBLzWmU8l6zPQRo-IcmFAowvYyfsfZXiXRO3rERNadxDKf-DQHRXcKR73wRk-poIZsXkNdY0lWquHHcuNUEzpJ2X9nBI5dY=",
+            "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAJrJUPKlsTFHjex7vLVIy6o=",
+            "conversationIndex": "AQHdfz9ymslQ8qWxMUeN7Hu8tUjLqg==",
+            "isDeliveryReceiptRequested": false,
+            "isReadReceiptRequested": false,
+            "isRead": false,
+            "isDraft": false,
+            "webLink": "https://outlook.office365.com/owa/?ItemID=AAMktq-XQGpd4yWOkD6XI7M0SqngOr2ZVosUhJfazvkNf5Y35Cgmn9j0XRDH9QHFEzGGbeq3uAzjGFPKVeK3vBvCv4IVESC43TuK1dOK8jmxLaL7UIs55MhycDtIC0m824nnAlqKtXloqzwjIpIFhXhO6j&exvsurl=1&viewmodel=ReadMessageItem",
+            "inferenceClassification": "focused",
+            "body": {
+              "contentType": "html",
+              "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body>The group SOC Lab Scratch Gov2 does not start with Finance. Rename it so the site follows the naming standard. </body></html>"
+            },
+            "sender": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "from": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "toRecipients": [
+              {
+                "emailAddress": {
+                  "name": "person-4f5d6e0a",
+                  "address": "user-5c23d7ce@example.com"
+                }
+              }
+            ],
+            "ccRecipients": [],
+            "bccRecipients": [],
+            "replyTo": [],
+            "flag": {
+              "flagStatus": "notFlagged"
+            },
+            "attachments": []
+          },
+          {
+            "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAACpiZO\"",
+            "id": "AAMkL1g0Lz3Ug-oBOY0ezMdS2WBMTtYoC26mEVawjYB-J0Yp_f3MRfgdE4h0QWnlTp_5GNPx8yldfj4XsIJ3msWfZo5FiFo4KSTZWlaQsJlveqEgwycEtOqI093mWRbji9j3g3n0tDdW0UYFtM6kPKX=",
+            "createdDateTime": "1970-01-01T19:23:02Z",
+            "lastModifiedDateTime": "1970-01-01T19:23:05Z",
+            "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAACpiZO",
+            "categories": [],
+            "receivedDateTime": "1970-01-01T19:23:02Z",
+            "sentDateTime": "1970-01-01T19:23:01Z",
+            "hasAttachments": false,
+            "internetMessageId": "<user-ee8090e4@example.com>",
+            "subject": "soarshelf lab gtube 192300",
+            "bodyPreview": "Lab test message, GTUBE body. XJS*C4JDBQADN1.NSBN3*2IDNEN*GTUBE-STANDARD-ANTI-UBE-TEST-EMAIL*C.34X",
+            "importance": "normal",
+            "parentFolderId": "AAMkWu6GzbBFBWYS2SHI6U1khBLzWmU8l6zPQRo-IcmFAowvYyfsfZXiXRO3rERNadxDKf-DQHRXcKR73wRk-poIZsXkNdY0lWquHHcuNUEzpJ2X9nBI5dY=",
+            "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQADDV8JsK2oJAsApfzEvgkOc=",
+            "conversationIndex": "AQHdf23iMNXwmwragkCwCl/MS+CQ5w==",
+            "isDeliveryReceiptRequested": false,
+            "isReadReceiptRequested": false,
+            "isRead": false,
+            "isDraft": false,
+            "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkNTc0cK60cp-OT2SP4GRsa4EhpDbC3pdtqvMeDbQnoBYZZ0FWC1CK03v2yv4V97mletuvmSY8Xg-qHMA7vrMQ6gB4ZNNp4TA3M1f---CI22DhqLe_aMPsAP-HvnoNZPjIkDauQ51QD79M1VoNrSABmT&exvsurl=1&viewmodel=ReadMessageItem",
+            "inferenceClassification": "focused",
+            "body": {
+              "contentType": "text",
+              "content": "Lab test message, GTUBE body. XJS*C4JDBQADN1.NSBN3*2IDNEN*GTUBE-STANDARD-ANTI-UBE-TEST-EMAIL*C.34X"
+            },
+            "sender": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "from": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "toRecipients": [
+              {
+                "emailAddress": {
+                  "name": "person-4f5d6e0a",
+                  "address": "user-5c23d7ce@example.com"
+                }
+              }
+            ],
+            "ccRecipients": [],
+            "bccRecipients": [],
+            "replyTo": [],
+            "flag": {
+              "flagStatus": "notFlagged"
+            },
+            "attachments": []
+          },
+          {
+            "@odata.etag": "W/\"CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAAOtm4A\"",
+            "id": "AAMklw-OW9taWhBfYNEOvf2iJd-hiiaJrTrJ5S4kH6YcfbwUJW25X-gXQILwkTR63-E4Lhgo2xDPDjr7BJVzO-x_mIN3h7Lye9jQ1h6XfULI9EdSVyRQN7BwNjkw1uvUoWHeEKDweu_GU9xbn5DlXIe=",
+            "createdDateTime": "1970-01-01T13:13:18Z",
+            "lastModifiedDateTime": "1970-01-01T13:13:19Z",
+            "changeKey": "CQAAABYAAAAsFsVLc9KCTLu1eafuoabOAAAOtm4A",
+            "categories": [],
+            "receivedDateTime": "1970-01-01T13:13:18Z",
+            "sentDateTime": "1970-01-01T13:13:15Z",
+            "hasAttachments": false,
+            "internetMessageId": "<user-d67b12dd@example.com>",
+            "subject": "PurviewProof seed",
+            "bodyPreview": "PurviewProofZq7 seeded test message",
+            "importance": "normal",
+            "parentFolderId": "AAMkWu6GzbBFBWYS2SHI6U1khBLzWmU8l6zPQRo-IcmFAowvYyfsfZXiXRO3rERNadxDKf-DQHRXcKR73wRk-poIZsXkNdY0lWquHHcuNUEzpJ2X9nBI5dY=",
+            "conversationId": "AAQkAGE2MzQ0YzE4LWNjYjYtNGRlZi05MzM2LTMwNDUwMzQ1MGJjNgAQAKcQeP46s7pClTrWD2YphSw=",
+            "conversationIndex": "AQHdjvGKpxB4/jqzukKVOtYPZimFLA==",
+            "isDeliveryReceiptRequested": false,
+            "isReadReceiptRequested": false,
+            "isRead": false,
+            "isDraft": false,
+            "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkOTcRD7EI0RqG1Ngs1i4zxSUvCawVPl5g3kjkCqVX8ncdNqA_6cOiagqGqa4eE5HdV70iIyEF8M-3JsUCnyeROwsniodxT0lxrQUbXZsonvqWVI6wRjC-2ba1W5t_ySdH8CjryVGLT4wfBTGH10Tlxz&exvsurl=1&viewmodel=ReadMessageItem",
+            "inferenceClassification": "focused",
+            "body": {
+              "contentType": "text",
+              "content": "PurviewProofZq7 seeded test message"
+            },
+            "sender": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "from": {
+              "emailAddress": {
+                "name": "person-4f5d6e0a",
+                "address": "user-5c23d7ce@example.com"
+              }
+            },
+            "toRecipients": [
+              {
+                "emailAddress": {
+                  "name": "person-4f5d6e0a",
+                  "address": "user-5c23d7ce@example.com"
+                }
+              }
+            ],
+            "ccRecipients": [],
+            "bccRecipients": [],
+            "replyTo": [],
+            "flag": {
+              "flagStatus": "notFlagged"
+            },
+            "attachments": []
+          }
+        ],
+        "error": null
+      }
+    }
+  }
+}

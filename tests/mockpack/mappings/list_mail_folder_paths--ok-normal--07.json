@@ -1,0 +1,48 @@
+{
+  "name": "list_mail_folder_paths ok-normal step 7",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/user-5c23d7ce@example.com/mailFolders/AAMkRMD3h6Pspsqc5-NGLUeEJjaHvuWb4eTJAQlnfSzLWFYS-dsk7a8kuifvYouDhQId5T5SlTsdBPXZ11iu4Oy9LQtr4Q9swl6RiyinU_HZXQoUYZ2hEvkDX99KlFlFBaTzT",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "100"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "3a73006f-7316-5271-84a5-52e94a50dad1",
+      "client-request-id": "3a73006f-7316-5271-84a5-52e94a50dad1"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user-5c23d7ce@example.com')/mailFolders('AAMkpPSl2b4FDJF9t54XChbOMc2YhtZ5d4UPtxAL8WPSeXITLmH_G-XrdU-LBjdUeiY35Oa_XHN8-btgJXkaXc4Nd4xbbT0DzPKppnIzyBZznRzpx2I_u1scdv')/childFolders",
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_mail_folder_paths",
+      "case": "ok-normal",
+      "step": 7,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "100"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_mail_folder_paths--ok-normal",
+  "requiredScenarioState": "step-7",
+  "newScenarioState": "step-8"
+}
