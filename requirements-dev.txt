@@ -1,0 +1,6 @@
+# What the tests need. The connector itself needs only requirements.txt.
+jinja2
+pydantic>=2
+pytest
+pyyaml
+requests

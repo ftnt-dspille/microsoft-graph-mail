@@ -1,0 +1,28 @@
+name: tests
+
+# The connector runs offline against its recorded answers. No tenant and no FortiSOAR needed.
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          python-version: "3.12"
+      - run: |
+          uv venv
+          uv pip install -q pytest
+          for r in requirements-dev.txt requirements.txt; do
+            if [ -f "$r" ]; then uv pip install -q --no-sources -r "$r"; fi
+          done
+      # The "current version" tests ask for a new live run after every version change. That is a question for a
+      # release, so they stay in the release and are left out here.
+      - run: .venv/bin/python -m pytest -q tests -k "not at_the_current_version"
