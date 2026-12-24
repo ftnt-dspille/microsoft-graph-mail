@@ -1,0 +1,8 @@
+# One device: the FortiSOAR web UI. Real address and sign-in: labconfig.local.yaml beside this file, or DOCUBOT_SOAR_*.
+devices:
+  soar:
+    type: gui
+    product: fortisoar
+    url: https://fortisoar.example.com
+    user: set-DOCUBOT_SOAR_USER
+    pass: set-DOCUBOT_SOAR_PASS

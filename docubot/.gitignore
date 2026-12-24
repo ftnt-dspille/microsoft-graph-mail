@@ -1,0 +1,4 @@
+# docubot: run output and local lab settings
+.docubot/
+labconfig.local.yaml
+labconfig.*.local.yaml
