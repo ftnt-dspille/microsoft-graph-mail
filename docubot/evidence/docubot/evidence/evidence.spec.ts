@@ -7,7 +7,7 @@ import * as h from './helpers';
 
 const C = {
   label: 'Microsoft Graph Mail v2',
-  version: '3.0.5',
+  major: 3,   // its version line: an older connector can have the same name
   config: 'M365 Lab',
   alertUuid: '6ddd06bc-9b0d-4cee-8cc9-3b207af4610d',
   alertProof: 'SOCScratch-ed-c78739',
@@ -30,13 +30,15 @@ async function ingestion(ctx: StepCtx): Promise<void> {
   const soar = await ctx.open(fortisoar, 'soar');
   await soar.raw('Data Ingestion: no driver method opens a connector row', async (page) => {
     await page.goto(`${soar.base()}/data-ingestion`, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-    const row = page.locator('a.accordion-toggle').filter({ hasText: C.label }).filter({ hasText: C.version }).first();
-    await row.waitFor({ state: 'visible', timeout: 120_000 });
-    await row.scrollIntoViewIfNeeded();
-    await row.click();
+    const panel = page.locator('.ingestion-panel').filter({ has: page.locator('a.accordion-toggle').filter({ hasText: C.label }).filter({ hasText: new RegExp(`Connector Version ${C.major}\\.`) }) }).last();
+    await panel.waitFor({ state: 'visible', timeout: 120_000 });
+    await panel.locator('a.accordion-toggle').first().click();
+    // The row opens on "Please wait": its configurations and their schedules follow.
+    await panel.locator('.panel-collapse').getByText(C.config, { exact: true }).first().waitFor({ state: 'visible', timeout: 60_000 });
+    await panel.scrollIntoViewIfNeeded();
     await waitForAngular(page);
   });
-  await soar.shot('graph-mail-02-ingestion', { expect: C.label });
+  await soar.shot('graph-mail-02-ingestion', { expect: C.config });
 }
 
 async function ingestedAlert(ctx: StepCtx): Promise<void> {
