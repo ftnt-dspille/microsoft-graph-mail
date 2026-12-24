@@ -23,6 +23,4 @@ jobs:
           for r in requirements-dev.txt requirements.txt; do
             if [ -f "$r" ]; then uv pip install -q --no-sources -r "$r"; fi
           done
-      # The "current version" tests ask for a new live run after every version change. That is a question for a
-      # release, so they stay in the release and are left out here.
-      - run: .venv/bin/python -m pytest -q tests -k "not at_the_current_version"
+      - run: .venv/bin/python -m pytest -q tests
