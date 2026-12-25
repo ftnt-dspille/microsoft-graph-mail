@@ -12,7 +12,7 @@ const C = {
   alertUuid: '6ddd06bc-9b0d-4cee-8cc9-3b207af4610d',
   alertProof: 'SOCScratch-ed-c78739',
   runName: 'Graph Mail - Phishing report triage',
-  runPk: '538685',
+  runPk: '720361',
   runExpect: 'Phishing report triage',
   outputSteps: ['Fetch Reported Message', 'Derive Indicators'],
 };
